@@ -10,155 +10,36 @@
   "zipUrl": "https://github.com/fliks-app/plugins/releases/download/music-lists-v1.0.1/fliks.musiclists-1.0.1.fkplugin",
   "sha256": "d00c13712026c916c216fd1dc231520d0c17cfca1502967e656e466c4153f572",
   "manifest": {
-    "author": "Fliks",
-    "database": {
-      "coreRefs": [],
-      "schema": true,
-      "secrets": [
-        {
-          "column": "settings",
-          "jsonPath": "token",
-          "table": "lists"
-        },
-        {
-          "column": "settings",
-          "jsonPath": "apiKey",
-          "table": "lists"
-        },
-        {
-          "column": "settings",
-          "jsonPath": "clientSecret",
-          "table": "lists"
-        },
-        {
-          "column": "data",
-          "jsonPath": "refreshToken",
-          "table": "list_secrets"
-        }
-      ]
-    },
-    "description": "Follow the albums and tracks of ListenBrainz, Last.fm, Spotify, Deezer and MusicBrainz lists.",
-    "fliks": ">=7.0.0 <8.0.0",
     "id": "fliks.musiclists",
-    "ingestRoots": [],
-    "jobs": [
-      {
-        "cron": "0 */6 * * *",
-        "labelKey": "musiclists.jobs.sync",
-        "name": "SyncLists",
-        "triggerable": true
-      }
-    ],
+    "version": "1.0.1",
     "kind": "process",
-    "license": "AGPL-3.0-or-later",
-    "logo": "logo.svg",
-    "memoryMb": 64,
-    "name": "Music lists",
-    "permissions": [
-      "lists"
-    ],
     "pluginApi": 3,
-    "routes": [
-      {
-        "method": "GET",
-        "path": "/lists",
-        "policy": "read:plugin:fliks.musiclists:lists"
-      },
-      {
-        "method": "GET",
-        "path": "/lists/implementations",
-        "policy": "read:plugin:fliks.musiclists:lists"
-      },
-      {
-        "method": "POST",
-        "path": "/lists",
-        "policy": "manage:plugin:fliks.musiclists:lists"
-      },
-      {
-        "method": "POST",
-        "path": "/lists/test-connection",
-        "policy": "manage:plugin:fliks.musiclists:lists"
-      },
-      {
-        "method": "PUT",
-        "path": "/lists/:id",
-        "policy": "manage:plugin:fliks.musiclists:lists"
-      },
-      {
-        "method": "DELETE",
-        "path": "/lists/:id",
-        "policy": "manage:plugin:fliks.musiclists:lists"
-      },
-      {
-        "method": "POST",
-        "path": "/lists/:id/sync",
-        "policy": "manage:plugin:fliks.musiclists:lists"
-      },
-      {
-        "method": "GET",
-        "path": "/spotify/callback",
-        "policy": "manage:plugin:fliks.musiclists:lists"
-      },
-      {
-        "method": "GET",
-        "path": "/spotify/:id/authorize",
-        "policy": "manage:plugin:fliks.musiclists:lists"
-      }
-    ],
-    "runtime": "wasm",
+    "fliks": ">=7.0.0 <8.0.0",
     "scopes": [
       "media:read",
       "media:create",
       "playlists:write"
     ],
+    "ingestRoots": [],
+    "jobs": [
+      {
+        "name": "SyncLists"
+      }
+    ],
+    "database": {
+      "coreRefs": []
+    },
     "ui": {
-      "configPages": [
-        {
-          "actions": [
-            {
-              "afterSave": true,
-              "id": "sync",
-              "labelKey": "musiclists.actions.sync",
-              "method": "POST",
-              "route": "/lists/:id/sync",
-              "scope": "row",
-              "successKey": "musiclists.actions.sync_done"
-            }
-          ],
-          "icon": "list",
-          "id": "lists",
-          "implementations": "/lists/implementations",
-          "kind": "providers",
-          "labelKey": "musiclists.config.title",
-          "labels": {
-            "createTitleKey": "musiclists.labels.create_title",
-            "deleteConfirmKey": "musiclists.labels.delete_confirm",
-            "editTitleKey": "musiclists.labels.edit_title",
-            "emptyKey": "musiclists.labels.empty",
-            "newKey": "musiclists.labels.new",
-            "testKey": "musiclists.labels.test"
-          },
-          "list": "/lists",
-          "showPriority": false,
-          "subtitleKey": "musiclists.config.subtitle",
-          "testConnection": {
-            "route": "/lists/test-connection"
-          }
-        }
-      ],
       "contributions": [
         {
-          "action": {
-            "kind": "route",
-            "path": "/admin/settings/plugins/fliks.musiclists/lists"
-          },
-          "id": "fliks-musiclists.settings.lists",
-          "labelKey": "musiclists.config.title",
-          "slot": "settings.page",
-          "weight": 100
+          "slot": "settings.page"
+        }
+      ],
+      "configPages": [
+        {
+          "id": "lists"
         }
       ]
-    },
-    "version": "1.0.1"
+    }
   }
 }

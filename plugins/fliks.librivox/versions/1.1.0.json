@@ -10,153 +10,47 @@
   "zipUrl": "https://github.com/fliks-app/plugins/releases/download/librivox-v1.1.0/fliks.librivox-1.1.0.fkplugin",
   "sha256": "3851f62fe801a9588050bb6b19fa75f5fa24869447f44816afbb40baeaea9a5c",
   "manifest": {
-    "author": "Fliks",
-    "database": {
-      "coreRefs": [],
-      "schema": false
-    },
-    "description": "Search LibriVox and add its free audiobooks to the library.",
-    "fliks": ">=7.2.0 <8.0.0",
     "id": "fliks.librivox",
-    "ingestRoots": [],
+    "version": "1.1.0",
     "kind": "process",
-    "license": "AGPL-3.0-or-later",
-    "logo": "logo.svg",
-    "memoryMb": 384,
-    "name": "LibriVox",
-    "permissions": [
-      "books"
-    ],
     "pluginApi": 3,
-    "provider": {
-      "kinds": {
-        "book": [
-          "search",
-          "work"
-        ]
-      },
-      "limits": {
-        "burst": 2,
-        "ratePerSec": 1
-      },
-      "namespaces": [
-        {
-          "idPattern": "^[1-9][0-9]{0,7}$",
-          "label": "LibriVox",
-          "name": "fliks.librivox:id"
-        }
-      ],
-      "snapshotTtlSecs": {
-        "work": 2592000
-      }
-    },
-    "routes": [
-      {
-        "method": "GET",
-        "path": "/search",
-        "policy": "read:plugin:fliks.librivox:books"
-      },
-      {
-        "method": "POST",
-        "path": "/add/:id",
-        "policy": "create:plugin:fliks.librivox:books"
-      }
-    ],
-    "runtime": "wasm",
+    "fliks": ">=7.2.0 <8.0.0",
     "scopes": [
       "media:read",
       "media:create",
       "ingest:write"
     ],
-    "ui": {
-      "configPages": [
+    "ingestRoots": [],
+    "database": {
+      "coreRefs": []
+    },
+    "provider": {
+      "namespaces": [
         {
-          "columns": [
-            {
-              "key": "title",
-              "labelKey": "librivox.columns.title"
-            },
-            {
-              "key": "authors",
-              "labelKey": "librivox.columns.authors"
-            },
-            {
-              "key": "language",
-              "labelKey": "librivox.columns.language",
-              "nowrap": true
-            }
-          ],
-          "filters": [
-            {
-              "key": "q",
-              "kind": "search",
-              "placeholderKey": "librivox.search_placeholder"
-            }
-          ],
-          "icon": "headphones",
-          "id": "search",
-          "kind": "table",
-          "labelKey": "librivox.title",
-          "list": "/search",
-          "rowActions": [
-            {
-              "confirmKey": "librivox.actions.add_confirm",
-              "kind": "proxy",
-              "labelKey": "librivox.actions.add",
-              "method": "POST",
-              "path": "/add/:id",
-              "when": [
-                "hasPermission:create:plugin:fliks.librivox:books"
-              ]
-            }
-          ],
-          "subtitleKey": "librivox.subtitle"
-        },
-        {
-          "fields": [
-            {
-              "hint": "librivox.settings.library_id_hint",
-              "key": "libraryId",
-              "labelKey": "librivox.settings.library_id",
-              "min": 1,
-              "type": "number"
-            }
-          ],
-          "icon": "headphones",
-          "id": "settings",
-          "kind": "form",
-          "labelKey": "librivox.settings.title",
-          "subtitleKey": "librivox.settings.subtitle"
+          "name": "fliks.librivox:id"
         }
       ],
+      "kinds": {
+        "book": {}
+      }
+    },
+    "ui": {
       "contributions": [
         {
-          "action": {
-            "kind": "route",
-            "path": "/plugins/fliks.librivox/search"
-          },
-          "icon": "headphones",
-          "id": "fliks-librivox.nav.search",
-          "labelKey": "librivox.title",
-          "slot": "nav.acquisition",
-          "weight": 410,
-          "when": [
-            "hasPermission:read:plugin:fliks.librivox:books"
-          ]
+          "slot": "nav.acquisition"
         },
         {
-          "action": {
-            "kind": "route",
-            "path": "/admin/settings/plugins/fliks.librivox/settings"
-          },
-          "icon": "headphones",
-          "id": "fliks-librivox.settings.general",
-          "labelKey": "librivox.settings.title",
-          "slot": "settings.page",
-          "weight": 410
+          "slot": "settings.page"
+        }
+      ],
+      "configPages": [
+        {
+          "id": "search"
+        },
+        {
+          "id": "settings"
         }
       ]
-    },
-    "version": "1.1.0"
+    }
   }
 }

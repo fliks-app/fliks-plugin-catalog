@@ -10,84 +10,37 @@
   "zipUrl": "https://github.com/fliks-app/plugins/releases/download/googlebooks-v1.0.1/fliks.googlebooks-1.0.1.fkplugin",
   "sha256": "85b165c2344b90c4c428d55914bf4c1b12b94d6953e4a3e0794b90f56fb3e08e",
   "manifest": {
-    "author": "Fliks",
-    "database": {
-      "coreRefs": [],
-      "schema": false
-    },
-    "description": "Book metadata from Google Books: search and editions by ISBN or volume id. Needs a Google Cloud API key.",
-    "fliks": ">=7.0.0 <8.0.0",
     "id": "fliks.googlebooks",
-    "ingestRoots": [],
+    "version": "1.0.1",
     "kind": "process",
-    "license": "AGPL-3.0-or-later",
-    "logo": "logo.svg",
-    "memoryMb": 64,
-    "name": "Google Books",
     "pluginApi": 3,
+    "fliks": ">=7.0.0 <8.0.0",
+    "scopes": [],
+    "ingestRoots": [],
+    "database": {
+      "coreRefs": []
+    },
     "provider": {
-      "editionNamespaces": [
-        "isbn",
-        "googlebooks"
-      ],
-      "imageHosts": [
-        "books.google.com"
-      ],
-      "kinds": {
-        "book": [
-          "search",
-          "edition"
-        ]
-      },
-      "limits": {
-        "burst": 1,
-        "ratePerSec": 1
-      },
       "namespaces": [
         {
           "name": "googlebooks"
         }
       ],
-      "requires": [
-        "apiKey"
-      ],
-      "snapshotTtlSecs": {
-        "edition": 2592000
+      "kinds": {
+        "book": {}
       }
     },
-    "routes": [],
-    "runtime": "wasm",
-    "scopes": [],
     "ui": {
-      "configPages": [
-        {
-          "fields": [
-            {
-              "hint": "googlebooks.config.apiKey_hint",
-              "key": "apiKey",
-              "labelKey": "googlebooks.config.apiKey",
-              "secret": true,
-              "type": "text"
-            }
-          ],
-          "id": "general",
-          "labelKey": "googlebooks.config.title",
-          "subtitleKey": "googlebooks.config.subtitle"
-        }
-      ],
       "contributions": [
         {
-          "action": {
-            "kind": "route",
-            "path": "/admin/settings/plugins/fliks.googlebooks/general"
-          },
-          "id": "fliks-googlebooks.settings.general",
-          "labelKey": "googlebooks.config.title",
-          "slot": "settings.page",
-          "weight": 100
+          "slot": "settings.page"
+        }
+      ],
+      "configPages": [
+        {
+          "id": "general"
         }
       ]
-    },
-    "version": "1.0.1"
+    }
   }
 }

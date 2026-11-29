@@ -10,48 +10,25 @@
   "zipUrl": "https://github.com/fliks-app/plugins/releases/download/bnf-v0.2.0/fliks.bnf-0.2.0.fkplugin",
   "sha256": "9fd51bcd1790fa41e86f905f1e04211101903a63d6074f0168e1f3fa19210dc9",
   "manifest": {
-    "author": "Fliks",
-    "database": {
-      "coreRefs": [],
-      "schema": false
-    },
-    "description": "Book metadata from the BnF general catalogue: search and editions by ISBN or notice id.",
-    "fliks": ">=6.0.0 <7.0.0",
     "id": "fliks.bnf",
-    "ingestRoots": [],
+    "version": "0.2.0",
     "kind": "process",
-    "license": "AGPL-3.0-or-later",
-    "logo": "logo.svg",
-    "memoryMb": 64,
-    "name": "BnF",
     "pluginApi": 3,
+    "fliks": ">=6.0.0 <7.0.0",
+    "scopes": [],
+    "ingestRoots": [],
+    "database": {
+      "coreRefs": []
+    },
     "provider": {
-      "editionNamespaces": [
-        "isbn",
-        "bnf"
-      ],
-      "kinds": {
-        "book": [
-          "search",
-          "edition"
-        ]
-      },
-      "limits": {
-        "burst": 1,
-        "ratePerSec": 1
-      },
       "namespaces": [
         {
           "name": "bnf"
         }
       ],
-      "snapshotTtlSecs": {
-        "edition": 2592000
+      "kinds": {
+        "book": {}
       }
-    },
-    "routes": [],
-    "runtime": "wasm",
-    "scopes": [],
-    "version": "0.2.0"
+    }
   }
 }

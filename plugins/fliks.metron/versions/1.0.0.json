@@ -10,91 +10,37 @@
   "zipUrl": "https://github.com/fliks-app/plugins/releases/download/metron-v1.0.0/fliks.metron-1.0.0.fkplugin",
   "sha256": "a0e6d9ccf59d71dc88afbe4ceaed6c2ca71f72a32c99ecdeaeb6d885c63faeff",
   "manifest": {
-    "author": "Fliks",
-    "database": {
-      "coreRefs": [],
-      "schema": false
-    },
-    "description": "Comic series and issue metadata from Metron (CC BY-SA 4.0). Needs your own Metron API token.",
-    "fliks": ">=7.0.0 <8.0.0",
-    "homepage": "https://metron.cloud",
     "id": "fliks.metron",
-    "ingestRoots": [],
+    "version": "1.0.0",
     "kind": "process",
-    "license": "AGPL-3.0-or-later",
-    "logo": "logo.svg",
-    "memoryMb": 64,
-    "name": "Metron",
     "pluginApi": 3,
+    "fliks": ">=7.0.0 <8.0.0",
+    "scopes": [],
+    "ingestRoots": [],
+    "database": {
+      "coreRefs": []
+    },
     "provider": {
-      "imageHosts": [
-        "static.metron.cloud"
-      ],
-      "kinds": {
-        "comic": [
-          "search",
-          "work",
-          "children"
-        ]
-      },
-      "limits": {
-        "burst": 1,
-        "dailyQuota": 5000,
-        "ratePerSec": 0.33
-      },
       "namespaces": [
         {
-          "idPattern": "^[0-9]{1,12}$",
-          "label": "Metron",
           "name": "fliks.metron:metron"
         }
       ],
-      "requestTimeoutMs": 15000,
-      "requires": [
-        "apiToken"
-      ],
-      "snapshotTtlSecs": {
-        "children": 0,
-        "work": 0
+      "kinds": {
+        "comic": {}
       }
     },
-    "routes": [],
-    "runtime": "wasm",
-    "scopes": [],
     "ui": {
-      "configPages": [
-        {
-          "fields": [
-            {
-              "hint": "metron.config.apiToken_hint",
-              "key": "apiToken",
-              "labelKey": "metron.config.apiToken",
-              "secret": true,
-              "type": "text"
-            },
-            {
-              "kind": "caption",
-              "textKey": "metron.config.attribution"
-            }
-          ],
-          "id": "general",
-          "labelKey": "metron.config.title",
-          "subtitleKey": "metron.config.subtitle"
-        }
-      ],
       "contributions": [
         {
-          "action": {
-            "kind": "route",
-            "path": "/admin/settings/plugins/fliks.metron/general"
-          },
-          "id": "fliks-metron.settings.general",
-          "labelKey": "metron.config.title",
-          "slot": "settings.page",
-          "weight": 100
+          "slot": "settings.page"
+        }
+      ],
+      "configPages": [
+        {
+          "id": "general"
         }
       ]
-    },
-    "version": "1.0.0"
+    }
   }
 }

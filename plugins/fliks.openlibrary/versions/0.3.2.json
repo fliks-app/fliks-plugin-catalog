@@ -10,61 +10,25 @@
   "zipUrl": "https://github.com/fliks-app/plugins/releases/download/openlibrary-v0.3.2/fliks.openlibrary-0.3.2.fkplugin",
   "sha256": "7257ebeb0045e19b5802cb80aee60a487ba4e6dc56476b08d95eea68fea0375a",
   "manifest": {
-    "author": "Fliks",
-    "database": {
-      "coreRefs": [],
-      "schema": false
-    },
-    "description": "Book metadata from OpenLibrary: search, works and their editions.",
-    "fliks": ">=6.0.0 <7.0.0",
     "id": "fliks.openlibrary",
-    "ingestRoots": [],
+    "version": "0.3.2",
     "kind": "process",
-    "license": "AGPL-3.0-or-later",
-    "logo": "logo.svg",
-    "memoryMb": 64,
-    "name": "OpenLibrary",
     "pluginApi": 3,
+    "fliks": ">=6.0.0 <7.0.0",
+    "scopes": [],
+    "ingestRoots": [],
+    "database": {
+      "coreRefs": []
+    },
     "provider": {
-      "editionNamespaces": [
-        "isbn",
-        "openlibrary"
-      ],
-      "findBy": [
-        "isbn"
-      ],
-      "imageHosts": [
-        "covers.openlibrary.org",
-        "archive.org"
-      ],
-      "kinds": {
-        "book": [
-          "search",
-          "work",
-          "children",
-          "childStubs",
-          "edition",
-          "findBy"
-        ]
-      },
-      "limits": {
-        "burst": 1,
-        "ratePerSec": 1
-      },
       "namespaces": [
         {
           "name": "openlibrary"
         }
       ],
-      "snapshotTtlSecs": {
-        "children": 2592000,
-        "edition": 2592000,
-        "work": 2592000
+      "kinds": {
+        "book": {}
       }
-    },
-    "routes": [],
-    "runtime": "wasm",
-    "scopes": [],
-    "version": "0.3.2"
+    }
   }
 }

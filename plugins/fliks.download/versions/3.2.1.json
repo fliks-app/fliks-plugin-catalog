@@ -10,273 +10,11 @@
   "zipUrl": "https://github.com/fliks-app/plugins/releases/download/download-v3.2.1/fliks.download-3.2.1.fkplugin",
   "sha256": "d77ea5761498aa0ed64895760bedb702420d1820b765c39fa11ac7be549ae0c0",
   "manifest": {
-    "acquisition": {
-      "queueActions": {
-        "pause": "/queue/pause",
-        "remove": "/queue/remove",
-        "resume": "/queue/resume",
-        "retryImport": "/queue/retry-import"
-      }
-    },
-    "author": "Fliks",
-    "database": {
-      "coreRefs": [
-        "item_groups",
-        "items",
-        "media",
-        "users"
-      ],
-      "schema": true,
-      "secrets": [
-        {
-          "column": "settings",
-          "jsonPath": "apiKey",
-          "table": "indexers"
-        },
-        {
-          "column": "settings",
-          "jsonPath": "apiKey",
-          "table": "indexer_sources"
-        },
-        {
-          "column": "settings",
-          "jsonPath": "password",
-          "table": "download_clients"
-        }
-      ]
-    },
-    "description": "Torrent search on Torznab indexers, torrent client management and the acquisition grab pipeline for Fliks.",
-    "fliks": ">=7.2.1 <8.0.0",
     "id": "fliks.download",
-    "ingestRoots": [
-      "/downloads"
-    ],
-    "jobs": [
-      {
-        "cron": "*/15 * * * *",
-        "labelKey": "download.jobs.rss_sync",
-        "name": "RssSync",
-        "triggerable": true
-      },
-      {
-        "cron": "*/1 * * * *",
-        "labelKey": "download.jobs.import_completed",
-        "name": "ImportCompleted",
-        "triggerable": true
-      },
-      {
-        "cron": "0 */5 * * * *",
-        "labelKey": "download.jobs.clean_stalled",
-        "name": "CleanStalled",
-        "triggerable": true
-      },
-      {
-        "cron": "0 */5 * * * *",
-        "labelKey": "download.jobs.clean_seeded",
-        "name": "CleanSeeded",
-        "triggerable": true
-      }
-    ],
+    "version": "3.2.1",
     "kind": "process",
-    "license": "AGPL-3.0-or-later",
-    "logo": "logo.svg",
-    "memoryMb": 128,
-    "name": "Torrent manager",
-    "network": {
-      "internal": true
-    },
-    "permissions": [
-      "releases",
-      "indexers",
-      "download-clients",
-      "queue-control",
-      "blocklist"
-    ],
     "pluginApi": 3,
-    "routes": [
-      {
-        "method": "GET",
-        "objectGuard": "mediaAccessible:id",
-        "path": "/:id/releases",
-        "policy": "read:plugin:fliks.download:releases"
-      },
-      {
-        "method": "POST",
-        "objectGuard": "mediaAccessible:id",
-        "path": "/:id/grab",
-        "policy": "grab:plugin:fliks.download:releases"
-      },
-      {
-        "method": "GET",
-        "objectGuard": "mediaAccessible:id",
-        "path": "/:id/groups/:groupId/releases",
-        "policy": "read:plugin:fliks.download:releases"
-      },
-      {
-        "method": "POST",
-        "objectGuard": "mediaAccessible:id",
-        "path": "/:id/groups/:groupId/grab",
-        "policy": "grab:plugin:fliks.download:releases"
-      },
-      {
-        "method": "GET",
-        "objectGuard": "mediaAccessible:id",
-        "path": "/:id/items/:itemId/releases",
-        "policy": "read:plugin:fliks.download:releases"
-      },
-      {
-        "method": "POST",
-        "objectGuard": "mediaAccessible:id",
-        "path": "/:id/items/:itemId/grab",
-        "policy": "grab:plugin:fliks.download:releases"
-      },
-      {
-        "method": "GET",
-        "path": "/indexers",
-        "policy": "read:plugin:fliks.download:indexers"
-      },
-      {
-        "method": "POST",
-        "path": "/indexers",
-        "policy": "manage:plugin:fliks.download:indexers"
-      },
-      {
-        "method": "POST",
-        "path": "/indexers/test-connection",
-        "policy": "manage:plugin:fliks.download:indexers"
-      },
-      {
-        "method": "DELETE",
-        "path": "/indexers/cooldowns",
-        "policy": "manage:plugin:fliks.download:indexers"
-      },
-      {
-        "method": "GET",
-        "path": "/indexers/implementations",
-        "policy": "read:plugin:fliks.download:indexers"
-      },
-      {
-        "method": "PUT",
-        "path": "/indexers/:id",
-        "policy": "manage:plugin:fliks.download:indexers"
-      },
-      {
-        "method": "DELETE",
-        "path": "/indexers/:id",
-        "policy": "manage:plugin:fliks.download:indexers"
-      },
-      {
-        "method": "DELETE",
-        "path": "/indexers/:id/cooldown",
-        "policy": "manage:plugin:fliks.download:indexers"
-      },
-      {
-        "method": "GET",
-        "path": "/indexers/:id/stats",
-        "policy": "read:plugin:fliks.download:indexers"
-      },
-      {
-        "method": "GET",
-        "path": "/indexer-sources",
-        "policy": "read:plugin:fliks.download:indexers"
-      },
-      {
-        "method": "POST",
-        "path": "/indexer-sources",
-        "policy": "manage:plugin:fliks.download:indexers"
-      },
-      {
-        "method": "POST",
-        "path": "/indexer-sources/test-connection",
-        "policy": "manage:plugin:fliks.download:indexers"
-      },
-      {
-        "method": "GET",
-        "path": "/indexer-sources/implementations",
-        "policy": "read:plugin:fliks.download:indexers"
-      },
-      {
-        "method": "PUT",
-        "path": "/indexer-sources/:id",
-        "policy": "manage:plugin:fliks.download:indexers"
-      },
-      {
-        "method": "DELETE",
-        "path": "/indexer-sources/:id",
-        "policy": "manage:plugin:fliks.download:indexers"
-      },
-      {
-        "method": "POST",
-        "path": "/indexer-sources/:id/import",
-        "policy": "manage:plugin:fliks.download:indexers"
-      },
-      {
-        "method": "GET",
-        "path": "/download-clients",
-        "policy": "read:plugin:fliks.download:download-clients"
-      },
-      {
-        "method": "POST",
-        "path": "/download-clients",
-        "policy": "manage:plugin:fliks.download:download-clients"
-      },
-      {
-        "method": "POST",
-        "path": "/download-clients/test-connection",
-        "policy": "manage:plugin:fliks.download:download-clients"
-      },
-      {
-        "method": "GET",
-        "path": "/download-clients/implementations",
-        "policy": "read:plugin:fliks.download:download-clients"
-      },
-      {
-        "method": "PUT",
-        "path": "/download-clients/:id",
-        "policy": "manage:plugin:fliks.download:download-clients"
-      },
-      {
-        "method": "DELETE",
-        "path": "/download-clients/:id",
-        "policy": "manage:plugin:fliks.download:download-clients"
-      },
-      {
-        "method": "GET",
-        "path": "/blocklist",
-        "policy": "read:plugin:fliks.download:blocklist"
-      },
-      {
-        "method": "DELETE",
-        "path": "/blocklist/all",
-        "policy": "manage:plugin:fliks.download:blocklist"
-      },
-      {
-        "method": "DELETE",
-        "path": "/blocklist/:id",
-        "policy": "manage:plugin:fliks.download:blocklist"
-      },
-      {
-        "method": "POST",
-        "path": "/queue/pause",
-        "policy": "manage:plugin:fliks.download:queue-control"
-      },
-      {
-        "method": "POST",
-        "path": "/queue/resume",
-        "policy": "manage:plugin:fliks.download:queue-control"
-      },
-      {
-        "method": "POST",
-        "path": "/queue/remove",
-        "policy": "manage:plugin:fliks.download:queue-control"
-      },
-      {
-        "method": "POST",
-        "path": "/queue/retry-import",
-        "policy": "manage:plugin:fliks.download:queue-control"
-      }
-    ],
-    "runtime": "wasm",
+    "fliks": ">=7.2.1 <8.0.0",
     "scopes": [
       "media:read",
       "acquisition:candidates",
@@ -285,287 +23,63 @@
       "events:emit",
       "config:rw"
     ],
+    "ingestRoots": [
+      "/downloads"
+    ],
+    "network": {
+      "internal": true
+    },
+    "jobs": [
+      {
+        "name": "RssSync"
+      },
+      {
+        "name": "ImportCompleted"
+      },
+      {
+        "name": "CleanStalled"
+      },
+      {
+        "name": "CleanSeeded"
+      }
+    ],
+    "database": {
+      "coreRefs": [
+        "item_groups",
+        "items",
+        "media",
+        "users"
+      ]
+    },
     "ui": {
-      "configPages": [
-        {
-          "fields": [
-            {
-              "default": false,
-              "hint": "download.config.general.auto_acquisition_paused_hint",
-              "key": "auto_acquisition_paused",
-              "labelKey": "download.config.general.auto_acquisition_paused",
-              "type": "toggle"
-            },
-            {
-              "default": 30,
-              "hint": "download.config.general.search_budget_seconds_hint",
-              "key": "search_budget_seconds",
-              "labelKey": "download.config.general.search_budget_seconds",
-              "max": 120,
-              "min": 5,
-              "type": "number"
-            },
-            {
-              "hint": "download.config.stall.samples_hint",
-              "key": "stall_samples",
-              "labelKey": "download.config.stall.samples",
-              "max": 100,
-              "min": 2,
-              "type": "number"
-            },
-            {
-              "default": 60,
-              "hint": "download.config.stall.interval_minutes_hint",
-              "key": "stall_interval_minutes",
-              "labelKey": "download.config.stall.interval_minutes",
-              "max": 1440,
-              "min": 5,
-              "type": "number"
-            },
-            {
-              "default": 8,
-              "hint": "download.config.stall.min_speed_kib_hint",
-              "key": "stall_min_speed_kib",
-              "labelKey": "download.config.stall.min_speed_kib",
-              "max": 102400,
-              "min": 1,
-              "type": "number"
-            }
-          ],
-          "icon": "download",
-          "id": "general",
-          "labelKey": "download.config.general.title",
-          "subtitleKey": "download.config.general.subtitle"
-        },
-        {
-          "actions": [
-            {
-              "id": "stats",
-              "labelKey": "download.config.indexers.actions.stats",
-              "method": "GET",
-              "result": {
-                "columns": [
-                  {
-                    "key": "date",
-                    "labelKey": "download.config.indexers.stats.date"
-                  },
-                  {
-                    "key": "queries",
-                    "labelKey": "download.config.indexers.stats.queries"
-                  },
-                  {
-                    "key": "avgResponseMs",
-                    "labelKey": "download.config.indexers.stats.avg_response"
-                  },
-                  {
-                    "key": "totalResults",
-                    "labelKey": "download.config.indexers.stats.results"
-                  },
-                  {
-                    "key": "errors",
-                    "labelKey": "download.config.indexers.stats.errors"
-                  }
-                ],
-                "emptyKey": "download.config.indexers.stats.empty",
-                "kind": "table"
-              },
-              "route": "/indexers/:id/stats",
-              "scope": "row"
-            },
-            {
-              "confirmKey": "download.config.indexers.actions.clear_cooldown_confirm",
-              "id": "clear-cooldown",
-              "labelKey": "download.config.indexers.actions.clear_cooldown",
-              "method": "DELETE",
-              "route": "/indexers/:id/cooldown",
-              "scope": "row",
-              "slot": "cooldown-reset"
-            },
-            {
-              "id": "clear-all-cooldowns",
-              "labelKey": "download.config.indexers.actions.clear_all_cooldowns",
-              "method": "DELETE",
-              "route": "/indexers/cooldowns",
-              "scope": "list"
-            }
-          ],
-          "bulkSelect": true,
-          "defaultPriority": 25,
-          "icon": "search",
-          "id": "indexers",
-          "implementations": "/indexers/implementations",
-          "kind": "providers",
-          "labelKey": "download.config.indexers.title",
-          "labels": {
-            "createTitleKey": "download.config.indexers.labels.create_title",
-            "deleteConfirmKey": "download.config.indexers.labels.delete_confirm",
-            "editTitleKey": "download.config.indexers.labels.edit_title",
-            "emptyKey": "download.config.indexers.labels.empty",
-            "newKey": "download.config.indexers.labels.new",
-            "testKey": "download.config.indexers.labels.test"
-          },
-          "list": "/indexers",
-          "showPriority": true,
-          "subtitleKey": "download.config.indexers.subtitle",
-          "testConnection": {
-            "route": "/indexers/test-connection"
-          }
-        },
-        {
-          "actions": [
-            {
-              "afterSave": true,
-              "id": "import",
-              "labelKey": "download.config.indexer_sources.actions.import",
-              "method": "POST",
-              "route": "/indexer-sources/:id/import",
-              "scope": "row",
-              "successKey": "download.config.indexer_sources.actions.import_done"
-            }
-          ],
-          "icon": "server",
-          "id": "indexer-sources",
-          "implementations": "/indexer-sources/implementations",
-          "kind": "providers",
-          "labelKey": "download.config.indexer_sources.title",
-          "labels": {
-            "createTitleKey": "download.config.indexer_sources.labels.create_title",
-            "deleteConfirmKey": "download.config.indexer_sources.labels.delete_confirm",
-            "editTitleKey": "download.config.indexer_sources.labels.edit_title",
-            "emptyKey": "download.config.indexer_sources.labels.empty",
-            "newKey": "download.config.indexer_sources.labels.new",
-            "testKey": "download.config.indexer_sources.labels.test"
-          },
-          "list": "/indexer-sources",
-          "showPriority": false,
-          "subtitleKey": "download.config.indexer_sources.subtitle",
-          "testConnection": {
-            "route": "/indexer-sources/test-connection"
-          }
-        },
-        {
-          "defaultPriority": 1,
-          "icon": "server",
-          "id": "download-clients",
-          "implementations": "/download-clients/implementations",
-          "kind": "providers",
-          "labelKey": "download.config.download_clients.title",
-          "labels": {
-            "createTitleKey": "download.config.download_clients.labels.create_title",
-            "deleteConfirmKey": "download.config.download_clients.labels.delete_confirm",
-            "editTitleKey": "download.config.download_clients.labels.edit_title",
-            "emptyKey": "download.config.download_clients.labels.empty",
-            "newKey": "download.config.download_clients.labels.new",
-            "testKey": "download.config.download_clients.labels.test"
-          },
-          "list": "/download-clients",
-          "showPriority": true,
-          "subtitleKey": "download.config.download_clients.subtitle",
-          "testConnection": {
-            "route": "/download-clients/test-connection"
-          }
-        }
-      ],
       "contributions": [
         {
-          "action": {
-            "kind": "route",
-            "path": "/admin/settings/plugins/fliks.download/general"
-          },
-          "icon": "download",
-          "id": "fliks-download.settings.general",
-          "labelKey": "download.config.general.title",
-          "slot": "settings.page",
-          "weight": 100
+          "slot": "settings.page"
         },
         {
-          "action": {
-            "kind": "route",
-            "path": "/admin/settings/plugins/fliks.download/indexers"
-          },
-          "icon": "search",
-          "id": "fliks-download.settings.indexers",
-          "labelKey": "download.config.indexers.title",
-          "slot": "settings.page",
-          "weight": 110,
-          "when": [
-            "hasPermission:read:plugin:fliks.download:indexers"
-          ]
+          "slot": "settings.page"
         },
         {
-          "action": {
-            "kind": "route",
-            "path": "/admin/settings/plugins/fliks.download/indexer-sources"
-          },
-          "icon": "server",
-          "id": "fliks-download.settings.indexer-sources",
-          "labelKey": "download.config.indexer_sources.title",
-          "slot": "settings.page",
-          "weight": 115,
-          "when": [
-            "hasPermission:read:plugin:fliks.download:indexers"
-          ]
+          "slot": "settings.page"
         },
         {
-          "action": {
-            "kind": "route",
-            "path": "/admin/settings/plugins/fliks.download/download-clients"
-          },
-          "icon": "server",
-          "id": "fliks-download.settings.download-clients",
-          "labelKey": "download.config.download_clients.title",
-          "slot": "settings.page",
-          "weight": 120,
-          "when": [
-            "hasPermission:read:plugin:fliks.download:download-clients"
-          ]
+          "slot": "settings.page"
         }
       ],
-      "releasePicker": {
-        "album": {
-          "item": {
-            "grab": "/:id/items/:itemId/grab",
-            "search": "/:id/items/:itemId/releases"
-          },
-          "work": {
-            "grab": "/:id/grab",
-            "search": "/:id/releases"
-          }
+      "configPages": [
+        {
+          "id": "general"
         },
-        "book": {
-          "work": {
-            "grab": "/:id/grab",
-            "search": "/:id/releases"
-          }
+        {
+          "id": "indexers"
         },
-        "comic": {
-          "item": {
-            "grab": "/:id/items/:itemId/grab",
-            "search": "/:id/items/:itemId/releases"
-          },
-          "work": {
-            "grab": "/:id/grab",
-            "search": "/:id/releases"
-          }
+        {
+          "id": "indexer-sources"
         },
-        "movie": {
-          "work": {
-            "grab": "/:id/grab",
-            "search": "/:id/releases"
-          }
-        },
-        "series": {
-          "group": {
-            "grab": "/:id/groups/:groupId/grab",
-            "search": "/:id/groups/:groupId/releases"
-          },
-          "item": {
-            "grab": "/:id/items/:itemId/grab",
-            "search": "/:id/items/:itemId/releases"
-          }
+        {
+          "id": "download-clients"
         }
-      }
-    },
-    "version": "3.2.1"
+      ]
+    }
   }
 }

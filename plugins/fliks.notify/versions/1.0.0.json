@@ -11,71 +11,29 @@
   "sha256": "b622a10f7937d67213ea87355cd54bb9244f1c9b87e20d76a3e2e394d04f04e3",
   "logo": "https://fliks-app.github.io/fliks-plugin-catalog/plugins/fliks.notify/logo.svg",
   "manifest": {
-    "author": "Fliks",
-    "database": {
-      "coreRefs": [],
-      "schema": true
-    },
-    "description": "Forwards Fliks domain events to an admin-configured HTTPS webhook, with bounded retry.",
-    "fliks": ">=5.0.0 <6.0.0",
     "id": "fliks.notify",
-    "ingestRoots": [],
+    "version": "1.0.0",
     "kind": "process",
-    "license": "MIT",
-    "logo": "logo.svg",
-    "memoryMb": 64,
-    "name": "Notify",
-    "permissions": [
-      "delivery-log",
-      "test-delivery"
-    ],
     "pluginApi": 2,
-    "routes": [
-      {
-        "method": "GET",
-        "path": "/delivery-log",
-        "policy": "read:plugin:fliks.notify:delivery-log"
-      },
-      {
-        "method": "POST",
-        "path": "/test-delivery",
-        "policy": "create:plugin:fliks.notify:test-delivery"
-      }
-    ],
-    "runtime": "wasm",
+    "fliks": ">=5.0.0 <6.0.0",
     "scopes": [
       "config:rw"
     ],
+    "ingestRoots": [],
+    "database": {
+      "coreRefs": []
+    },
     "ui": {
-      "configPages": [
-        {
-          "fields": [
-            {
-              "hint": "notify.config.target_url_hint",
-              "key": "target_url",
-              "labelKey": "notify.config.target_url",
-              "secret": true,
-              "type": "url"
-            }
-          ],
-          "id": "general",
-          "labelKey": "notify.config.title",
-          "subtitleKey": "notify.config.subtitle"
-        }
-      ],
       "contributions": [
         {
-          "action": {
-            "kind": "route",
-            "path": "/admin/settings/plugins/fliks.notify/general"
-          },
-          "id": "fliks-notify.settings.general",
-          "labelKey": "notify.config.title",
-          "slot": "settings.page",
-          "weight": 100
+          "slot": "settings.page"
+        }
+      ],
+      "configPages": [
+        {
+          "id": "general"
         }
       ]
-    },
-    "version": "1.0.0"
+    }
   }
 }

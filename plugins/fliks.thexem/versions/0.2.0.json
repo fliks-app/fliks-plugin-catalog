@@ -10,76 +10,37 @@
   "zipUrl": "https://github.com/fliks-app/plugins/releases/download/thexem-v0.2.0/fliks.thexem-0.2.0.fkplugin",
   "sha256": "c994462c78341a8126fdf8a851e85d9d1841a0929e847a07efd9c0dbaeeefedf",
   "manifest": {
-    "author": "Fliks",
-    "database": {
-      "coreRefs": [],
-      "schema": false
-    },
-    "description": "Maps the season and episode numbers of release names to the aired ones for series released under another numbering, from TheXEM.",
-    "fliks": ">=6.0.0 <7.0.0",
-    "homepage": "https://thexem.info",
     "id": "fliks.thexem",
-    "ingestRoots": [],
+    "version": "0.2.0",
     "kind": "process",
-    "license": "AGPL-3.0-or-later",
-    "logo": "logo.svg",
-    "memoryMb": 64,
-    "name": "TheXEM scene numbering",
     "pluginApi": 3,
+    "fliks": ">=6.0.0 <7.0.0",
+    "scopes": [],
+    "ingestRoots": [],
+    "database": {
+      "coreRefs": []
+    },
     "provider": {
-      "kinds": {
-        "series": [
-          "scene"
-        ]
-      },
-      "limits": {
-        "burst": 1,
-        "ratePerSec": 1
-      },
       "namespaces": [
         {
-          "idPattern": "^[1-9][0-9]{0,8}$",
-          "label": "TheXEM",
           "name": "fliks.thexem:xem"
         }
       ],
-      "requestTimeoutMs": 20000,
-      "sceneNamespaces": [
-        "tvdb"
-      ]
+      "kinds": {
+        "series": {}
+      }
     },
-    "routes": [],
-    "runtime": "wasm",
-    "scopes": [],
     "ui": {
-      "configPages": [
-        {
-          "fields": [
-            {
-              "hint": "thexem.config.baseUrl_hint",
-              "key": "baseUrl",
-              "labelKey": "thexem.config.baseUrl",
-              "type": "text"
-            }
-          ],
-          "id": "general",
-          "labelKey": "thexem.config.title",
-          "subtitleKey": "thexem.config.subtitle"
-        }
-      ],
       "contributions": [
         {
-          "action": {
-            "kind": "route",
-            "path": "/admin/settings/plugins/fliks.thexem/general"
-          },
-          "id": "fliks-thexem.settings.general",
-          "labelKey": "thexem.config.title",
-          "slot": "settings.page",
-          "weight": 100
+          "slot": "settings.page"
+        }
+      ],
+      "configPages": [
+        {
+          "id": "general"
         }
       ]
-    },
-    "version": "0.2.0"
+    }
   }
 }

@@ -10,71 +10,29 @@
   "zipUrl": "https://github.com/fliks-app/plugins/releases/download/notify-v3.0.0/fliks.notify-3.0.0.fkplugin",
   "sha256": "dfe85a3c01c49710e62ae9db3390ab9a23ff8911dd06f094062394650780385f",
   "manifest": {
-    "author": "Fliks",
-    "database": {
-      "coreRefs": [],
-      "schema": true
-    },
-    "description": "Forwards Fliks domain events to an admin-configured HTTPS webhook, with bounded retry.",
-    "fliks": ">=7.0.0 <8.0.0",
     "id": "fliks.notify",
-    "ingestRoots": [],
+    "version": "3.0.0",
     "kind": "process",
-    "license": "MIT",
-    "logo": "logo.svg",
-    "memoryMb": 64,
-    "name": "Notify",
-    "permissions": [
-      "delivery-log",
-      "test-delivery"
-    ],
     "pluginApi": 3,
-    "routes": [
-      {
-        "method": "GET",
-        "path": "/delivery-log",
-        "policy": "read:plugin:fliks.notify:delivery-log"
-      },
-      {
-        "method": "POST",
-        "path": "/test-delivery",
-        "policy": "create:plugin:fliks.notify:test-delivery"
-      }
-    ],
-    "runtime": "wasm",
+    "fliks": ">=7.0.0 <8.0.0",
     "scopes": [
       "config:rw"
     ],
+    "ingestRoots": [],
+    "database": {
+      "coreRefs": []
+    },
     "ui": {
-      "configPages": [
-        {
-          "fields": [
-            {
-              "hint": "notify.config.target_url_hint",
-              "key": "target_url",
-              "labelKey": "notify.config.target_url",
-              "secret": true,
-              "type": "url"
-            }
-          ],
-          "id": "general",
-          "labelKey": "notify.config.title",
-          "subtitleKey": "notify.config.subtitle"
-        }
-      ],
       "contributions": [
         {
-          "action": {
-            "kind": "route",
-            "path": "/admin/settings/plugins/fliks.notify/general"
-          },
-          "id": "fliks-notify.settings.general",
-          "labelKey": "notify.config.title",
-          "slot": "settings.page",
-          "weight": 100
+          "slot": "settings.page"
+        }
+      ],
+      "configPages": [
+        {
+          "id": "general"
         }
       ]
-    },
-    "version": "3.0.0"
+    }
   }
 }

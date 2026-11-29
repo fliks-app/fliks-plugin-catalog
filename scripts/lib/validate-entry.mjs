@@ -2,6 +2,8 @@
 // file, mirroring schema/plugin.schema.v0.json. Deliberately not ajv (or any
 // dependency) — this repo ships zero, and the check set is small enough that a
 // schema-validator library would cost more than it saves.
+import { isDeepStrictEqual } from 'node:util';
+import { projectManifest } from './entry-manifest.mjs';
 import { isValidSemver, hasMandatoryUpperBound } from './semver-lite.mjs';
 
 const ID_PATTERN = /^[a-z][a-z0-9]*(\.[a-z0-9]+)*$/;
@@ -103,14 +105,16 @@ export function validateEntry(entry) {
   }
   if ('manifest' in entry) {
     if (!isRecord(entry.manifest)) {
-      errors.push('"manifest" must be an object (the version\'s plugin.json without i18n and files)');
+      errors.push('"manifest" must be an object (the capabilities() projection of plugin.json)');
     } else {
       for (const k of ['id', 'version', 'kind', 'pluginApi', 'fliks']) {
         if (entry.manifest[k] !== entry[k]) {
           errors.push(`"manifest.${k}" ${JSON.stringify(entry.manifest[k])} must equal "${k}" ${JSON.stringify(entry[k])}`);
         }
       }
-      for (const k of ['i18n', 'files']) if (k in entry.manifest) errors.push(`"manifest" must not carry "${k}"`);
+      if (!isDeepStrictEqual(projectManifest(entry.manifest), entry.manifest)) {
+        errors.push('"manifest" must be exactly the capabilities() projection of plugin.json (see lib/entry-manifest.mjs): no unknown keys');
+      }
     }
   }
   if (typeof entry.sha256 !== 'string' || !SHA256_PATTERN.test(entry.sha256)) {

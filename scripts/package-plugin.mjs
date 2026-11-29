@@ -17,6 +17,7 @@ import { join, posix, win32 } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { crc32 } from 'node:zlib';
 import { isValidSemver } from './lib/semver-lite.mjs';
+import { projectManifest } from './lib/entry-manifest.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 
@@ -273,15 +274,10 @@ export function checkLogo({ name, content }) {
   if (/javascript:/i.test(text)) throw new Error('logo.svg contains a javascript: URI');
 }
 
-/** What a version entry carries as `manifest`: plugin.json minus the install-time-only `i18n` and `files`. */
-export function entryManifest({ i18n, files, ...rest }) {
-  return rest;
-}
-
 /** The catalog filters on the entry and the host installs the manifest: they must agree. */
 export function checkAgainstEntry(manifest, entry) {
-  if ('manifest' in entry && !isDeepStrictEqual(entry.manifest, entryManifest(manifest))) {
-    throw new Error('the version entry "manifest" differs from the archive plugin.json without i18n and files');
+  if ('manifest' in entry && !isDeepStrictEqual(entry.manifest, projectManifest(manifest))) {
+    throw new Error('the version entry "manifest" differs from the capabilities() projection of the archive plugin.json');
   }
   for (const k of ['id', 'version', 'kind', 'pluginApi', 'fliks']) {
     if (manifest[k] !== entry[k]) {
@@ -407,7 +403,7 @@ function main() {
   const { zip, manifest, digest } = built;
 
   const entryPath = join(versionsDir, `${manifest.version}.json`);
-  writeFileSync(entryPath, JSON.stringify({ ...entryFor(manifest.version), manifest: entryManifest(manifest) }, null, 2) + '\n');
+  writeFileSync(entryPath, JSON.stringify({ ...entryFor(manifest.version), manifest: projectManifest(manifest) }, null, 2) + '\n');
 
   // A wasm archive is a release asset, never committed: it has no default output directory.
   if (manifest.runtime === 'wasm' && !outOpt) fail('a wasm plugin needs --out <dir> (its archive is not stored in this repo)');

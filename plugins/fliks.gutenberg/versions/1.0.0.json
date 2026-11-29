@@ -10,153 +10,47 @@
   "zipUrl": "https://github.com/fliks-app/plugins/releases/download/gutenberg-v1.0.0/fliks.gutenberg-1.0.0.fkplugin",
   "sha256": "69c703d482e1f0519486f1ca2ee329980ab88fd4fba0d42a67fe99df18795376",
   "manifest": {
-    "author": "Fliks",
-    "database": {
-      "coreRefs": [],
-      "schema": false
-    },
-    "description": "Search Project Gutenberg and add its free ebooks to the library.",
-    "fliks": ">=7.0.0 <8.0.0",
     "id": "fliks.gutenberg",
-    "ingestRoots": [],
+    "version": "1.0.0",
     "kind": "process",
-    "license": "AGPL-3.0-or-later",
-    "logo": "logo.svg",
-    "memoryMb": 256,
-    "name": "Project Gutenberg",
-    "permissions": [
-      "books"
-    ],
     "pluginApi": 3,
-    "provider": {
-      "kinds": {
-        "book": [
-          "search",
-          "work"
-        ]
-      },
-      "limits": {
-        "burst": 2,
-        "ratePerSec": 1
-      },
-      "namespaces": [
-        {
-          "idPattern": "^[1-9][0-9]{0,7}$",
-          "label": "Project Gutenberg",
-          "name": "fliks.gutenberg:id"
-        }
-      ],
-      "snapshotTtlSecs": {
-        "work": 2592000
-      }
-    },
-    "routes": [
-      {
-        "method": "GET",
-        "path": "/search",
-        "policy": "read:plugin:fliks.gutenberg:books"
-      },
-      {
-        "method": "POST",
-        "path": "/add/:id",
-        "policy": "create:plugin:fliks.gutenberg:books"
-      }
-    ],
-    "runtime": "wasm",
+    "fliks": ">=7.0.0 <8.0.0",
     "scopes": [
       "media:read",
       "media:create",
       "ingest:write"
     ],
-    "ui": {
-      "configPages": [
+    "ingestRoots": [],
+    "database": {
+      "coreRefs": []
+    },
+    "provider": {
+      "namespaces": [
         {
-          "columns": [
-            {
-              "key": "title",
-              "labelKey": "gutenberg.columns.title"
-            },
-            {
-              "key": "authors",
-              "labelKey": "gutenberg.columns.authors"
-            },
-            {
-              "key": "language",
-              "labelKey": "gutenberg.columns.language",
-              "nowrap": true
-            }
-          ],
-          "filters": [
-            {
-              "key": "q",
-              "kind": "search",
-              "placeholderKey": "gutenberg.search_placeholder"
-            }
-          ],
-          "icon": "book-open",
-          "id": "search",
-          "kind": "table",
-          "labelKey": "gutenberg.title",
-          "list": "/search",
-          "rowActions": [
-            {
-              "confirmKey": "gutenberg.actions.add_confirm",
-              "kind": "proxy",
-              "labelKey": "gutenberg.actions.add",
-              "method": "POST",
-              "path": "/add/:id",
-              "when": [
-                "hasPermission:create:plugin:fliks.gutenberg:books"
-              ]
-            }
-          ],
-          "subtitleKey": "gutenberg.subtitle"
-        },
-        {
-          "fields": [
-            {
-              "hint": "gutenberg.settings.library_id_hint",
-              "key": "libraryId",
-              "labelKey": "gutenberg.settings.library_id",
-              "min": 1,
-              "type": "number"
-            }
-          ],
-          "icon": "book-open",
-          "id": "settings",
-          "kind": "form",
-          "labelKey": "gutenberg.settings.title",
-          "subtitleKey": "gutenberg.settings.subtitle"
+          "name": "fliks.gutenberg:id"
         }
       ],
+      "kinds": {
+        "book": {}
+      }
+    },
+    "ui": {
       "contributions": [
         {
-          "action": {
-            "kind": "route",
-            "path": "/plugins/fliks.gutenberg/search"
-          },
-          "icon": "book-open",
-          "id": "fliks-gutenberg.nav.search",
-          "labelKey": "gutenberg.title",
-          "slot": "nav.acquisition",
-          "weight": 400,
-          "when": [
-            "hasPermission:read:plugin:fliks.gutenberg:books"
-          ]
+          "slot": "nav.acquisition"
         },
         {
-          "action": {
-            "kind": "route",
-            "path": "/admin/settings/plugins/fliks.gutenberg/settings"
-          },
-          "icon": "book-open",
-          "id": "fliks-gutenberg.settings.general",
-          "labelKey": "gutenberg.settings.title",
-          "slot": "settings.page",
-          "weight": 400
+          "slot": "settings.page"
+        }
+      ],
+      "configPages": [
+        {
+          "id": "search"
+        },
+        {
+          "id": "settings"
         }
       ]
-    },
-    "version": "1.0.0"
+    }
   }
 }

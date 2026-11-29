@@ -61,6 +61,10 @@ test('manifest: an object agreeing with the entry, without i18n or files', () =>
   assert.match(errors({ ...base, manifest: [] }).join(), /"manifest" must be an object/);
   assert.match(errors({ ...base, manifest: { ...manifest, pluginApi: 3 } }).join(), /manifest\.pluginApi/);
   assert.match(errors({ ...base, manifest: { ...manifest, kind: 'data' } }).join(), /manifest\.kind/);
-  assert.match(errors({ ...base, manifest: { ...manifest, files: {} } }).join(), /must not carry "files"/);
-  assert.match(errors({ ...base, manifest: { ...manifest, i18n: {} } }).join(), /must not carry "i18n"/);
+  for (const extra of [{ files: {} }, { i18n: {} }, { routes: [] }, { events: [{ event: 'x', url: 'y' }] }, { ui: { contributions: [{ slot: 's', x: 1 }] } }]) {
+    assert.match(errors({ ...base, manifest: { ...manifest, ...extra } }).join(), /capabilities\(\) projection/);
+  }
+  const full = { ...manifest, network: { internal: true }, events: [{ event: 'a' }], jobs: [{ name: 'J' }], database: { coreRefs: ['t'] },
+    provider: { namespaces: [{ name: 'n' }], kinds: { movie: {} } }, ui: { contributions: [{ slot: 's' }], configPages: [{ id: 'c' }] } };
+  assert.equal(validateEntry({ ...base, manifest: full }).ok, true);
 });

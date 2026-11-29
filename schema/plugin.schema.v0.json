@@ -83,8 +83,37 @@
     },
     "manifest": {
       "type": "object",
-      "not": { "anyOf": [{ "required": ["i18n"] }, { "required": ["files"] }] },
-      "description": "The version's plugin.json without its i18n and files keys, so an admin sees the permissions (ui, events, kind, scopes, ingestRoots, jobs, network, provider, database) before installing. Its id, version, kind, pluginApi and fliks must equal the entry's (checked by validate-entry.mjs). Package plugin records it with the sha256 of every newly packaged version."
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "version": { "type": "string" },
+        "kind": { "enum": ["data", "process"] },
+        "pluginApi": { "type": "integer" },
+        "fliks": { "type": "string" },
+        "scopes": { "type": "array", "items": { "type": "string" } },
+        "ingestRoots": { "type": "array", "items": { "type": "string" } },
+        "network": { "type": "object", "additionalProperties": false, "properties": { "internal": { "type": "boolean" } } },
+        "events": { "type": "array", "items": { "type": "object", "additionalProperties": false, "properties": { "event": { "type": "string" } } } },
+        "jobs": { "type": "array", "items": { "type": "object", "additionalProperties": false, "properties": { "name": { "type": "string" } } } },
+        "database": { "type": "object", "additionalProperties": false, "properties": { "coreRefs": { "type": "array", "items": { "type": "string" } } } },
+        "provider": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "namespaces": { "type": "array", "items": { "type": "object", "additionalProperties": false, "properties": { "name": { "type": "string" } } } },
+            "kinds": { "type": "object", "additionalProperties": { "type": "object", "additionalProperties": false } }
+          }
+        },
+        "ui": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "contributions": { "type": "array", "items": { "type": "object", "additionalProperties": false, "properties": { "slot": { "type": "string" } } } },
+            "configPages": { "type": "array", "items": { "type": "object", "additionalProperties": false, "properties": { "id": { "type": "string" } } } }
+          }
+        }
+      },
+      "description": "plugin.json projected onto what Fliks' capabilities() reads (server/crates/plugin-manifest/src/manifest.rs), so an admin sees the permissions before installing. Keys are present only when plugin.json has them; the projection (scripts/lib/entry-manifest.mjs) must follow capabilities() when it changes. Its id, version, kind, pluginApi and fliks must equal the entry's. Package plugin records it with the sha256 of every newly packaged version."
     },
     "logo": {
       "type": "string",
