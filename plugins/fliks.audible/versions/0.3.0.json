@@ -8,5 +8,52 @@
   "pluginApi": 3,
   "fliks": ">=6.0.0 <7.0.0",
   "zipUrl": "https://github.com/fliks-app/plugins/releases/download/audible-v0.3.0/fliks.audible-0.3.0.fkplugin",
-  "sha256": "f585e19fbd3203d34eda883a5b9e2710bff1a98cd87b4dfb0ae2199a9213df81"
+  "sha256": "f585e19fbd3203d34eda883a5b9e2710bff1a98cd87b4dfb0ae2199a9213df81",
+  "manifest": {
+    "author": "Fliks",
+    "database": {
+      "coreRefs": [],
+      "schema": false
+    },
+    "description": "Audiobook metadata from the unofficial Audible catalog: search and editions by ASIN.",
+    "fliks": ">=6.0.0 <7.0.0",
+    "id": "fliks.audible",
+    "ingestRoots": [],
+    "kind": "process",
+    "license": "AGPL-3.0-or-later",
+    "logo": "logo.svg",
+    "memoryMb": 64,
+    "name": "Audible",
+    "pluginApi": 3,
+    "provider": {
+      "editionNamespaces": [
+        "asin"
+      ],
+      "imageHosts": [
+        "m.media-amazon.com"
+      ],
+      "kinds": {
+        "book": [
+          "search",
+          "edition"
+        ]
+      },
+      "limits": {
+        "burst": 1,
+        "ratePerSec": 1
+      },
+      "namespaces": [
+        {
+          "name": "audible"
+        }
+      ],
+      "snapshotTtlSecs": {
+        "edition": 2592000
+      }
+    },
+    "routes": [],
+    "runtime": "wasm",
+    "scopes": [],
+    "version": "0.3.0"
+  }
 }

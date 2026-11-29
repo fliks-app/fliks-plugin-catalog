@@ -8,5 +8,73 @@
   "pluginApi": 3,
   "fliks": ">=6.1.0 <7.0.0",
   "zipUrl": "https://github.com/fliks-app/plugins/releases/download/lrclib-v0.2.1/fliks.lrclib-0.2.1.fkplugin",
-  "sha256": "313413eed52af97425aaed751a62d0491dcbdece416b008985fc61eb09236a28"
+  "sha256": "313413eed52af97425aaed751a62d0491dcbdece416b008985fc61eb09236a28",
+  "manifest": {
+    "author": "Fliks",
+    "database": {
+      "coreRefs": [],
+      "schema": false
+    },
+    "description": "Synced and plain lyrics from LRCLIB, matched on title, artist, album and duration.",
+    "fliks": ">=6.1.0 <7.0.0",
+    "homepage": "https://lrclib.net",
+    "id": "fliks.lrclib",
+    "ingestRoots": [],
+    "kind": "process",
+    "license": "AGPL-3.0-or-later",
+    "logo": "logo.svg",
+    "memoryMb": 64,
+    "name": "LRCLIB",
+    "pluginApi": 3,
+    "provider": {
+      "kinds": {
+        "album": [
+          "lyrics"
+        ]
+      },
+      "limits": {
+        "burst": 2,
+        "ratePerSec": 1.5
+      },
+      "namespaces": [
+        {
+          "idPattern": "^[1-9][0-9]{0,11}$",
+          "label": "LRCLIB",
+          "name": "fliks.lrclib:lrclib"
+        }
+      ],
+      "requestTimeoutMs": 15000
+    },
+    "routes": [],
+    "runtime": "wasm",
+    "scopes": [],
+    "ui": {
+      "configPages": [
+        {
+          "fields": [
+            {
+              "kind": "caption",
+              "textKey": "lrclib.config.attribution"
+            }
+          ],
+          "id": "general",
+          "labelKey": "lrclib.config.title",
+          "subtitleKey": "lrclib.config.subtitle"
+        }
+      ],
+      "contributions": [
+        {
+          "action": {
+            "kind": "route",
+            "path": "/admin/settings/plugins/fliks.lrclib/general"
+          },
+          "id": "fliks-lrclib.settings.general",
+          "labelKey": "lrclib.config.title",
+          "slot": "settings.page",
+          "weight": 100
+        }
+      ]
+    },
+    "version": "0.2.1"
+  }
 }

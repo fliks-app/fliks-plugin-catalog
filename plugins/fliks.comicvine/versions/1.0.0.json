@@ -8,5 +8,92 @@
   "pluginApi": 3,
   "fliks": ">=7.0.0 <8.0.0",
   "zipUrl": "https://github.com/fliks-app/plugins/releases/download/comicvine-v1.0.0/fliks.comicvine-1.0.0.fkplugin",
-  "sha256": "77bb6770053c533e6070db4999e23eb409e7051b79f69c06b760a8fab45dc465"
+  "sha256": "77bb6770053c533e6070db4999e23eb409e7051b79f69c06b760a8fab45dc465",
+  "manifest": {
+    "author": "Fliks",
+    "database": {
+      "coreRefs": [],
+      "schema": false
+    },
+    "description": "Comic volume and issue metadata from Comic Vine, for non-commercial use only. Needs your own API key.",
+    "fliks": ">=7.0.0 <8.0.0",
+    "homepage": "https://comicvine.gamespot.com",
+    "id": "fliks.comicvine",
+    "ingestRoots": [],
+    "kind": "process",
+    "license": "AGPL-3.0-or-later",
+    "logo": "logo.svg",
+    "memoryMb": 64,
+    "name": "Comic Vine",
+    "pluginApi": 3,
+    "provider": {
+      "imageHosts": [
+        "comicvine.gamespot.com"
+      ],
+      "kinds": {
+        "comic": [
+          "search",
+          "work",
+          "children"
+        ]
+      },
+      "limits": {
+        "burst": 2,
+        "ratePerSec": 0.05
+      },
+      "namespaces": [
+        {
+          "idPattern": "^[0-9]{1,12}$",
+          "label": "ComicVine",
+          "name": "fliks.comicvine:comicvine"
+        }
+      ],
+      "requestTimeoutMs": 15000,
+      "requires": [
+        "apiKey"
+      ],
+      "snapshotTtlSecs": {
+        "children": 0,
+        "work": 0
+      }
+    },
+    "routes": [],
+    "runtime": "wasm",
+    "scopes": [],
+    "ui": {
+      "configPages": [
+        {
+          "fields": [
+            {
+              "hint": "comicvine.config.apiKey_hint",
+              "key": "apiKey",
+              "labelKey": "comicvine.config.apiKey",
+              "secret": true,
+              "type": "text"
+            },
+            {
+              "kind": "caption",
+              "textKey": "comicvine.config.attribution"
+            }
+          ],
+          "id": "general",
+          "labelKey": "comicvine.config.title",
+          "subtitleKey": "comicvine.config.subtitle"
+        }
+      ],
+      "contributions": [
+        {
+          "action": {
+            "kind": "route",
+            "path": "/admin/settings/plugins/fliks.comicvine/general"
+          },
+          "id": "fliks-comicvine.settings.general",
+          "labelKey": "comicvine.config.title",
+          "slot": "settings.page",
+          "weight": 100
+        }
+      ]
+    },
+    "version": "1.0.0"
+  }
 }

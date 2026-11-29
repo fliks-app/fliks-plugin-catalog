@@ -8,5 +8,53 @@
   "pluginApi": 3,
   "fliks": ">=7.0.0 <8.0.0",
   "zipUrl": "https://github.com/fliks-app/plugins/releases/download/googlebooks-v1.0.0/fliks.googlebooks-1.0.0.fkplugin",
-  "sha256": "576618432c00a953ced91964335a290f535d74e76e90c95a8df22ec3f15e16c8"
+  "sha256": "576618432c00a953ced91964335a290f535d74e76e90c95a8df22ec3f15e16c8",
+  "manifest": {
+    "author": "Fliks",
+    "database": {
+      "coreRefs": [],
+      "schema": false
+    },
+    "description": "Book metadata from Google Books: search and editions by ISBN or volume id.",
+    "fliks": ">=7.0.0 <8.0.0",
+    "id": "fliks.googlebooks",
+    "ingestRoots": [],
+    "kind": "process",
+    "license": "AGPL-3.0-or-later",
+    "logo": "logo.svg",
+    "memoryMb": 64,
+    "name": "Google Books",
+    "pluginApi": 3,
+    "provider": {
+      "editionNamespaces": [
+        "isbn",
+        "googlebooks"
+      ],
+      "imageHosts": [
+        "books.google.com"
+      ],
+      "kinds": {
+        "book": [
+          "search",
+          "edition"
+        ]
+      },
+      "limits": {
+        "burst": 1,
+        "ratePerSec": 1
+      },
+      "namespaces": [
+        {
+          "name": "googlebooks"
+        }
+      ],
+      "snapshotTtlSecs": {
+        "edition": 2592000
+      }
+    },
+    "routes": [],
+    "runtime": "wasm",
+    "scopes": [],
+    "version": "1.0.0"
+  }
 }

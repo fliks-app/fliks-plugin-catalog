@@ -8,5 +8,112 @@
   "pluginApi": 3,
   "fliks": ">=6.1.0 <7.0.0",
   "zipUrl": "https://github.com/fliks-app/plugins/releases/download/musicbrainz-v0.3.0/fliks.musicbrainz-0.3.0.fkplugin",
-  "sha256": "4076e5922eb94221cecd226743c50491a8da843050154dbd0cf9953464528912"
+  "sha256": "4076e5922eb94221cecd226743c50491a8da843050154dbd0cf9953464528912",
+  "manifest": {
+    "author": "Fliks",
+    "database": {
+      "coreRefs": [],
+      "schema": false
+    },
+    "description": "Album, release and artist metadata from MusicBrainz, with cover art from the Cover Art Archive and optional ListenBrainz popularity.",
+    "fliks": ">=6.1.0 <7.0.0",
+    "homepage": "https://musicbrainz.org",
+    "id": "fliks.musicbrainz",
+    "ingestRoots": [],
+    "kind": "process",
+    "license": "AGPL-3.0-or-later",
+    "logo": "logo.svg",
+    "memoryMb": 64,
+    "name": "MusicBrainz",
+    "network": {
+      "internal": true
+    },
+    "pluginApi": 3,
+    "provider": {
+      "editionNamespaces": [
+        "musicbrainz"
+      ],
+      "findBy": [
+        "spotify",
+        "deezer",
+        "isrc"
+      ],
+      "imageHosts": [
+        "coverartarchive.org",
+        "archive.org"
+      ],
+      "kinds": {
+        "album": [
+          "search",
+          "work",
+          "children",
+          "edition",
+          "person",
+          "credits",
+          "findBy"
+        ]
+      },
+      "limits": {
+        "burst": 1,
+        "ratePerSec": 1
+      },
+      "namespaces": [
+        {
+          "name": "musicbrainz"
+        }
+      ],
+      "requestTimeoutMs": 60000,
+      "snapshotTtlSecs": {
+        "children": 2592000,
+        "credits": 86400,
+        "edition": 2592000,
+        "person": 86400,
+        "work": 2592000
+      }
+    },
+    "routes": [],
+    "runtime": "wasm",
+    "scopes": [],
+    "ui": {
+      "configPages": [
+        {
+          "fields": [
+            {
+              "hint": "musicbrainz.config.baseUrl_hint",
+              "key": "baseUrl",
+              "labelKey": "musicbrainz.config.baseUrl",
+              "type": "text"
+            },
+            {
+              "hint": "musicbrainz.config.listenbrainzToken_hint",
+              "key": "listenbrainzToken",
+              "labelKey": "musicbrainz.config.listenbrainzToken",
+              "secret": true,
+              "type": "text"
+            },
+            {
+              "kind": "caption",
+              "textKey": "musicbrainz.config.attribution"
+            }
+          ],
+          "id": "general",
+          "labelKey": "musicbrainz.config.title",
+          "subtitleKey": "musicbrainz.config.subtitle"
+        }
+      ],
+      "contributions": [
+        {
+          "action": {
+            "kind": "route",
+            "path": "/admin/settings/plugins/fliks.musicbrainz/general"
+          },
+          "id": "fliks-musicbrainz.settings.general",
+          "labelKey": "musicbrainz.config.title",
+          "slot": "settings.page",
+          "weight": 100
+        }
+      ]
+    },
+    "version": "0.3.0"
+  }
 }

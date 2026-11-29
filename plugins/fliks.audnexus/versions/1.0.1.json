@@ -8,5 +8,56 @@
   "pluginApi": 3,
   "fliks": ">=7.0.0 <8.0.0",
   "zipUrl": "https://github.com/fliks-app/plugins/releases/download/audnexus-v1.0.1/fliks.audnexus-1.0.1.fkplugin",
-  "sha256": "67f15273a794b860bbed9da2bb233ba0326c151815f3f8df55ce337a2fa04bae"
+  "sha256": "67f15273a794b860bbed9da2bb233ba0326c151815f3f8df55ce337a2fa04bae",
+  "manifest": {
+    "author": "Fliks",
+    "database": {
+      "coreRefs": [],
+      "schema": false
+    },
+    "description": "Audiobook metadata and chapters from Audnexus, by ASIN.",
+    "fliks": ">=7.0.0 <8.0.0",
+    "id": "fliks.audnexus",
+    "ingestRoots": [],
+    "kind": "process",
+    "license": "AGPL-3.0-or-later",
+    "logo": "logo.svg",
+    "memoryMb": 64,
+    "name": "Audnexus",
+    "pluginApi": 3,
+    "provider": {
+      "chapterNamespaces": [
+        "asin"
+      ],
+      "editionNamespaces": [
+        "asin"
+      ],
+      "imageHosts": [
+        "m.media-amazon.com",
+        "images-na.ssl-images-amazon.com"
+      ],
+      "kinds": {
+        "book": [
+          "edition",
+          "chapters"
+        ]
+      },
+      "limits": {
+        "burst": 1,
+        "ratePerSec": 1
+      },
+      "namespaces": [
+        {
+          "name": "audnexus"
+        }
+      ],
+      "snapshotTtlSecs": {
+        "edition": 2592000
+      }
+    },
+    "routes": [],
+    "runtime": "wasm",
+    "scopes": [],
+    "version": "1.0.1"
+  }
 }

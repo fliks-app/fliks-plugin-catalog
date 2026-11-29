@@ -4,6 +4,7 @@
 // `src/` is the input a new version is built from — publishing one necessarily rewrites it.
 // Retiring a whole plugin (its directory gone at head) deletes its versions together, never one.
 import { execSync } from 'node:child_process';
+import { isDeepStrictEqual } from 'node:util';
 
 /** The checksum-pinned artefacts a published version is installed against. */
 const PUBLISHED = /^plugins\/[^/]+\/(versions\/.*\.json|dist\/.*)$/;
@@ -15,7 +16,15 @@ const NEW_VERSION = /^plugins\/[^/]+\/versions\/.*\.json$/;
 
 /** `readAtHead(path)`: the added descriptor's text; a new wasm-era version must leave sha256 at zeros,
  *  because `Package plugin` signs the archive and records the real checksum itself. */
-export function violationsIn(nameStatusDiff, retired = new Set(), readAtHead = () => null) {
+/** Adding the derived `manifest` to a descriptor leaves everything the checksum pins untouched. */
+function onlyAddsManifest(path, readAtBase, readAtHead) {
+  const [base, head] = [readAtBase(path), readAtHead(path)];
+  if (!NEW_VERSION.test(path) || !base || !head) return false;
+  const { manifest, ...rest } = JSON.parse(head);
+  return manifest !== undefined && isDeepStrictEqual(rest, JSON.parse(base));
+}
+
+export function violationsIn(nameStatusDiff, retired = new Set(), readAtHead = () => null, readAtBase = () => null) {
   const out = [];
   for (const line of nameStatusDiff.split('\n').filter(Boolean)) {
     const [status, ...pathParts] = line.split('\t');
@@ -32,6 +41,7 @@ export function violationsIn(nameStatusDiff, retired = new Set(), readAtHead = (
     const touched = status.startsWith('R') ? pathParts.slice(0, 1) : pathParts;
     for (const path of touched) {
       if (status === 'D' && retired.has(path.split('/')[1])) continue;
+      if (status === 'M' && onlyAddsManifest(path, readAtBase, readAtHead)) continue;
       if (PUBLISHED.test(path)) {
         out.push(
           `${path}: status "${status}" — a published version's descriptor and archive are immutable; add a new version instead`,
@@ -62,7 +72,8 @@ function main() {
   const retired = new Set(
     [...deleted].filter((id) => execSync(`git ls-tree --name-only ${head} plugins/${id}`, { encoding: 'utf8' }).trim() === ''),
   );
-  const violations = violationsIn(diff, retired, (p) => execSync(`git show ${head}:${p}`, { encoding: 'utf8' }));
+  const show = (ref) => (p) => execSync(`git show ${ref}:${p}`, { encoding: 'utf8' });
+  const violations = violationsIn(diff, retired, show(head), (p) => show(base)(p));
 
   if (violations.length > 0) {
     console.error(`check-pr-shape: ${violations.length} violation(s):\n${violations.map((v) => `  - ${v}`).join('\n')}`);

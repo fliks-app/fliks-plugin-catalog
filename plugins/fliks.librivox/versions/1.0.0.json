@@ -8,5 +8,155 @@
   "pluginApi": 3,
   "fliks": ">=7.0.0 <8.0.0",
   "zipUrl": "https://github.com/fliks-app/plugins/releases/download/librivox-v1.0.0/fliks.librivox-1.0.0.fkplugin",
-  "sha256": "3c5a48b52ca584e8f2d0352ef55adc85b7dc78bd1af20522419b0a39bb0b8405"
+  "sha256": "3c5a48b52ca584e8f2d0352ef55adc85b7dc78bd1af20522419b0a39bb0b8405",
+  "manifest": {
+    "author": "Fliks",
+    "database": {
+      "coreRefs": [],
+      "schema": false
+    },
+    "description": "Search LibriVox and add its free audiobooks to the library.",
+    "fliks": ">=7.0.0 <8.0.0",
+    "id": "fliks.librivox",
+    "ingestRoots": [],
+    "kind": "process",
+    "license": "AGPL-3.0-or-later",
+    "logo": "logo.svg",
+    "memoryMb": 384,
+    "name": "LibriVox",
+    "permissions": [
+      "books"
+    ],
+    "pluginApi": 3,
+    "provider": {
+      "kinds": {
+        "book": [
+          "search",
+          "work"
+        ]
+      },
+      "limits": {
+        "burst": 2,
+        "ratePerSec": 1
+      },
+      "namespaces": [
+        {
+          "idPattern": "^[1-9][0-9]{0,7}$",
+          "label": "LibriVox",
+          "name": "fliks.librivox:id"
+        }
+      ],
+      "snapshotTtlSecs": {
+        "work": 2592000
+      }
+    },
+    "routes": [
+      {
+        "method": "GET",
+        "path": "/search",
+        "policy": "read:plugin:fliks.librivox:books"
+      },
+      {
+        "method": "POST",
+        "path": "/add/:id",
+        "policy": "create:plugin:fliks.librivox:books"
+      }
+    ],
+    "runtime": "wasm",
+    "scopes": [
+      "media:read",
+      "media:create",
+      "ingest:write"
+    ],
+    "ui": {
+      "configPages": [
+        {
+          "columns": [
+            {
+              "key": "title",
+              "labelKey": "librivox.columns.title"
+            },
+            {
+              "key": "authors",
+              "labelKey": "librivox.columns.authors"
+            },
+            {
+              "key": "language",
+              "labelKey": "librivox.columns.language",
+              "nowrap": true
+            }
+          ],
+          "filters": [
+            {
+              "key": "q",
+              "kind": "search",
+              "placeholderKey": "librivox.search_placeholder"
+            }
+          ],
+          "icon": "headphones",
+          "id": "search",
+          "kind": "table",
+          "labelKey": "librivox.title",
+          "list": "/search",
+          "rowActions": [
+            {
+              "confirmKey": "librivox.actions.add_confirm",
+              "kind": "proxy",
+              "labelKey": "librivox.actions.add",
+              "method": "POST",
+              "path": "/add/:id",
+              "when": [
+                "hasPermission:create:plugin:fliks.librivox:books"
+              ]
+            }
+          ],
+          "subtitleKey": "librivox.subtitle"
+        },
+        {
+          "fields": [
+            {
+              "hint": "librivox.settings.library_id_hint",
+              "key": "libraryId",
+              "labelKey": "librivox.settings.library_id",
+              "min": 1,
+              "type": "number"
+            }
+          ],
+          "icon": "headphones",
+          "id": "settings",
+          "kind": "form",
+          "labelKey": "librivox.settings.title",
+          "subtitleKey": "librivox.settings.subtitle"
+        }
+      ],
+      "contributions": [
+        {
+          "action": {
+            "kind": "route",
+            "path": "/plugins/fliks.librivox/search"
+          },
+          "icon": "headphones",
+          "id": "fliks-librivox.nav.search",
+          "labelKey": "librivox.title",
+          "slot": "nav.acquisition",
+          "weight": 410,
+          "when": [
+            "hasPermission:read:plugin:fliks.librivox:books"
+          ]
+        },
+        {
+          "action": {
+            "kind": "route",
+            "path": "/admin/settings/plugins/fliks.librivox/settings"
+          },
+          "icon": "headphones",
+          "id": "fliks-librivox.settings.general",
+          "labelKey": "librivox.settings.title",
+          "slot": "settings.page",
+          "weight": 410
+        }
+      ]
+    },
+    "version": "1.0.0"
+  }
 }

@@ -54,3 +54,13 @@ test('categories.json names known plugins with known categories', () => {
   assert.match(validateCategories({ 'fliks.download': 'indexers' }, ['fliks.download']).join(), /must be one of/);
   assert.match(validateCategories({ 'fliks.gone': 'other' }, ['fliks.download']).join(), /is no plugin/);
 });
+
+test('manifest: an object agreeing with the entry, without i18n or files', () => {
+  const manifest = { id: base.id, version: base.version, kind: base.kind, pluginApi: 2, fliks: base.fliks, scopes: ['media:read'] };
+  assert.equal(validateEntry({ ...base, manifest }).ok, true);
+  assert.match(errors({ ...base, manifest: [] }).join(), /"manifest" must be an object/);
+  assert.match(errors({ ...base, manifest: { ...manifest, pluginApi: 3 } }).join(), /manifest\.pluginApi/);
+  assert.match(errors({ ...base, manifest: { ...manifest, kind: 'data' } }).join(), /manifest\.kind/);
+  assert.match(errors({ ...base, manifest: { ...manifest, files: {} } }).join(), /must not carry "files"/);
+  assert.match(errors({ ...base, manifest: { ...manifest, i18n: {} } }).join(), /must not carry "i18n"/);
+});

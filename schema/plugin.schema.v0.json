@@ -81,6 +81,11 @@
       "pattern": "^[0-9a-f]{64}$",
       "description": "Lowercase hex sha256 of the exact .fkplugin archive bytes at zipUrl. Checked (A2) against the downloaded bytes before any archive guard runs \u2014 this is the value that makes the catalog itself part of the trust chain, not just a directory."
     },
+    "manifest": {
+      "type": "object",
+      "not": { "anyOf": [{ "required": ["i18n"] }, { "required": ["files"] }] },
+      "description": "The version's plugin.json without its i18n and files keys, so an admin sees the permissions (ui, events, kind, scopes, ingestRoots, jobs, network, provider, database) before installing. Its id, version, kind, pluginApi and fliks must equal the entry's (checked by validate-entry.mjs). Package plugin records it with the sha256 of every newly packaged version."
+    },
     "logo": {
       "type": "string",
       "format": "uri",

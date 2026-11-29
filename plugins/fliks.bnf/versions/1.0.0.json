@@ -8,5 +8,50 @@
   "pluginApi": 3,
   "fliks": ">=7.0.0 <8.0.0",
   "zipUrl": "https://github.com/fliks-app/plugins/releases/download/bnf-v1.0.0/fliks.bnf-1.0.0.fkplugin",
-  "sha256": "49240c67e428bf14c6ae822576999ac56788b50685d11559fa93fa32fadbde70"
+  "sha256": "49240c67e428bf14c6ae822576999ac56788b50685d11559fa93fa32fadbde70",
+  "manifest": {
+    "author": "Fliks",
+    "database": {
+      "coreRefs": [],
+      "schema": false
+    },
+    "description": "Book metadata from the BnF general catalogue: search and editions by ISBN or notice id.",
+    "fliks": ">=7.0.0 <8.0.0",
+    "id": "fliks.bnf",
+    "ingestRoots": [],
+    "kind": "process",
+    "license": "AGPL-3.0-or-later",
+    "logo": "logo.svg",
+    "memoryMb": 64,
+    "name": "BnF",
+    "pluginApi": 3,
+    "provider": {
+      "editionNamespaces": [
+        "isbn",
+        "bnf"
+      ],
+      "kinds": {
+        "book": [
+          "search",
+          "edition"
+        ]
+      },
+      "limits": {
+        "burst": 1,
+        "ratePerSec": 1
+      },
+      "namespaces": [
+        {
+          "name": "bnf"
+        }
+      ],
+      "snapshotTtlSecs": {
+        "edition": 2592000
+      }
+    },
+    "routes": [],
+    "runtime": "wasm",
+    "scopes": [],
+    "version": "1.0.0"
+  }
 }

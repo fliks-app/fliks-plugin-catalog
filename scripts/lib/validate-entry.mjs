@@ -25,8 +25,10 @@ export const REQUIRED_FIELDS = [
   'sha256',
 ];
 
-/** Accepted but not required — an entry without one simply renders no logo. */
-export const OPTIONAL_FIELDS = ['logo'];
+/** Accepted but not required: no logo renders none; `manifest` is written by Package plugin once the archive is signed. */
+export const OPTIONAL_FIELDS = ['logo', 'manifest'];
+
+const isRecord = (v) => typeof v === 'object' && v !== null && !Array.isArray(v);
 
 /** The rows of the client's installed-plugins page (`categories.json`). */
 export const CATEGORIES = ['metadata', 'download', 'notifications', 'other'];
@@ -98,6 +100,18 @@ export function validateEntry(entry) {
   }
   if ('logo' in entry && (typeof entry.logo !== 'string' || !/^https:\/\//.test(entry.logo))) {
     errors.push('"logo" must be an https URL');
+  }
+  if ('manifest' in entry) {
+    if (!isRecord(entry.manifest)) {
+      errors.push('"manifest" must be an object (the version\'s plugin.json without i18n and files)');
+    } else {
+      for (const k of ['id', 'version', 'kind', 'pluginApi', 'fliks']) {
+        if (entry.manifest[k] !== entry[k]) {
+          errors.push(`"manifest.${k}" ${JSON.stringify(entry.manifest[k])} must equal "${k}" ${JSON.stringify(entry[k])}`);
+        }
+      }
+      for (const k of ['i18n', 'files']) if (k in entry.manifest) errors.push(`"manifest" must not carry "${k}"`);
+    }
   }
   if (typeof entry.sha256 !== 'string' || !SHA256_PATTERN.test(entry.sha256)) {
     errors.push('"sha256" must be 64 lowercase hex characters');

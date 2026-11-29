@@ -12,6 +12,7 @@
 import { createHash, createPrivateKey, createPublicKey, sign as ed25519Sign, verify as ed25519Verify } from 'node:crypto';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
+import { isDeepStrictEqual } from 'node:util';
 import { join, posix, win32 } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { crc32 } from 'node:zlib';
@@ -272,8 +273,16 @@ export function checkLogo({ name, content }) {
   if (/javascript:/i.test(text)) throw new Error('logo.svg contains a javascript: URI');
 }
 
+/** What a version entry carries as `manifest`: plugin.json minus the install-time-only `i18n` and `files`. */
+export function entryManifest({ i18n, files, ...rest }) {
+  return rest;
+}
+
 /** The catalog filters on the entry and the host installs the manifest: they must agree. */
 export function checkAgainstEntry(manifest, entry) {
+  if ('manifest' in entry && !isDeepStrictEqual(entry.manifest, entryManifest(manifest))) {
+    throw new Error('the version entry "manifest" differs from the archive plugin.json without i18n and files');
+  }
   for (const k of ['id', 'version', 'kind', 'pluginApi', 'fliks']) {
     if (manifest[k] !== entry[k]) {
       throw new Error(`plugin.json "${k}" ${JSON.stringify(manifest[k])} differs from the version entry's ${JSON.stringify(entry[k])}`);
@@ -396,6 +405,9 @@ function main() {
     fail(err.message);
   }
   const { zip, manifest, digest } = built;
+
+  const entryPath = join(versionsDir, `${manifest.version}.json`);
+  writeFileSync(entryPath, JSON.stringify({ ...entryFor(manifest.version), manifest: entryManifest(manifest) }, null, 2) + '\n');
 
   // A wasm archive is a release asset, never committed: it has no default output directory.
   if (manifest.runtime === 'wasm' && !outOpt) fail('a wasm plugin needs --out <dir> (its archive is not stored in this repo)');

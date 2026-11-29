@@ -8,5 +8,103 @@
   "pluginApi": 3,
   "fliks": ">=7.0.0 <8.0.0",
   "zipUrl": "https://github.com/fliks-app/plugins/releases/download/tmdb-v1.0.1/fliks.tmdb-1.0.1.fkplugin",
-  "sha256": "4966a97662fbb0e35ff237e43a91d5f1ef1316bdcdac76663ae232d88ed60e9c"
+  "sha256": "4966a97662fbb0e35ff237e43a91d5f1ef1316bdcdac76663ae232d88ed60e9c",
+  "manifest": {
+    "author": "Fliks",
+    "database": {
+      "coreRefs": [],
+      "schema": false
+    },
+    "description": "Movie and series metadata, images, people and lists from The Movie Database.",
+    "fliks": ">=7.0.0 <8.0.0",
+    "id": "fliks.tmdb",
+    "ingestRoots": [],
+    "kind": "process",
+    "license": "AGPL-3.0-or-later",
+    "logo": "logo.svg",
+    "memoryMb": 64,
+    "name": "TMDB",
+    "pluginApi": 3,
+    "provider": {
+      "findBy": [
+        "imdb",
+        "tvdb"
+      ],
+      "imageHosts": [
+        "image.tmdb.org"
+      ],
+      "kinds": {
+        "movie": [
+          "search",
+          "work",
+          "person",
+          "credits",
+          "findBy",
+          "lists"
+        ],
+        "series": [
+          "search",
+          "work",
+          "children",
+          "childStubs",
+          "person",
+          "credits",
+          "findBy",
+          "lists"
+        ]
+      },
+      "limits": {
+        "burst": 40,
+        "ratePerSec": 40
+      },
+      "namespaces": [
+        {
+          "name": "tmdb"
+        }
+      ],
+      "requestTimeoutMs": 10000,
+      "requires": [
+        "apiKey"
+      ],
+      "snapshotTtlSecs": {
+        "children": 0,
+        "work": 0
+      }
+    },
+    "routes": [],
+    "runtime": "wasm",
+    "scopes": [],
+    "ui": {
+      "configPages": [
+        {
+          "fields": [
+            {
+              "default": "fliks:apiKey",
+              "hint": "tmdb.config.apiKey_hint",
+              "key": "apiKey",
+              "labelKey": "tmdb.config.apiKey",
+              "secret": true,
+              "type": "text"
+            }
+          ],
+          "id": "general",
+          "labelKey": "tmdb.config.title",
+          "subtitleKey": "tmdb.config.subtitle"
+        }
+      ],
+      "contributions": [
+        {
+          "action": {
+            "kind": "route",
+            "path": "/admin/settings/plugins/fliks.tmdb/general"
+          },
+          "id": "fliks-tmdb.settings.general",
+          "labelKey": "tmdb.config.title",
+          "slot": "settings.page",
+          "weight": 100
+        }
+      ]
+    },
+    "version": "1.0.1"
+  }
 }

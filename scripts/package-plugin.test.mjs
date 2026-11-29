@@ -71,7 +71,7 @@ import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
-  assertEntryCaps, buildArchive, checkAgainstEntry, checkFiles, checkManifest, checkLogo, ENTRY_CAPS, MAX_ARCHIVE_BYTES, MAX_TOTAL_BYTES,
+  assertEntryCaps, buildArchive, checkAgainstEntry, checkFiles, entryManifest, checkManifest, checkLogo, ENTRY_CAPS, MAX_ARCHIVE_BYTES, MAX_TOTAL_BYTES,
 } from './package-plugin.mjs';
 
 const { privateKey: KEY } = generateKeyPairSync('ed25519');
@@ -206,6 +206,15 @@ test('checkAgainstEntry: id, version, kind, pluginApi and fliks match the versio
   }
 });
 
+test('checkAgainstEntry: an entry manifest must equal plugin.json without i18n and files', () => {
+  const m = { ...MANIFEST, i18n: { en: {} } };
+  const stripped = entryManifest(m);
+  assert.ok(!('i18n' in stripped) && !('files' in stripped) && stripped.id === MANIFEST.id);
+  checkAgainstEntry(m, { ...ENTRY, manifest: stripped });
+  assert.throws(() => checkAgainstEntry(m, { ...ENTRY, manifest: { ...stripped, scopes: [] } }), /"manifest" differs/);
+  assert.throws(() => checkAgainstEntry(m, { ...ENTRY, manifest: m }), /"manifest" differs/);
+});
+
 test('assertEntryCaps: per-name caps (signature 256 B) and 48 MiB in total', () => {
   const entry = (name, n) => ({ name, content: Buffer.alloc(n) });
   for (const [name, cap] of Object.entries(ENTRY_CAPS)) {
@@ -274,6 +283,7 @@ test('cli: a wasm plugin refuses to package without --out, and writes the archiv
   const ok = run('--out', out, '--versions', versions);
   assert.equal(ok.status, 0, ok.stderr);
   assert.ok(existsSync(join(out, 'fliks.x-1.0.0.fkplugin')));
+  assert.deepEqual(JSON.parse(readFileSync(join(versions, '1.0.0.json'), 'utf8')).manifest, entryManifest(MANIFEST));
 });
 
 // --- the unsigned archive `cargo xtask package` publishes --------------------------------------

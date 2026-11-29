@@ -135,6 +135,7 @@ function main() {
         fliks: e.fliks,
         zipUrl: e.zipUrl,
         sha256: e.sha256,
+        ...(e.manifest ? { manifest: e.manifest } : {}),
       })),
     });
   }

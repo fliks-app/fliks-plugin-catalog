@@ -76,6 +76,12 @@ test keys.
    }
    ```
 
+   Do not write `manifest` by hand: `Package plugin` adds it (see below). It is the version's
+   `plugin.json` without `i18n` and `files`, copied into `catalog.json` so the admin shows a
+   plugin's permissions (`ui`, `events`, `kind`, `scopes`, `ingestRoots`, `jobs`, `network`,
+   `provider`, `database`) before it is installed. `id`, `version`, `kind`, `pluginApi` and
+   `fliks` inside it must equal the entry's.
+
    For `pluginApi` 2 and above, PR shape refuses a new version whose `sha256` is not all zeros:
    leave it at zeros, `Package plugin` signs the archive and records the real checksum.
 
@@ -115,7 +121,8 @@ Once it is merged, run `Package plugin` with `pluginId` and `version`. It downlo
 from the release and refuses it unless it is a store-only zip of `plugin.json`, `plugin.wasm` and
 a logo whose `plugin.json` is byte-identical to the committed one. It then checks the manifest,
 `files` and logo as the host does at install, signs, replaces the asset on the same release with
-the signed `.fkplugin` and records its sha256. A re-run can only reproduce the recorded
+the signed `.fkplugin` and records its sha256 and the entry's `manifest` (`plugin.json` without
+`i18n` and `files`; packaging refuses an entry whose `manifest` differs from the archive's). A re-run can only reproduce the recorded
 archive. Nothing is stored under `dist/` (older archives stay). The upload needs the secret
 `PLUGIN_REPO_TOKEN`, a fine-grained token with `Contents: read and write` on `fliks-app/plugins`
 and the `fk-plugin-*` repos, because the default `GITHUB_TOKEN` is scoped to this repo. The downloads use

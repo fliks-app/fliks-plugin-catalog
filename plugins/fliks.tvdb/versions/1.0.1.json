@@ -8,5 +8,100 @@
   "pluginApi": 3,
   "fliks": ">=7.0.0 <8.0.0",
   "zipUrl": "https://github.com/fliks-app/plugins/releases/download/tvdb-v1.0.1/fliks.tvdb-1.0.1.fkplugin",
-  "sha256": "15ac9680859124de3a0b76ca31f2e15c59abdd534d76c6616055227cd65a8cf7"
+  "sha256": "15ac9680859124de3a0b76ca31f2e15c59abdd534d76c6616055227cd65a8cf7",
+  "manifest": {
+    "author": "Fliks",
+    "database": {
+      "coreRefs": [],
+      "schema": false
+    },
+    "description": "Movie and series metadata, images, people and credits from TheTVDB.",
+    "fliks": ">=7.0.0 <8.0.0",
+    "id": "fliks.tvdb",
+    "ingestRoots": [],
+    "kind": "process",
+    "license": "AGPL-3.0-or-later",
+    "logo": "logo.svg",
+    "memoryMb": 64,
+    "name": "TheTVDB",
+    "pluginApi": 3,
+    "provider": {
+      "findBy": [
+        "imdb"
+      ],
+      "imageHosts": [
+        "artworks.thetvdb.com"
+      ],
+      "kinds": {
+        "movie": [
+          "search",
+          "work",
+          "person",
+          "credits",
+          "findBy"
+        ],
+        "series": [
+          "search",
+          "work",
+          "children",
+          "childStubs",
+          "person",
+          "credits",
+          "findBy"
+        ]
+      },
+      "limits": {
+        "burst": 10,
+        "ratePerSec": 10
+      },
+      "namespaces": [
+        {
+          "name": "tvdb"
+        }
+      ],
+      "requestTimeoutMs": 10000,
+      "requires": [
+        "apiKey"
+      ],
+      "snapshotTtlSecs": {
+        "children": 0,
+        "work": 0
+      }
+    },
+    "routes": [],
+    "runtime": "wasm",
+    "scopes": [],
+    "ui": {
+      "configPages": [
+        {
+          "fields": [
+            {
+              "default": "fliks:apiKey",
+              "hint": "tvdb.config.apiKey_hint",
+              "key": "apiKey",
+              "labelKey": "tvdb.config.apiKey",
+              "secret": true,
+              "type": "text"
+            }
+          ],
+          "id": "general",
+          "labelKey": "tvdb.config.title",
+          "subtitleKey": "tvdb.config.subtitle"
+        }
+      ],
+      "contributions": [
+        {
+          "action": {
+            "kind": "route",
+            "path": "/admin/settings/plugins/fliks.tvdb/general"
+          },
+          "id": "fliks-tvdb.settings.general",
+          "labelKey": "tvdb.config.title",
+          "slot": "settings.page",
+          "weight": 100
+        }
+      ]
+    },
+    "version": "1.0.1"
+  }
 }

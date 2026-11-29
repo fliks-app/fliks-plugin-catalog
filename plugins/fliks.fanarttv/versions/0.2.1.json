@@ -8,5 +8,101 @@
   "pluginApi": 3,
   "fliks": ">=6.1.0 <7.0.0",
   "zipUrl": "https://github.com/fliks-app/plugins/releases/download/fanarttv-v0.2.1/fliks.fanarttv-0.2.1.fkplugin",
-  "sha256": "42fdac58a4d11e25b48a07ec37dc7c4b38314a69918394678b05a6aaaf21ebc1"
+  "sha256": "42fdac58a4d11e25b48a07ec37dc7c4b38314a69918394678b05a6aaaf21ebc1",
+  "manifest": {
+    "author": "Fliks",
+    "database": {
+      "coreRefs": [],
+      "schema": false
+    },
+    "description": "Artist images and album covers from Fanart.tv, keyed by MusicBrainz ids.",
+    "fliks": ">=6.1.0 <7.0.0",
+    "homepage": "https://fanart.tv",
+    "id": "fliks.fanarttv",
+    "ingestRoots": [],
+    "kind": "process",
+    "license": "AGPL-3.0-or-later",
+    "logo": "logo.svg",
+    "memoryMb": 64,
+    "name": "Fanart.tv",
+    "pluginApi": 3,
+    "provider": {
+      "findBy": [
+        "musicbrainz"
+      ],
+      "imageHosts": [
+        "assets.fanart.tv"
+      ],
+      "kinds": {
+        "album": [
+          "work",
+          "person",
+          "findBy"
+        ]
+      },
+      "limits": {
+        "burst": 2,
+        "ratePerSec": 2
+      },
+      "namespaces": [
+        {
+          "name": "fanarttv"
+        }
+      ],
+      "requestTimeoutMs": 15000,
+      "requires": [
+        "apiKey"
+      ],
+      "snapshotTtlSecs": {
+        "person": 2592000,
+        "work": 2592000
+      }
+    },
+    "routes": [],
+    "runtime": "wasm",
+    "scopes": [],
+    "ui": {
+      "configPages": [
+        {
+          "fields": [
+            {
+              "default": "fliks:apiKey",
+              "hint": "fanarttv.config.apiKey_hint",
+              "key": "apiKey",
+              "labelKey": "fanarttv.config.apiKey",
+              "secret": true,
+              "type": "text"
+            },
+            {
+              "hint": "fanarttv.config.clientKey_hint",
+              "key": "clientKey",
+              "labelKey": "fanarttv.config.clientKey",
+              "secret": true,
+              "type": "text"
+            },
+            {
+              "kind": "caption",
+              "textKey": "fanarttv.config.attribution"
+            }
+          ],
+          "id": "general",
+          "labelKey": "fanarttv.config.title",
+          "subtitleKey": "fanarttv.config.subtitle"
+        }
+      ],
+      "contributions": [
+        {
+          "action": {
+            "kind": "route",
+            "path": "/admin/settings/plugins/fliks.fanarttv/general"
+          },
+          "id": "fliks-fanarttv.settings.general",
+          "labelKey": "fanarttv.config.title",
+          "slot": "settings.page",
+          "weight": 100
+        }
+      ]
+    },
+    "version": "0.2.1"
+  }
 }
