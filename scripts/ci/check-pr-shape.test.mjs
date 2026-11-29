@@ -44,3 +44,14 @@ test('a new wasm-era version must leave sha256 at zeros', () => {
   assert.deepEqual(violationsIn(line, new Set(), read('0'.repeat(64))), []);
   assert.match(violationsIn(line, new Set(), read('a'.repeat(64)))[0], /leave sha256 at zeros/);
 });
+
+test('resetting only the sha256 of a published descriptor to zeros is allowed, any other edit is not', () => {
+  const line = 'M\tplugins/x/versions/1.0.0.json';
+  const old = { id: 'x', pluginApi: 3, sha256: 'a'.repeat(64) };
+  const at = (o) => () => JSON.stringify(o);
+  const z = '0'.repeat(64);
+  assert.deepEqual(violationsIn(line, new Set(), at({ ...old, sha256: z }), at(old)), []);
+  assert.equal(violationsIn(line, new Set(), at({ ...old, sha256: 'b'.repeat(64) }), at(old)).length, 1);
+  assert.equal(violationsIn(line, new Set(), at({ ...old, sha256: z, id: 'y' }), at(old)).length, 1);
+  assert.equal(violationsIn(line, new Set(), at({ ...old, sha256: 'a'.repeat(64) }), at({ ...old, sha256: z })).length, 1);
+});
