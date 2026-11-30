@@ -1,0 +1,20 @@
+# Flags a plugin released in fliks-app/plugins whose newest version is not in the catalog yet.
+name: Check releases are catalogued
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Released tags missing from the catalog
+        env:
+          GH_TOKEN: ${{ secrets.PLUGIN_REPO_TOKEN }}
+        run: gh api --paginate repos/fliks-app/plugins/releases --jq '.[].tag_name' | node scripts/ci/check-released-in-catalog.mjs

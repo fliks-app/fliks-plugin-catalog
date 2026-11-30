@@ -37,7 +37,7 @@
   "description": "Torrent search on Torznab indexers, torrent client management and the acquisition grab pipeline for Fliks.",
   "files": {
     "logo.svg": "a99e06113fe7eb26d4ad9b060015f78d61d1d51810985e089126702d67da5d7e",
-    "plugin.wasm": "5a5ab8b71864ed705e6d010e7040f57c40a235b23b820b9536e16afa0bfd0ea2"
+    "plugin.wasm": "7ef194b25ffdee3ea4b6f294a3d3f97fd1ed688f4506bfbe78bc192e7c904858"
   },
   "fliks": ">=7.2.1 <8.0.0",
   "i18n": {
@@ -144,6 +144,7 @@
       "download.grab.errors.no_eligible_release": "No eligible release was found",
       "download.grab.errors.quality_not_allowed": "This release's quality is not allowed by the profile",
       "download.grab.errors.release_expired": "This release is no longer listed — search again",
+      "download.grab.errors.release_unobtainable": "This release cannot be fetched: {{detail}}",
       "download.grab.errors.releases_unobtainable": "No release could be fetched. Last reason: {{detail}}",
       "download.grab.errors.unprofiled": "This title has no quality profile — nothing to grab",
       "download.grab.errors.unsupported_kind": "This plugin only downloads movies and series",
@@ -282,6 +283,7 @@
       "download.grab.errors.no_eligible_release": "Aucune release éligible n’a été trouvée",
       "download.grab.errors.quality_not_allowed": "La qualité de cette release n’est pas autorisée par le profil",
       "download.grab.errors.release_expired": "Cette release n’est plus listée — relancez la recherche",
+      "download.grab.errors.release_unobtainable": "Cette release ne peut pas être récupérée : {{detail}}",
       "download.grab.errors.releases_unobtainable": "Aucune release n’a pu être récupérée. Dernière raison : {{detail}}",
       "download.grab.errors.unprofiled": "Ce titre n’a pas de profil de qualité — rien à télécharger",
       "download.grab.errors.unsupported_kind": "Ce plugin ne télécharge que des films et des séries",
@@ -842,5 +844,5 @@
       }
     }
   },
-  "version": "3.2.1"
+  "version": "3.2.2"
 }

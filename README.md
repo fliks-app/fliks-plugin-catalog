@@ -132,6 +132,8 @@ and the `fk-plugin-*` repos, because the default `GITHUB_TOKEN` is scoped to thi
 `GITHUB_TOKEN`. A `pluginApi` 2 data plugin keeps the in-repo `src/` and Pages path.
 The sha256 and the signature remain the install gate.
 
+`.github/workflows/check-releases.yml` runs daily and fails when a `fliks-app/plugins` release is newer than the catalog's newest version of that plugin (needs `PLUGIN_REPO_TOKEN`).
+
 ## Why "no dependencies"
 
 Every script here is plain Node (`node:crypto`, `node:fs`, `node:path` — nothing
