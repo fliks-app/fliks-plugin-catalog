@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T10:11:00.199Z",
+  "generatedAt": "2026-11-30T15:02:13.017Z",
   "plugins": [
     {
       "id": "fliks.audible",
@@ -7914,6 +7914,48 @@
           "manifest": {
             "id": "fliks.tmdb",
             "version": "1.0.1",
+            "kind": "process",
+            "pluginApi": 3,
+            "fliks": ">=7.0.0 <8.0.0",
+            "scopes": [],
+            "ingestRoots": [],
+            "database": {
+              "coreRefs": []
+            },
+            "provider": {
+              "namespaces": [
+                {
+                  "name": "tmdb"
+                }
+              ],
+              "kinds": {
+                "movie": {},
+                "series": {}
+              }
+            },
+            "ui": {
+              "contributions": [
+                {
+                  "slot": "settings.page"
+                }
+              ],
+              "configPages": [
+                {
+                  "id": "general"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "version": "1.5.0",
+          "pluginApi": 3,
+          "fliks": ">=7.0.0 <8.0.0",
+          "zipUrl": "https://github.com/fliks-app/plugins/releases/download/tmdb-v1.5.0/fliks.tmdb-1.5.0.fkplugin",
+          "sha256": "dcded9125651b9d9cfbd57a617a102ab937acca3d0fee0ae5b2cfcc3d5627285",
+          "manifest": {
+            "id": "fliks.tmdb",
+            "version": "1.5.0",
             "kind": "process",
             "pluginApi": 3,
             "fliks": ">=7.0.0 <8.0.0",
