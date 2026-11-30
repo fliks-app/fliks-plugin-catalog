@@ -8,5 +8,40 @@
   "pluginApi": 3,
   "fliks": ">=7.0.0 <8.0.0",
   "zipUrl": "https://github.com/fliks-app/plugins/releases/download/tvdb-v1.3.0/fliks.tvdb-1.3.0.fkplugin",
-  "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  "sha256": "42bd480cb3ba1db3017d02bccb05e334977ba3a2f6c5577a712a20aa31ce196f",
+  "manifest": {
+    "id": "fliks.tvdb",
+    "version": "1.3.0",
+    "kind": "process",
+    "pluginApi": 3,
+    "fliks": ">=7.0.0 <8.0.0",
+    "scopes": [],
+    "ingestRoots": [],
+    "database": {
+      "coreRefs": []
+    },
+    "provider": {
+      "namespaces": [
+        {
+          "name": "tvdb"
+        }
+      ],
+      "kinds": {
+        "movie": {},
+        "series": {}
+      }
+    },
+    "ui": {
+      "contributions": [
+        {
+          "slot": "settings.page"
+        }
+      ],
+      "configPages": [
+        {
+          "id": "general"
+        }
+      ]
+    }
+  }
 }
