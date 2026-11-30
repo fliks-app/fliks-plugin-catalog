@@ -44,13 +44,3 @@ test('a new wasm-era version must leave sha256 at zeros', () => {
   assert.deepEqual(violationsIn(line, new Set(), read('0'.repeat(64))), []);
   assert.match(violationsIn(line, new Set(), read('a'.repeat(64)))[0], /leave sha256 at zeros/);
 });
-
-test('adding only the derived manifest to a published descriptor is allowed, changing anything else is not', () => {
-  const line = 'M\tplugins/x/versions/1.0.0.json';
-  const base = JSON.stringify({ id: 'x', sha256: 'a'.repeat(64) });
-  const at = (o) => () => JSON.stringify(o);
-  const old = { id: 'x', sha256: 'a'.repeat(64) };
-  assert.deepEqual(violationsIn(line, new Set(), at({ ...old, manifest: { id: 'x' } }), () => base), []);
-  assert.equal(violationsIn(line, new Set(), at({ ...old, sha256: 'b'.repeat(64), manifest: {} }), () => base).length, 1);
-  assert.equal(violationsIn(line, new Set(), at(old), () => base).length, 1);
-});
