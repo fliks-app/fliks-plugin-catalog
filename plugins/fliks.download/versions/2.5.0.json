@@ -8,5 +8,108 @@
   "pluginApi": 3,
   "fliks": ">=6.0.0 <7.0.0",
   "zipUrl": "https://github.com/fliks-app/plugins/releases/download/download-v2.5.0/fliks.download-2.5.0.fkplugin",
-  "sha256": "888198935b9d5c0baee1413200ffbfd49fa961f21da278f843030845acc6cc68"
+  "sha256": "888198935b9d5c0baee1413200ffbfd49fa961f21da278f843030845acc6cc68",
+  "manifest": {
+    "id": "fliks.download",
+    "version": "2.5.0",
+    "kind": "process",
+    "pluginApi": 3,
+    "fliks": ">=6.0.0 <7.0.0",
+    "scopes": [
+      "media:read",
+      "acquisition:candidates",
+      "releases:score",
+      "ingest:write",
+      "events:emit",
+      "config:rw"
+    ],
+    "ingestRoots": [
+      "/downloads"
+    ],
+    "network": {
+      "internal": true
+    },
+    "jobs": [
+      {
+        "name": "SearchMissing"
+      },
+      {
+        "name": "RssSync"
+      },
+      {
+        "name": "ImportCompleted"
+      },
+      {
+        "name": "CleanStalled"
+      },
+      {
+        "name": "CleanSeeded"
+      }
+    ],
+    "database": {
+      "coreRefs": [
+        "item_groups",
+        "items",
+        "media",
+        "users"
+      ]
+    },
+    "ui": {
+      "contributions": [
+        {
+          "slot": "settings.page"
+        },
+        {
+          "slot": "settings.page"
+        },
+        {
+          "slot": "settings.page"
+        },
+        {
+          "slot": "settings.page"
+        },
+        {
+          "slot": "nav.acquisition"
+        },
+        {
+          "slot": "settings.page"
+        },
+        {
+          "slot": "media.actions"
+        },
+        {
+          "slot": "media.group.actions"
+        },
+        {
+          "slot": "media.group.actions"
+        },
+        {
+          "slot": "media.item.actions"
+        },
+        {
+          "slot": "media.item.actions"
+        }
+      ],
+      "configPages": [
+        {
+          "id": "general"
+        },
+        {
+          "id": "indexers"
+        },
+        {
+          "id": "indexer-sources"
+        },
+        {
+          "id": "download-clients"
+        },
+        {
+          "id": "queue"
+        },
+        {
+          "id": "history"
+        }
+      ]
+    }
+  }
 }

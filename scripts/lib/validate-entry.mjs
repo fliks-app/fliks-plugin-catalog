@@ -2,6 +2,8 @@
 // file, mirroring schema/plugin.schema.v0.json. Deliberately not ajv (or any
 // dependency) — this repo ships zero, and the check set is small enough that a
 // schema-validator library would cost more than it saves.
+import { isDeepStrictEqual } from 'node:util';
+import { projectManifest } from './entry-manifest.mjs';
 import { isValidSemver, hasMandatoryUpperBound } from './semver-lite.mjs';
 
 const ID_PATTERN = /^[a-z][a-z0-9]*(\.[a-z0-9]+)*$/;
@@ -25,8 +27,10 @@ export const REQUIRED_FIELDS = [
   'sha256',
 ];
 
-/** Accepted but not required — an entry without one simply renders no logo. */
-export const OPTIONAL_FIELDS = ['logo'];
+/** Accepted but not required: no logo renders none; `manifest` is written by Package plugin once the archive is signed. */
+export const OPTIONAL_FIELDS = ['logo', 'manifest'];
+
+const isRecord = (v) => typeof v === 'object' && v !== null && !Array.isArray(v);
 
 /** The rows of the client's installed-plugins page (`categories.json`). */
 export const CATEGORIES = ['metadata', 'download', 'notifications', 'other'];
@@ -98,6 +102,20 @@ export function validateEntry(entry) {
   }
   if ('logo' in entry && (typeof entry.logo !== 'string' || !/^https:\/\//.test(entry.logo))) {
     errors.push('"logo" must be an https URL');
+  }
+  if ('manifest' in entry) {
+    if (!isRecord(entry.manifest)) {
+      errors.push('"manifest" must be an object (the capabilities() projection of plugin.json)');
+    } else {
+      for (const k of ['id', 'version', 'kind', 'pluginApi', 'fliks']) {
+        if (entry.manifest[k] !== entry[k]) {
+          errors.push(`"manifest.${k}" ${JSON.stringify(entry.manifest[k])} must equal "${k}" ${JSON.stringify(entry[k])}`);
+        }
+      }
+      if (!isDeepStrictEqual(projectManifest(entry.manifest), entry.manifest)) {
+        errors.push('"manifest" must be exactly the capabilities() projection of plugin.json (see lib/entry-manifest.mjs): no unknown keys');
+      }
+    }
   }
   if (typeof entry.sha256 !== 'string' || !SHA256_PATTERN.test(entry.sha256)) {
     errors.push('"sha256" must be 64 lowercase hex characters');

@@ -8,5 +8,27 @@
   "pluginApi": 3,
   "fliks": ">=6.0.0 <7.0.0",
   "zipUrl": "https://github.com/fliks-app/plugins/releases/download/bnf-v0.3.1/fliks.bnf-0.3.1.fkplugin",
-  "sha256": "da2ee39cb23a822b2f73d7e9e67d78962144056db5b0e9e16cd9cb5ffc8489be"
+  "sha256": "da2ee39cb23a822b2f73d7e9e67d78962144056db5b0e9e16cd9cb5ffc8489be",
+  "manifest": {
+    "id": "fliks.bnf",
+    "version": "0.3.1",
+    "kind": "process",
+    "pluginApi": 3,
+    "fliks": ">=6.0.0 <7.0.0",
+    "scopes": [],
+    "ingestRoots": [],
+    "database": {
+      "coreRefs": []
+    },
+    "provider": {
+      "namespaces": [
+        {
+          "name": "bnf"
+        }
+      ],
+      "kinds": {
+        "book": {}
+      }
+    }
+  }
 }

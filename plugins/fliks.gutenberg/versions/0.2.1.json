@@ -8,5 +8,49 @@
   "pluginApi": 3,
   "fliks": ">=6.0.0 <7.0.0",
   "zipUrl": "https://github.com/fliks-app/plugins/releases/download/gutenberg-v0.2.1/fliks.gutenberg-0.2.1.fkplugin",
-  "sha256": "3031ae267590d04fc86bde89aee8770519b80c6ffc303de4307cc5d28f8f6d49"
+  "sha256": "3031ae267590d04fc86bde89aee8770519b80c6ffc303de4307cc5d28f8f6d49",
+  "manifest": {
+    "id": "fliks.gutenberg",
+    "version": "0.2.1",
+    "kind": "process",
+    "pluginApi": 3,
+    "fliks": ">=6.0.0 <7.0.0",
+    "scopes": [
+      "media:read",
+      "media:create",
+      "ingest:write"
+    ],
+    "ingestRoots": [],
+    "database": {
+      "coreRefs": []
+    },
+    "provider": {
+      "namespaces": [
+        {
+          "name": "fliks.gutenberg:id"
+        }
+      ],
+      "kinds": {
+        "book": {}
+      }
+    },
+    "ui": {
+      "contributions": [
+        {
+          "slot": "nav.acquisition"
+        },
+        {
+          "slot": "settings.page"
+        }
+      ],
+      "configPages": [
+        {
+          "id": "search"
+        },
+        {
+          "id": "settings"
+        }
+      ]
+    }
+  }
 }

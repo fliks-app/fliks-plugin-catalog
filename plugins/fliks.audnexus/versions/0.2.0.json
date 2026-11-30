@@ -8,5 +8,27 @@
   "pluginApi": 3,
   "fliks": ">=6.0.0 <7.0.0",
   "zipUrl": "https://github.com/fliks-app/plugins/releases/download/audnexus-v0.2.0/fliks.audnexus-0.2.0.fkplugin",
-  "sha256": "343893ac2df68f35f5f1a414cbbad14adf53ab98942fbfde997a872cf915f960"
+  "sha256": "343893ac2df68f35f5f1a414cbbad14adf53ab98942fbfde997a872cf915f960",
+  "manifest": {
+    "id": "fliks.audnexus",
+    "version": "0.2.0",
+    "kind": "process",
+    "pluginApi": 3,
+    "fliks": ">=6.0.0 <7.0.0",
+    "scopes": [],
+    "ingestRoots": [],
+    "database": {
+      "coreRefs": []
+    },
+    "provider": {
+      "namespaces": [
+        {
+          "name": "audnexus"
+        }
+      ],
+      "kinds": {
+        "book": {}
+      }
+    }
+  }
 }

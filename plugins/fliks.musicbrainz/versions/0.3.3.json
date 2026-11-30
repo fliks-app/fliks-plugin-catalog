@@ -8,5 +8,42 @@
   "pluginApi": 3,
   "fliks": ">=6.1.0 <7.0.0",
   "zipUrl": "https://github.com/fliks-app/plugins/releases/download/musicbrainz-v0.3.3/fliks.musicbrainz-0.3.3.fkplugin",
-  "sha256": "731086ed15655d2d6c3be1752ce390a79e5c98dcdd5b07492c4d494d70095cd2"
+  "sha256": "731086ed15655d2d6c3be1752ce390a79e5c98dcdd5b07492c4d494d70095cd2",
+  "manifest": {
+    "id": "fliks.musicbrainz",
+    "version": "0.3.3",
+    "kind": "process",
+    "pluginApi": 3,
+    "fliks": ">=6.1.0 <7.0.0",
+    "scopes": [],
+    "ingestRoots": [],
+    "network": {
+      "internal": true
+    },
+    "database": {
+      "coreRefs": []
+    },
+    "provider": {
+      "namespaces": [
+        {
+          "name": "musicbrainz"
+        }
+      ],
+      "kinds": {
+        "album": {}
+      }
+    },
+    "ui": {
+      "contributions": [
+        {
+          "slot": "settings.page"
+        }
+      ],
+      "configPages": [
+        {
+          "id": "general"
+        }
+      ]
+    }
+  }
 }

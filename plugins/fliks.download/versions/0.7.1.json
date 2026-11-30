@@ -9,5 +9,94 @@
   "fliks": ">=3.4.0 <4.0.0",
   "zipUrl": "https://fliks-app.github.io/fliks-plugin-catalog/plugins/fliks.download/dist/fliks.download-0.7.1.fkplugin",
   "sha256": "ea4cf092643874ab4075c061cf60ff6b0b0450fc9bd3c70b9fa9c8617311e68d",
-  "logo": "https://fliks-app.github.io/fliks-plugin-catalog/plugins/fliks.download/logo.svg"
+  "logo": "https://fliks-app.github.io/fliks-plugin-catalog/plugins/fliks.download/logo.svg",
+  "manifest": {
+    "id": "fliks.download",
+    "version": "0.7.1",
+    "kind": "process",
+    "pluginApi": 0,
+    "fliks": ">=3.4.0 <4.0.0",
+    "scopes": [
+      "media:read",
+      "acquisition:candidates",
+      "releases:score",
+      "requests:progress",
+      "ingest:write",
+      "events:emit",
+      "config:rw"
+    ],
+    "ingestRoots": [
+      "/downloads"
+    ],
+    "jobs": [
+      {
+        "name": "SearchMissing"
+      },
+      {
+        "name": "RssSync"
+      },
+      {
+        "name": "ImportCompleted"
+      },
+      {
+        "name": "CleanStalled"
+      },
+      {
+        "name": "CleanSeeded"
+      }
+    ],
+    "database": {
+      "coreRefs": [
+        "episodes",
+        "media",
+        "seasons",
+        "users"
+      ]
+    },
+    "ui": {
+      "contributions": [
+        {
+          "slot": "settings.page"
+        },
+        {
+          "slot": "settings.page"
+        },
+        {
+          "slot": "settings.page"
+        },
+        {
+          "slot": "nav.acquisition"
+        },
+        {
+          "slot": "settings.page"
+        },
+        {
+          "slot": "media.actions"
+        },
+        {
+          "slot": "media.season.actions"
+        },
+        {
+          "slot": "media.season.actions"
+        }
+      ],
+      "configPages": [
+        {
+          "id": "general"
+        },
+        {
+          "id": "indexers"
+        },
+        {
+          "id": "download-clients"
+        },
+        {
+          "id": "queue"
+        },
+        {
+          "id": "history"
+        }
+      ]
+    }
+  }
 }

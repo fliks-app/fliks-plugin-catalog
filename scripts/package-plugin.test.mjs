@@ -3,6 +3,7 @@
 // logic in that script. Uses node:test (stdlib, ships with Node 20+); the full
 // consumer-accepts-this-archive proof lives in the PR that ran the real
 // backend's inspect() against a built .fkplugin, not here.
+import { projectManifest } from './lib/entry-manifest.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { generateKeyPairSync, verify } from 'node:crypto';
@@ -206,6 +207,15 @@ test('checkAgainstEntry: id, version, kind, pluginApi and fliks match the versio
   }
 });
 
+test('checkAgainstEntry: an entry manifest must equal the projection of plugin.json', () => {
+  const m = { ...MANIFEST, i18n: { en: {} } };
+  const stripped = projectManifest(m);
+  assert.ok(!('i18n' in stripped) && !('files' in stripped) && !('routes' in stripped) && stripped.id === MANIFEST.id);
+  checkAgainstEntry(m, { ...ENTRY, manifest: stripped });
+  assert.throws(() => checkAgainstEntry(m, { ...ENTRY, manifest: { ...stripped, scopes: [] } }), /"manifest" differs/);
+  assert.throws(() => checkAgainstEntry(m, { ...ENTRY, manifest: m }), /"manifest" differs/);
+});
+
 test('assertEntryCaps: per-name caps (signature 256 B) and 48 MiB in total', () => {
   const entry = (name, n) => ({ name, content: Buffer.alloc(n) });
   for (const [name, cap] of Object.entries(ENTRY_CAPS)) {
@@ -274,6 +284,7 @@ test('cli: a wasm plugin refuses to package without --out, and writes the archiv
   const ok = run('--out', out, '--versions', versions);
   assert.equal(ok.status, 0, ok.stderr);
   assert.ok(existsSync(join(out, 'fliks.x-1.0.0.fkplugin')));
+  assert.deepEqual(JSON.parse(readFileSync(join(versions, '1.0.0.json'), 'utf8')).manifest, projectManifest(MANIFEST));
 });
 
 // --- the unsigned archive `cargo xtask package` publishes --------------------------------------

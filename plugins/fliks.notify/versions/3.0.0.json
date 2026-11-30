@@ -8,5 +8,31 @@
   "pluginApi": 3,
   "fliks": ">=7.0.0 <8.0.0",
   "zipUrl": "https://github.com/fliks-app/plugins/releases/download/notify-v3.0.0/fliks.notify-3.0.0.fkplugin",
-  "sha256": "dfe85a3c01c49710e62ae9db3390ab9a23ff8911dd06f094062394650780385f"
+  "sha256": "dfe85a3c01c49710e62ae9db3390ab9a23ff8911dd06f094062394650780385f",
+  "manifest": {
+    "id": "fliks.notify",
+    "version": "3.0.0",
+    "kind": "process",
+    "pluginApi": 3,
+    "fliks": ">=7.0.0 <8.0.0",
+    "scopes": [
+      "config:rw"
+    ],
+    "ingestRoots": [],
+    "database": {
+      "coreRefs": []
+    },
+    "ui": {
+      "contributions": [
+        {
+          "slot": "settings.page"
+        }
+      ],
+      "configPages": [
+        {
+          "id": "general"
+        }
+      ]
+    }
+  }
 }

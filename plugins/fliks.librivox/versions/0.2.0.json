@@ -8,5 +8,49 @@
   "pluginApi": 3,
   "fliks": ">=6.0.0 <7.0.0",
   "zipUrl": "https://github.com/fliks-app/plugins/releases/download/librivox-v0.2.0/fliks.librivox-0.2.0.fkplugin",
-  "sha256": "85e70ab434e2326fc649d68fce7c4ba0c81aab0c6ea191a9e4808395a78ee342"
+  "sha256": "85e70ab434e2326fc649d68fce7c4ba0c81aab0c6ea191a9e4808395a78ee342",
+  "manifest": {
+    "id": "fliks.librivox",
+    "version": "0.2.0",
+    "kind": "process",
+    "pluginApi": 3,
+    "fliks": ">=6.0.0 <7.0.0",
+    "scopes": [
+      "media:read",
+      "media:create",
+      "ingest:write"
+    ],
+    "ingestRoots": [],
+    "database": {
+      "coreRefs": []
+    },
+    "provider": {
+      "namespaces": [
+        {
+          "name": "fliks.librivox:id"
+        }
+      ],
+      "kinds": {
+        "book": {}
+      }
+    },
+    "ui": {
+      "contributions": [
+        {
+          "slot": "nav.acquisition"
+        },
+        {
+          "slot": "settings.page"
+        }
+      ],
+      "configPages": [
+        {
+          "id": "search"
+        },
+        {
+          "id": "settings"
+        }
+      ]
+    }
+  }
 }

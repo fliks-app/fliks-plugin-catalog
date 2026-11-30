@@ -8,5 +8,39 @@
   "pluginApi": 3,
   "fliks": ">=6.0.0 <7.0.0",
   "zipUrl": "https://github.com/fliks-app/plugins/releases/download/comicvine-v0.2.0/fliks.comicvine-0.2.0.fkplugin",
-  "sha256": "93140bde520ad59b855556d8eeb4374da2a47803e72c309d942998047b03d803"
+  "sha256": "93140bde520ad59b855556d8eeb4374da2a47803e72c309d942998047b03d803",
+  "manifest": {
+    "id": "fliks.comicvine",
+    "version": "0.2.0",
+    "kind": "process",
+    "pluginApi": 3,
+    "fliks": ">=6.0.0 <7.0.0",
+    "scopes": [],
+    "ingestRoots": [],
+    "database": {
+      "coreRefs": []
+    },
+    "provider": {
+      "namespaces": [
+        {
+          "name": "fliks.comicvine:comicvine"
+        }
+      ],
+      "kinds": {
+        "comic": {}
+      }
+    },
+    "ui": {
+      "contributions": [
+        {
+          "slot": "settings.page"
+        }
+      ],
+      "configPages": [
+        {
+          "id": "general"
+        }
+      ]
+    }
+  }
 }

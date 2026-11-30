@@ -8,5 +8,39 @@
   "pluginApi": 3,
   "fliks": ">=6.1.0 <7.0.0",
   "zipUrl": "https://github.com/fliks-app/plugins/releases/download/lrclib-v0.2.1/fliks.lrclib-0.2.1.fkplugin",
-  "sha256": "313413eed52af97425aaed751a62d0491dcbdece416b008985fc61eb09236a28"
+  "sha256": "313413eed52af97425aaed751a62d0491dcbdece416b008985fc61eb09236a28",
+  "manifest": {
+    "id": "fliks.lrclib",
+    "version": "0.2.1",
+    "kind": "process",
+    "pluginApi": 3,
+    "fliks": ">=6.1.0 <7.0.0",
+    "scopes": [],
+    "ingestRoots": [],
+    "database": {
+      "coreRefs": []
+    },
+    "provider": {
+      "namespaces": [
+        {
+          "name": "fliks.lrclib:lrclib"
+        }
+      ],
+      "kinds": {
+        "album": {}
+      }
+    },
+    "ui": {
+      "contributions": [
+        {
+          "slot": "settings.page"
+        }
+      ],
+      "configPages": [
+        {
+          "id": "general"
+        }
+      ]
+    }
+  }
 }

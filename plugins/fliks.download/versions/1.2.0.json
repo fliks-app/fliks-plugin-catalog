@@ -9,5 +9,102 @@
   "fliks": ">=5.0.0 <6.0.0",
   "zipUrl": "https://github.com/fliks-app/fk-plugin-download/releases/download/v1.2.0/fliks.download-1.2.0.fkplugin",
   "sha256": "7bbb7ca53a029bb16c2537c3b8d65c75db6d42e1ff0ae6f0b63f319cb711d678",
-  "logo": "https://fliks-app.github.io/fliks-plugin-catalog/plugins/fliks.download/logo.svg"
+  "logo": "https://fliks-app.github.io/fliks-plugin-catalog/plugins/fliks.download/logo.svg",
+  "manifest": {
+    "id": "fliks.download",
+    "version": "1.2.0",
+    "kind": "process",
+    "pluginApi": 2,
+    "fliks": ">=5.0.0 <6.0.0",
+    "scopes": [
+      "media:read",
+      "acquisition:candidates",
+      "releases:score",
+      "ingest:write",
+      "events:emit",
+      "config:rw"
+    ],
+    "ingestRoots": [
+      "/downloads"
+    ],
+    "network": {
+      "internal": true
+    },
+    "jobs": [
+      {
+        "name": "SearchMissing"
+      },
+      {
+        "name": "RssSync"
+      },
+      {
+        "name": "ImportCompleted"
+      },
+      {
+        "name": "CleanStalled"
+      },
+      {
+        "name": "CleanSeeded"
+      }
+    ],
+    "database": {
+      "coreRefs": [
+        "episodes",
+        "media",
+        "seasons",
+        "users"
+      ]
+    },
+    "ui": {
+      "contributions": [
+        {
+          "slot": "settings.page"
+        },
+        {
+          "slot": "settings.page"
+        },
+        {
+          "slot": "settings.page"
+        },
+        {
+          "slot": "settings.page"
+        },
+        {
+          "slot": "nav.acquisition"
+        },
+        {
+          "slot": "settings.page"
+        },
+        {
+          "slot": "media.actions"
+        },
+        {
+          "slot": "media.season.actions"
+        },
+        {
+          "slot": "media.season.actions"
+        }
+      ],
+      "configPages": [
+        {
+          "id": "general"
+        },
+        {
+          "id": "indexers"
+        },
+        {
+          "id": "indexer-sources"
+        },
+        {
+          "id": "download-clients"
+        },
+        {
+          "id": "queue"
+        },
+        {
+          "id": "history"
+        }
+      ]
+    }
+  }
 }

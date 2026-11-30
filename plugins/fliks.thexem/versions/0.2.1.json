@@ -8,5 +8,39 @@
   "pluginApi": 3,
   "fliks": ">=6.0.0 <7.0.0",
   "zipUrl": "https://github.com/fliks-app/plugins/releases/download/thexem-v0.2.1/fliks.thexem-0.2.1.fkplugin",
-  "sha256": "53a401469a8e8959aa6100ebe8c04a36a33aa298cad3653f4df4c1ed773946d3"
+  "sha256": "53a401469a8e8959aa6100ebe8c04a36a33aa298cad3653f4df4c1ed773946d3",
+  "manifest": {
+    "id": "fliks.thexem",
+    "version": "0.2.1",
+    "kind": "process",
+    "pluginApi": 3,
+    "fliks": ">=6.0.0 <7.0.0",
+    "scopes": [],
+    "ingestRoots": [],
+    "database": {
+      "coreRefs": []
+    },
+    "provider": {
+      "namespaces": [
+        {
+          "name": "fliks.thexem:xem"
+        }
+      ],
+      "kinds": {
+        "series": {}
+      }
+    },
+    "ui": {
+      "contributions": [
+        {
+          "slot": "settings.page"
+        }
+      ],
+      "configPages": [
+        {
+          "id": "general"
+        }
+      ]
+    }
+  }
 }

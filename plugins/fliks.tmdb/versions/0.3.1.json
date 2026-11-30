@@ -8,5 +8,40 @@
   "pluginApi": 3,
   "fliks": ">=6.0.0 <7.0.0",
   "zipUrl": "https://github.com/fliks-app/plugins/releases/download/tmdb-v0.3.1/fliks.tmdb-0.3.1.fkplugin",
-  "sha256": "baa3fcdab8a05e2cd9397464066dbe5db497473fee95839bbef50461ada9b255"
+  "sha256": "baa3fcdab8a05e2cd9397464066dbe5db497473fee95839bbef50461ada9b255",
+  "manifest": {
+    "id": "fliks.tmdb",
+    "version": "0.3.1",
+    "kind": "process",
+    "pluginApi": 3,
+    "fliks": ">=6.0.0 <7.0.0",
+    "scopes": [],
+    "ingestRoots": [],
+    "database": {
+      "coreRefs": []
+    },
+    "provider": {
+      "namespaces": [
+        {
+          "name": "tmdb"
+        }
+      ],
+      "kinds": {
+        "movie": {},
+        "series": {}
+      }
+    },
+    "ui": {
+      "contributions": [
+        {
+          "slot": "settings.page"
+        }
+      ],
+      "configPages": [
+        {
+          "id": "general"
+        }
+      ]
+    }
+  }
 }

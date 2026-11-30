@@ -8,5 +8,39 @@
   "pluginApi": 3,
   "fliks": ">=7.0.0 <8.0.0",
   "zipUrl": "https://github.com/fliks-app/plugins/releases/download/fanarttv-v1.0.1/fliks.fanarttv-1.0.1.fkplugin",
-  "sha256": "d179520eda65ba43bf35e4706848c22bf156418158ef165d6ee45a5003a75194"
+  "sha256": "d179520eda65ba43bf35e4706848c22bf156418158ef165d6ee45a5003a75194",
+  "manifest": {
+    "id": "fliks.fanarttv",
+    "version": "1.0.1",
+    "kind": "process",
+    "pluginApi": 3,
+    "fliks": ">=7.0.0 <8.0.0",
+    "scopes": [],
+    "ingestRoots": [],
+    "database": {
+      "coreRefs": []
+    },
+    "provider": {
+      "namespaces": [
+        {
+          "name": "fanarttv"
+        }
+      ],
+      "kinds": {
+        "album": {}
+      }
+    },
+    "ui": {
+      "contributions": [
+        {
+          "slot": "settings.page"
+        }
+      ],
+      "configPages": [
+        {
+          "id": "general"
+        }
+      ]
+    }
+  }
 }

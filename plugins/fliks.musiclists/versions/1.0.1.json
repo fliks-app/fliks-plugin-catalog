@@ -8,5 +8,38 @@
   "pluginApi": 3,
   "fliks": ">=7.0.0 <8.0.0",
   "zipUrl": "https://github.com/fliks-app/plugins/releases/download/music-lists-v1.0.1/fliks.musiclists-1.0.1.fkplugin",
-  "sha256": "d00c13712026c916c216fd1dc231520d0c17cfca1502967e656e466c4153f572"
+  "sha256": "d00c13712026c916c216fd1dc231520d0c17cfca1502967e656e466c4153f572",
+  "manifest": {
+    "id": "fliks.musiclists",
+    "version": "1.0.1",
+    "kind": "process",
+    "pluginApi": 3,
+    "fliks": ">=7.0.0 <8.0.0",
+    "scopes": [
+      "media:read",
+      "media:create",
+      "playlists:write"
+    ],
+    "ingestRoots": [],
+    "jobs": [
+      {
+        "name": "SyncLists"
+      }
+    ],
+    "database": {
+      "coreRefs": []
+    },
+    "ui": {
+      "contributions": [
+        {
+          "slot": "settings.page"
+        }
+      ],
+      "configPages": [
+        {
+          "id": "lists"
+        }
+      ]
+    }
+  }
 }
