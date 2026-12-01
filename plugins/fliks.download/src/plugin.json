@@ -37,7 +37,7 @@
   "description": "Torrent search on Torznab indexers, torrent client management and the acquisition grab pipeline for Fliks.",
   "files": {
     "logo.svg": "a99e06113fe7eb26d4ad9b060015f78d61d1d51810985e089126702d67da5d7e",
-    "plugin.wasm": "7ef194b25ffdee3ea4b6f294a3d3f97fd1ed688f4506bfbe78bc192e7c904858"
+    "plugin.wasm": "1aed876033befd4d1a1f9683661a2690777864b2a3d45adafa15e328bd16e4bf"
   },
   "fliks": ">=7.2.1 <8.0.0",
   "i18n": {
@@ -844,5 +844,5 @@
       }
     }
   },
-  "version": "3.2.2"
+  "version": "3.2.3"
 }
