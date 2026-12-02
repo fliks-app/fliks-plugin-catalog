@@ -1,6 +1,8 @@
 {
   "acquisition": {
     "queueActions": {
+      "importReport": "/queue/import-report",
+      "manualImport": "/queue/manual-import",
       "pause": "/queue/pause",
       "remove": "/queue/remove",
       "resume": "/queue/resume",
@@ -37,9 +39,9 @@
   "description": "Torrent search on Torznab indexers, torrent client management and the acquisition grab pipeline for Fliks.",
   "files": {
     "logo.svg": "a99e06113fe7eb26d4ad9b060015f78d61d1d51810985e089126702d67da5d7e",
-    "plugin.wasm": "1aed876033befd4d1a1f9683661a2690777864b2a3d45adafa15e328bd16e4bf"
+    "plugin.wasm": "011af66ffe06525ea6e41a5f26e4e2ab442fe55d94ed5ccc47ce5e926b8065f4"
   },
-  "fliks": ">=7.2.1 <8.0.0",
+  "fliks": ">=7.4.0 <8.0.0",
   "i18n": {
     "de": {
       "download.description": "Torrent-Suche auf Torznab-Indexern, Verwaltung der Torrent-Clients und die Beschaffungskette von Fliks."
@@ -552,6 +554,16 @@
       "method": "POST",
       "path": "/queue/retry-import",
       "policy": "manage:plugin:fliks.download:queue-control"
+    },
+    {
+      "method": "POST",
+      "path": "/queue/import-report",
+      "policy": "manage:plugin:fliks.download:queue-control"
+    },
+    {
+      "method": "POST",
+      "path": "/queue/manual-import",
+      "policy": "manage:plugin:fliks.download:queue-control"
     }
   ],
   "runtime": "wasm",
@@ -844,5 +856,5 @@
       }
     }
   },
-  "version": "3.2.3"
+  "version": "3.3.1"
 }
