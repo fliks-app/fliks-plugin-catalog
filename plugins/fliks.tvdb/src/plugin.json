@@ -7,9 +7,9 @@
   "description": "Movie and series metadata, images, people and credits from TheTVDB.",
   "files": {
     "logo.svg": "4e1ebd85099e941eb71aa419a6334a1365dd4e310220b3968e0d011e95d227a8",
-    "plugin.wasm": "d5d49a27551f9333dcd1ddb1d852c38c42a284d075addb371b2be53dc8a054d6"
+    "plugin.wasm": "d958f4ac6ae2d329b8189e179d182a764ae70b2d1ee29b3c0137c612271119d3"
   },
-  "fliks": ">=7.0.0 <8.0.0",
+  "fliks": ">=7.4.0 <8.0.0",
   "i18n": {
     "de": {
       "tvdb.description": "Film- und Serien-Metadaten, Bilder, Personen und Mitwirkende von TheTVDB."
@@ -58,7 +58,8 @@
         "work",
         "person",
         "credits",
-        "findBy"
+        "findBy",
+        "images"
       ],
       "series": [
         "search",
@@ -67,7 +68,8 @@
         "childStubs",
         "person",
         "credits",
-        "findBy"
+        "findBy",
+        "images"
       ]
     },
     "limits": {
@@ -122,5 +124,5 @@
       }
     ]
   },
-  "version": "1.3.0"
+  "version": "1.5.0"
 }
