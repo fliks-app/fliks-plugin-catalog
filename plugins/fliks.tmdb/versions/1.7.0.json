@@ -8,7 +8,7 @@
   "pluginApi": 3,
   "fliks": ">=7.4.0 <8.0.0",
   "zipUrl": "https://github.com/fliks-app/plugins/releases/download/tmdb-v1.7.0/fliks.tmdb-1.7.0.fkplugin",
-  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "sha256": "4e0d6f2ec7c31be50ca72e4b1654c4f90b055608b977328230db6147042322cf",
   "manifest": {
     "id": "fliks.tmdb",
     "version": "1.7.0",
