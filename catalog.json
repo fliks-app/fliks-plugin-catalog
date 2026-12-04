@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T10:58:11.341Z",
+  "generatedAt": "2026-12-04T11:57:32.940Z",
   "plugins": [
     {
       "id": "fliks.audible",
@@ -263,6 +263,35 @@
             "kind": "process",
             "pluginApi": 3,
             "fliks": ">=7.0.0 <8.0.0",
+            "scopes": [],
+            "ingestRoots": [],
+            "database": {
+              "coreRefs": []
+            },
+            "provider": {
+              "namespaces": [
+                {
+                  "name": "audnexus"
+                }
+              ],
+              "kinds": {
+                "book": {}
+              }
+            }
+          }
+        },
+        {
+          "version": "1.1.0",
+          "pluginApi": 3,
+          "fliks": ">=7.4.0 <8.0.0",
+          "zipUrl": "https://github.com/fliks-app/plugins/releases/download/audnexus-v1.1.0/fliks.audnexus-1.1.0.fkplugin",
+          "sha256": "85ef1b1b3d4f8141d08df51a63039e0c8368feeab9d67f5fb0b4fba3f89abb05",
+          "manifest": {
+            "id": "fliks.audnexus",
+            "version": "1.1.0",
+            "kind": "process",
+            "pluginApi": 3,
+            "fliks": ">=7.4.0 <8.0.0",
             "scopes": [],
             "ingestRoots": [],
             "database": {
@@ -5587,7 +5616,7 @@
     {
       "id": "fliks.fanarttv",
       "name": "Fanart.tv",
-      "description": "Artist images and album covers from Fanart.tv, keyed by MusicBrainz ids.",
+      "description": "Artist images and album covers from Fanart.tv by MusicBrainz id, movie and show artwork by TMDB and TVDB id.",
       "author": "Fliks",
       "kind": "process",
       "category": "metadata",
@@ -5755,6 +5784,49 @@
               ]
             }
           }
+        },
+        {
+          "version": "1.1.0",
+          "pluginApi": 3,
+          "fliks": ">=7.4.0 <8.0.0",
+          "zipUrl": "https://github.com/fliks-app/plugins/releases/download/fanarttv-v1.1.0/fliks.fanarttv-1.1.0.fkplugin",
+          "sha256": "66d268340711013d059c9491c89d41d3f1532bf2692f5dedadb93703349701b6",
+          "manifest": {
+            "id": "fliks.fanarttv",
+            "version": "1.1.0",
+            "kind": "process",
+            "pluginApi": 3,
+            "fliks": ">=7.4.0 <8.0.0",
+            "scopes": [],
+            "ingestRoots": [],
+            "database": {
+              "coreRefs": []
+            },
+            "provider": {
+              "namespaces": [
+                {
+                  "name": "fanarttv"
+                }
+              ],
+              "kinds": {
+                "album": {},
+                "movie": {},
+                "series": {}
+              }
+            },
+            "ui": {
+              "contributions": [
+                {
+                  "slot": "settings.page"
+                }
+              ],
+              "configPages": [
+                {
+                  "id": "general"
+                }
+              ]
+            }
+          }
         }
       ]
     },
@@ -5894,6 +5966,47 @@
             "kind": "process",
             "pluginApi": 3,
             "fliks": ">=7.0.0 <8.0.0",
+            "scopes": [],
+            "ingestRoots": [],
+            "database": {
+              "coreRefs": []
+            },
+            "provider": {
+              "namespaces": [
+                {
+                  "name": "googlebooks"
+                }
+              ],
+              "kinds": {
+                "book": {}
+              }
+            },
+            "ui": {
+              "contributions": [
+                {
+                  "slot": "settings.page"
+                }
+              ],
+              "configPages": [
+                {
+                  "id": "general"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "version": "1.1.0",
+          "pluginApi": 3,
+          "fliks": ">=7.4.0 <8.0.0",
+          "zipUrl": "https://github.com/fliks-app/plugins/releases/download/googlebooks-v1.1.0/fliks.googlebooks-1.1.0.fkplugin",
+          "sha256": "57eee69d13af27ad74797cd39574206a30082052d1c819dff1022a38b162a69e",
+          "manifest": {
+            "id": "fliks.googlebooks",
+            "version": "1.1.0",
+            "kind": "process",
+            "pluginApi": 3,
+            "fliks": ">=7.4.0 <8.0.0",
             "scopes": [],
             "ingestRoots": [],
             "database": {
@@ -6629,6 +6742,47 @@
             "kind": "process",
             "pluginApi": 3,
             "fliks": ">=7.0.0 <8.0.0",
+            "scopes": [],
+            "ingestRoots": [],
+            "database": {
+              "coreRefs": []
+            },
+            "provider": {
+              "namespaces": [
+                {
+                  "name": "fliks.metron:metron"
+                }
+              ],
+              "kinds": {
+                "comic": {}
+              }
+            },
+            "ui": {
+              "contributions": [
+                {
+                  "slot": "settings.page"
+                }
+              ],
+              "configPages": [
+                {
+                  "id": "general"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "version": "1.1.0",
+          "pluginApi": 3,
+          "fliks": ">=7.4.0 <8.0.0",
+          "zipUrl": "https://github.com/fliks-app/plugins/releases/download/metron-v1.1.0/fliks.metron-1.1.0.fkplugin",
+          "sha256": "0cd6a1ad912c03f0b2c5127272040a8b25844623450843c61639c58c5ae87d84",
+          "manifest": {
+            "id": "fliks.metron",
+            "version": "1.1.0",
+            "kind": "process",
+            "pluginApi": 3,
+            "fliks": ">=7.4.0 <8.0.0",
             "scopes": [],
             "ingestRoots": [],
             "database": {
@@ -7412,6 +7566,50 @@
               ]
             }
           }
+        },
+        {
+          "version": "1.1.0",
+          "pluginApi": 3,
+          "fliks": ">=7.4.0 <8.0.0",
+          "zipUrl": "https://github.com/fliks-app/plugins/releases/download/musicbrainz-v1.1.0/fliks.musicbrainz-1.1.0.fkplugin",
+          "sha256": "4716df518e8207f446675b5b777a0d294472e95e849ac871390d13861e15bc94",
+          "manifest": {
+            "id": "fliks.musicbrainz",
+            "version": "1.1.0",
+            "kind": "process",
+            "pluginApi": 3,
+            "fliks": ">=7.4.0 <8.0.0",
+            "scopes": [],
+            "ingestRoots": [],
+            "network": {
+              "internal": true
+            },
+            "database": {
+              "coreRefs": []
+            },
+            "provider": {
+              "namespaces": [
+                {
+                  "name": "musicbrainz"
+                }
+              ],
+              "kinds": {
+                "album": {}
+              }
+            },
+            "ui": {
+              "contributions": [
+                {
+                  "slot": "settings.page"
+                }
+              ],
+              "configPages": [
+                {
+                  "id": "general"
+                }
+              ]
+            }
+          }
         }
       ]
     },
@@ -7938,6 +8136,35 @@
             "kind": "process",
             "pluginApi": 3,
             "fliks": ">=7.0.0 <8.0.0",
+            "scopes": [],
+            "ingestRoots": [],
+            "database": {
+              "coreRefs": []
+            },
+            "provider": {
+              "namespaces": [
+                {
+                  "name": "openlibrary"
+                }
+              ],
+              "kinds": {
+                "book": {}
+              }
+            }
+          }
+        },
+        {
+          "version": "1.1.0",
+          "pluginApi": 3,
+          "fliks": ">=7.4.0 <8.0.0",
+          "zipUrl": "https://github.com/fliks-app/plugins/releases/download/openlibrary-v1.1.0/fliks.openlibrary-1.1.0.fkplugin",
+          "sha256": "cd4c2e798fb8ecc5edfc98e625026d74a4f6e08b9456752b4786684a5d964ee2",
+          "manifest": {
+            "id": "fliks.openlibrary",
+            "version": "1.1.0",
+            "kind": "process",
+            "pluginApi": 3,
+            "fliks": ">=7.4.0 <8.0.0",
             "scopes": [],
             "ingestRoots": [],
             "database": {
