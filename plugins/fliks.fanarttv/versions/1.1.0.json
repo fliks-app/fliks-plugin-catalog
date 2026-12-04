@@ -8,7 +8,7 @@
   "pluginApi": 3,
   "fliks": ">=7.4.0 <8.0.0",
   "zipUrl": "https://github.com/fliks-app/plugins/releases/download/fanarttv-v1.1.0/fliks.fanarttv-1.1.0.fkplugin",
-  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "sha256": "66d268340711013d059c9491c89d41d3f1532bf2692f5dedadb93703349701b6",
   "manifest": {
     "id": "fliks.fanarttv",
     "version": "1.1.0",
