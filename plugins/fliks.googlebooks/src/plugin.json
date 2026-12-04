@@ -7,9 +7,9 @@
   "description": "Book metadata from Google Books: search and editions by ISBN or volume id. Needs a Google Cloud API key.",
   "files": {
     "logo.svg": "142066be1cb157698d8e1976e5c74b1b9154bb02fa6e5889d3cc1ecf97f64807",
-    "plugin.wasm": "ed006a0f728a831011e6a1a08c721d0e5272bdd7317163715474a0f6806618b1"
+    "plugin.wasm": "6a16d2ca1b4088199b774b612d3a6a383c075828d1d59b545de82911f15286ac"
   },
-  "fliks": ">=7.0.0 <8.0.0",
+  "fliks": ">=7.4.0 <8.0.0",
   "i18n": {
     "de": {
       "googlebooks.description": "Buch-Metadaten von Google Books: Suche und Ausgaben nach ISBN oder Band-ID. Erfordert einen Google-Cloud-API-Schlüssel."
@@ -56,7 +56,8 @@
     "kinds": {
       "book": [
         "search",
-        "edition"
+        "edition",
+        "images"
       ]
     },
     "limits": {
@@ -108,5 +109,5 @@
       }
     ]
   },
-  "version": "1.0.1"
+  "version": "1.1.0"
 }

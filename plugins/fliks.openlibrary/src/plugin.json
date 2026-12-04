@@ -7,9 +7,9 @@
   "description": "Book metadata from OpenLibrary: search, works and their editions.",
   "files": {
     "logo.svg": "4580aada406fe6dd9d3f1870eebc0f84da37c4e66fee2571039622fbca6f1b14",
-    "plugin.wasm": "38cbc234dfa9f272ea021fad6805121bc112182791e2513c955903011e9f99c5"
+    "plugin.wasm": "16b14907b7bb740de1235f091e878cb5092c4c5b64ec908cad4cd73dcb2cb604"
   },
-  "fliks": ">=7.0.0 <8.0.0",
+  "fliks": ">=7.4.0 <8.0.0",
   "i18n": {
     "de": {
       "openlibrary.description": "Buch-Metadaten von OpenLibrary: Suche, Werke und ihre Ausgaben."
@@ -54,7 +54,8 @@
         "children",
         "childStubs",
         "edition",
-        "findBy"
+        "findBy",
+        "images"
       ]
     },
     "limits": {
@@ -75,5 +76,5 @@
   "routes": [],
   "runtime": "wasm",
   "scopes": [],
-  "version": "1.0.0"
+  "version": "1.1.0"
 }
