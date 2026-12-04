@@ -8,7 +8,7 @@
   "pluginApi": 3,
   "fliks": ">=7.4.0 <8.0.0",
   "zipUrl": "https://github.com/fliks-app/plugins/releases/download/metron-v1.1.0/fliks.metron-1.1.0.fkplugin",
-  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "sha256": "0cd6a1ad912c03f0b2c5127272040a8b25844623450843c61639c58c5ae87d84",
   "manifest": {
     "id": "fliks.metron",
     "version": "1.1.0",
