@@ -13,17 +13,51 @@ on:
 
 permissions:
   contents: write
+  # Package plugin, called below, needs it to dispatch publish.yml.
+  actions: write
 
 concurrency:
   group: publish-catalog
   cancel-in-progress: false
 
 jobs:
-  build:
+  pending:
     runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.scan.outputs.matrix }}
     steps:
       - uses: actions/checkout@v6
         with:
+          ref: main
+      - id: scan
+        run: echo "matrix=$(node scripts/ci/pending-signatures.mjs)" >> "$GITHUB_OUTPUT"
+
+  # Entries a merged PR left with a zeroed sha256. One at a time: each run commits to main.
+  sign:
+    needs: pending
+    if: needs.pending.outputs.matrix != '[]'
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include: ${{ fromJSON(needs.pending.outputs.matrix) }}
+    uses: ./.github/workflows/package-plugin.yml
+    with:
+      pluginId: ${{ matrix.pluginId }}
+      version: ${{ matrix.version }}
+      republish: false
+    secrets: inherit
+
+  build:
+    needs: sign
+    # A failed signing leaves its entry held back from the catalog; the rest still publishes.
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      # main, not the pushed sha: the signings above committed on top of it.
+      - uses: actions/checkout@v6
+        with:
+          ref: main
           fetch-depth: 0
 
       - uses: actions/setup-node@v6
