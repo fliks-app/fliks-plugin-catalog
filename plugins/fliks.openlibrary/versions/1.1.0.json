@@ -8,7 +8,7 @@
   "pluginApi": 3,
   "fliks": ">=7.4.0 <8.0.0",
   "zipUrl": "https://github.com/fliks-app/plugins/releases/download/openlibrary-v1.1.0/fliks.openlibrary-1.1.0.fkplugin",
-  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "sha256": "cd4c2e798fb8ecc5edfc98e625026d74a4f6e08b9456752b4786684a5d964ee2",
   "manifest": {
     "id": "fliks.openlibrary",
     "version": "1.1.0",
