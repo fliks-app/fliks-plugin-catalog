@@ -7,9 +7,9 @@
   "description": "Audiobook metadata and chapters from Audnexus, by ASIN.",
   "files": {
     "logo.svg": "f8f3466636045347300b0c2f8e60c4dc0539cd701f7b22ec31a40a908d175b61",
-    "plugin.wasm": "32d9eed3d160b4a451f31173d5be27801f86fbe8673fa73fa6f1c14bd7426127"
+    "plugin.wasm": "992319c4a3de13f40aeefc2acfd4787d51691b2fa91c12078b032951df035e9e"
   },
-  "fliks": ">=7.0.0 <8.0.0",
+  "fliks": ">=7.4.0 <8.0.0",
   "i18n": {
     "de": {
       "audnexus.description": "Hörbuch-Metadaten und Kapitel von Audnexus, nach ASIN."
@@ -49,7 +49,8 @@
     "kinds": {
       "book": [
         "edition",
-        "chapters"
+        "chapters",
+        "images"
       ]
     },
     "limits": {
@@ -68,5 +69,5 @@
   "routes": [],
   "runtime": "wasm",
   "scopes": [],
-  "version": "1.0.1"
+  "version": "1.1.0"
 }

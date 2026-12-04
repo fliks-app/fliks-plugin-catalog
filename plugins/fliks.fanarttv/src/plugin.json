@@ -4,12 +4,12 @@
     "coreRefs": [],
     "schema": false
   },
-  "description": "Artist images and album covers from Fanart.tv, keyed by MusicBrainz ids.",
+  "description": "Artist images and album covers from Fanart.tv by MusicBrainz id, movie and show artwork by TMDB and TVDB id.",
   "files": {
     "logo.svg": "4db8b44752ed30780c060568836e22e21d9dfe2eef0e8c58106afe95b1db93a6",
-    "plugin.wasm": "0731837879663abdd92f97e07a65b0fe081b7ca5acaa1429efcdca9a5d84a34c"
+    "plugin.wasm": "84436d19c77a2c588ce5035714db0bc7ba4f2f0b91dd150c9576289d13e19096"
   },
-  "fliks": ">=7.0.0 <8.0.0",
+  "fliks": ">=7.4.0 <8.0.0",
   "homepage": "https://fanart.tv",
   "i18n": {
     "de": {
@@ -54,7 +54,9 @@
   "pluginApi": 3,
   "provider": {
     "findBy": [
-      "musicbrainz"
+      "musicbrainz",
+      "tmdb",
+      "tvdb"
     ],
     "imageHosts": [
       "assets.fanart.tv"
@@ -63,7 +65,16 @@
       "album": [
         "work",
         "person",
-        "findBy"
+        "findBy",
+        "images"
+      ],
+      "movie": [
+        "findBy",
+        "images"
+      ],
+      "series": [
+        "findBy",
+        "images"
       ]
     },
     "limits": {
@@ -128,5 +139,5 @@
       }
     ]
   },
-  "version": "1.0.1"
+  "version": "1.1.0"
 }
