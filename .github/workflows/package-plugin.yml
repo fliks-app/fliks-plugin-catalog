@@ -23,6 +23,28 @@ on:
         required: false
         default: ''
         type: string
+      republish:
+        description: 'Dispatch publish.yml afterwards (publish.yml itself signs with this off)'
+        required: false
+        default: true
+        type: boolean
+  # publish.yml signs the wasm entries a merge left with a zeroed sha256.
+  workflow_call:
+    inputs:
+      pluginId:
+        description: 'Plugin id under plugins/<id>/src/ (matches its directory name)'
+        required: true
+        type: string
+      version:
+        description: 'Set for a wasm plugin: signs plugins/<id>/src/plugin.json with the v<version> release code'
+        required: false
+        default: ''
+        type: string
+      republish:
+        description: 'Dispatch publish.yml afterwards (publish.yml itself signs with this off)'
+        required: false
+        default: true
+        type: boolean
 
 permissions:
   contents: write
@@ -182,6 +204,7 @@ jobs:
           fi
 
       - name: Republish the Pages site so it picks up the new archive
+        if: inputs.republish
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run publish.yml --ref main

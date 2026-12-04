@@ -1,0 +1,83 @@
+# Opens (or updates) the PRs that publish new fliks-app/plugins releases: `auto/publish` for every
+# non-major bump, `auto/publish-major-<id>` for each plugin whose major changes. Each branch is rebuilt
+# from main and force-pushed on every run. Never merges: a maintainer reads the PR, and the merge makes
+# publish.yml sign the archives and regenerate the catalog.
+name: Sync releases
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+  # Sent by fliks-app/plugins' release-please workflow once a release's archives are uploaded.
+  repository_dispatch:
+    types: [plugin-released]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-releases
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      # A PAT, not GITHUB_TOKEN: a PR it creates or pushes would not trigger validate-pr.
+      GH_TOKEN: ${{ secrets.PLUGIN_REPO_TOKEN }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.PLUGIN_REPO_TOKEN }}
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Plan the PRs
+        run: |
+          gh api --paginate repos/fliks-app/plugins/releases \
+            --jq '.[] | {tag_name, draft, prerelease, assets: [.assets[].name]}' \
+            | node scripts/ci/plan-releases.mjs > "$RUNNER_TEMP/plan.json"
+          jq -c '.[] | {branch, title}' "$RUNNER_TEMP/plan.json"
+
+      - name: Close the auto PRs with nothing left to publish
+        run: |
+          gh pr list --state open --json number,headRefName --jq '.[] | select(.headRefName | startswith("auto/publish")) | "\(.number) \(.headRefName)"' \
+            | while read -r number branch; do
+                if ! jq -e --arg b "$branch" 'any(.[]; .branch == $b)' "$RUNNER_TEMP/plan.json" >/dev/null; then
+                  gh pr close "$number" --delete-branch --comment "Everything this PR published is in the catalog, or no longer pending."
+                fi
+              done
+
+      - name: Rebuild and push each branch, then open or update its PR
+        run: |
+          git config user.name "fliks-catalog-bot"
+          git config user.email "actions@users.noreply.github.com"
+          jq -c '.[]' "$RUNNER_TEMP/plan.json" | while read -r group; do
+            branch=$(jq -r .branch <<<"$group")
+            title=$(jq -r .title <<<"$group")
+            git checkout -q -B "$branch" origin/main
+            : > "$RUNNER_TEMP/body.md"
+            while read -r item; do
+              id=$(jq -r .id <<<"$item"); version=$(jq -r .version <<<"$item")
+              dir="$RUNNER_TEMP/dl/$id"; mkdir -p "$dir"
+              gh release download "$(jq -r .tag <<<"$item")" -R fliks-app/plugins -D "$dir" -p "$(jq -r .asset <<<"$item")"
+              node scripts/import-release.mjs "$id" "$version" "$dir/$(jq -r .asset <<<"$item")" >> "$RUNNER_TEMP/body.md"
+            done < <(jq -c '.items[]' <<<"$group")
+            git add plugins
+            git commit -q -m "$title"
+            # Same tree as the remote branch: keep it, so CI does not restart for nothing.
+            if git fetch -q origin "$branch" 2>/dev/null && [ "$(git rev-parse "$branch^{tree}")" = "$(git rev-parse FETCH_HEAD^{tree})" ]; then
+              echo "$branch is up to date"
+            else
+              git push -q --force origin "$branch"
+            fi
+            number=$(gh pr list --head "$branch" --state open --json number --jq '.[0].number // empty')
+            if [ -n "$number" ]; then
+              gh pr edit "$number" --title "$title" --body-file "$RUNNER_TEMP/body.md"
+            else
+              gh pr create --head "$branch" --base main --title "$title" --body-file "$RUNNER_TEMP/body.md"
+            fi
+          done

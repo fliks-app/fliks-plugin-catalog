@@ -110,7 +110,7 @@ uncompressed, 33 MiB archive). Its code stays in the `fliks-app/plugins` monorep
 `fk-plugin-<name>` repo), whose `<folder>-v<version>` (or `v<version>`) release publishes one
 asset, the unsigned `<id>-<version>.fkplugin` built and verified by `cargo xtask package`.
 
-The publishing PR adds two files, both reviewed:
+A release is published by a PR that adds two files, both reviewed:
 
 - `plugins/<id>/src/plugin.json`, the manifest inside that archive. Its `files` map holds
   the sha256 of `plugin.wasm` and of the logo, so it pins every byte the catalog key signs.
@@ -120,19 +120,45 @@ The publishing PR adds two files, both reviewed:
   zeroed `sha256` (held back from the catalog). Its `id`, `version`, `kind`, `pluginApi` and
   `fliks` must equal the manifest's.
 
-Once it is merged, run `Package plugin` with `pluginId` and `version`. It downloads the archive
-from the release and refuses it unless it is a store-only zip of `plugin.json`, `plugin.wasm` and
-a logo whose `plugin.json` is byte-identical to the committed one. It then checks the manifest,
-`files` and logo as the host does at install, signs, replaces the asset on the same release with
-the signed `.fkplugin` and records its sha256 and the entry's `manifest` (the projection above;
-packaging refuses an entry whose `manifest` differs from the archive's). A re-run can only reproduce the recorded
-archive. Nothing is stored under `dist/` (older archives stay). The upload needs the secret
-`PLUGIN_REPO_TOKEN`, a fine-grained token with `Contents: read and write` on `fliks-app/plugins`
-and the `fk-plugin-*` repos, because the default `GITHUB_TOKEN` is scoped to this repo. The downloads use
-`GITHUB_TOKEN`. A `pluginApi` 2 data plugin keeps the in-repo `src/` and Pages path.
-The sha256 and the signature remain the install gate.
+### Automatic PRs
 
-`.github/workflows/check-releases.yml` runs daily and fails when a `fliks-app/plugins` release is newer than the catalog's newest version of that plugin (needs `PLUGIN_REPO_TOKEN`).
+For the `fliks-app/plugins` monorepo (folder `x` is plugin `fliks.x`) nobody writes those files:
+`.github/workflows/sync-releases.yml` does, daily, on demand and when the monorepo's release workflow
+sends a `plugin-released` dispatch. Per plugin it takes the newest release that is newer than the
+catalog's newest version and already carries its `.fkplugin`, and runs
+`node scripts/import-release.mjs <id> <version> <archive>`: it writes the archive's `plugin.json`
+byte for byte, copies the previous entry with the manifest's metadata and a zeroed `sha256`, and
+prints the PR-body section, the projection diff against the previous version with a warning marker on
+a change of `scopes`, `network`, `ingestRoots`, `database`, `pluginApi` or `fliks`.
+
+Two kinds of PR, each on a fixed branch rebuilt from `main` and force-pushed on every run:
+`auto/publish` (every non-major bump in one PR) and `auto/publish-major-<id>` (one per plugin whose
+major changes). A PR with nothing left to publish is closed and its branch deleted. The workflow never
+merges: a maintainer reads the diff and merges, then `publish.yml` signs every entry still at a zeroed
+`sha256` (it calls `Package plugin` for each) before it regenerates and signs `catalog.json`.
+
+Doing it by hand stays possible: add the two files in a PR as above, and once merged `publish.yml`
+signs it, or run `Package plugin` with `pluginId` and `version` yourself.
+
+`Package plugin` downloads the archive from the release and refuses it unless it is a store-only zip
+of `plugin.json`, `plugin.wasm` and a logo whose `plugin.json` is byte-identical to the committed one.
+It then checks the manifest, `files` and logo as the host does at install, signs, replaces the asset
+on the same release with the signed `.fkplugin` and records its sha256 and the entry's `manifest` (the
+projection above; packaging refuses an entry whose `manifest` differs from the archive's). A re-run
+can only reproduce the recorded archive. Nothing is stored under `dist/` (older archives stay). A
+`pluginApi` 2 data plugin keeps the in-repo `src/` and Pages path. The sha256 and the signature remain
+the install gate.
+
+### Secrets
+
+- `PLUGIN_REPO_TOKEN`: a fine-grained token with `Contents: read and write` on `fliks-app/plugins` and
+  the `fk-plugin-*` repos (it replaces the signed asset on a release), plus `Contents: read and write`
+  and `Pull requests: read and write` on this repository (`sync-releases` pushes the `auto/*` branches
+  and manages their PRs; a PR opened with `GITHUB_TOKEN` would not trigger `validate-pr`). Archive
+  downloads in `Package plugin` use `GITHUB_TOKEN`.
+- `CATALOG_SIGNING_KEY`, as before.
+- In `fliks-app/plugins`: `CATALOG_DISPATCH_TOKEN`, `Contents: read and write` on this repository, to
+  send the `plugin-released` dispatch. Without it the daily run still catches every release.
 
 ## Why "no dependencies"
 
