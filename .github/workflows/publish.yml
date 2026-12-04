@@ -127,6 +127,8 @@ jobs:
 
   deploy:
     needs: build
+    # Without it a skipped sign job skips this one too.
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
     runs-on: ubuntu-latest
     permissions:
       pages: write
