@@ -8,7 +8,7 @@
   "pluginApi": 3,
   "fliks": ">=7.4.0 <8.0.0",
   "zipUrl": "https://github.com/fliks-app/plugins/releases/download/audnexus-v1.1.0/fliks.audnexus-1.1.0.fkplugin",
-  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "sha256": "85ef1b1b3d4f8141d08df51a63039e0c8368feeab9d67f5fb0b4fba3f89abb05",
   "manifest": {
     "id": "fliks.audnexus",
     "version": "1.1.0",
