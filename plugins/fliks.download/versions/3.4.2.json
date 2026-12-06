@@ -1,0 +1,85 @@
+{
+  "id": "fliks.download",
+  "name": "Torrent manager",
+  "description": "Torrent search on Torznab indexers, torrent client management and the acquisition grab pipeline for Fliks.",
+  "author": "Fliks",
+  "kind": "process",
+  "version": "3.4.2",
+  "pluginApi": 3,
+  "fliks": ">=7.5.0 <8.0.0",
+  "zipUrl": "https://github.com/fliks-app/plugins/releases/download/download-v3.4.2/fliks.download-3.4.2.fkplugin",
+  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "manifest": {
+    "id": "fliks.download",
+    "version": "3.4.2",
+    "kind": "process",
+    "pluginApi": 3,
+    "fliks": ">=7.5.0 <8.0.0",
+    "scopes": [
+      "media:read",
+      "acquisition:candidates",
+      "releases:score",
+      "ingest:write",
+      "events:emit",
+      "config:rw"
+    ],
+    "ingestRoots": [
+      "/downloads"
+    ],
+    "network": {
+      "internal": true
+    },
+    "jobs": [
+      {
+        "name": "RssSync"
+      },
+      {
+        "name": "ImportCompleted"
+      },
+      {
+        "name": "CleanStalled"
+      },
+      {
+        "name": "CleanSeeded"
+      }
+    ],
+    "database": {
+      "coreRefs": [
+        "item_groups",
+        "items",
+        "media",
+        "users"
+      ]
+    },
+    "ui": {
+      "contributions": [
+        {
+          "slot": "settings.page"
+        },
+        {
+          "slot": "settings.page"
+        },
+        {
+          "slot": "settings.page"
+        },
+        {
+          "slot": "settings.page"
+        }
+      ],
+      "configPages": [
+        {
+          "id": "general"
+        },
+        {
+          "id": "indexers"
+        },
+        {
+          "id": "indexer-sources"
+        },
+        {
+          "id": "download-clients"
+        }
+      ]
+    }
+  }
+}

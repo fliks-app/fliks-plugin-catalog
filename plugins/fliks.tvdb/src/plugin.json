@@ -7,7 +7,7 @@
   "description": "Movie and series metadata, images, people and credits from TheTVDB.",
   "files": {
     "logo.svg": "4e1ebd85099e941eb71aa419a6334a1365dd4e310220b3968e0d011e95d227a8",
-    "plugin.wasm": "d958f4ac6ae2d329b8189e179d182a764ae70b2d1ee29b3c0137c612271119d3"
+    "plugin.wasm": "a2cda4f01ebf2bba9da8259635240f9aa53b09f2eca2af8a1686613ee8171398"
   },
   "fliks": ">=7.4.0 <8.0.0",
   "i18n": {
@@ -124,5 +124,5 @@
       }
     ]
   },
-  "version": "1.5.0"
+  "version": "1.6.0"
 }
