@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T16:34:00.312Z",
+  "generatedAt": "2026-12-06T21:47:57.849Z",
   "plugins": [
     {
       "id": "fliks.audible",
@@ -9179,6 +9179,48 @@
           "manifest": {
             "id": "fliks.tvdb",
             "version": "1.6.0",
+            "kind": "process",
+            "pluginApi": 3,
+            "fliks": ">=7.4.0 <8.0.0",
+            "scopes": [],
+            "ingestRoots": [],
+            "database": {
+              "coreRefs": []
+            },
+            "provider": {
+              "namespaces": [
+                {
+                  "name": "tvdb"
+                }
+              ],
+              "kinds": {
+                "movie": {},
+                "series": {}
+              }
+            },
+            "ui": {
+              "contributions": [
+                {
+                  "slot": "settings.page"
+                }
+              ],
+              "configPages": [
+                {
+                  "id": "general"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "version": "1.6.1",
+          "pluginApi": 3,
+          "fliks": ">=7.4.0 <8.0.0",
+          "zipUrl": "https://github.com/fliks-app/plugins/releases/download/tvdb-v1.6.1/fliks.tvdb-1.6.1.fkplugin",
+          "sha256": "458626c8e5f309e940692dbad3c7f293611cd1a8db0036b9fa6487bee33ffd20",
+          "manifest": {
+            "id": "fliks.tvdb",
+            "version": "1.6.1",
             "kind": "process",
             "pluginApi": 3,
             "fliks": ">=7.4.0 <8.0.0",
