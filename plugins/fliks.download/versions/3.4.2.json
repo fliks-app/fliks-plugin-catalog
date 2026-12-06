@@ -8,7 +8,7 @@
   "pluginApi": 3,
   "fliks": ">=7.5.0 <8.0.0",
   "zipUrl": "https://github.com/fliks-app/plugins/releases/download/download-v3.4.2/fliks.download-3.4.2.fkplugin",
-  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "sha256": "2720fa24e53f226ed3da7573740c80e3a5ce0b6dcbb3457a2a31e68bf3b85d87",
   "manifest": {
     "id": "fliks.download",
     "version": "3.4.2",
