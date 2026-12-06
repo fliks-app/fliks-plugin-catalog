@@ -1,0 +1,47 @@
+{
+  "id": "fliks.tvdb",
+  "name": "TheTVDB",
+  "description": "Movie and series metadata, images, people and credits from TheTVDB.",
+  "author": "Fliks",
+  "kind": "process",
+  "version": "1.6.0",
+  "pluginApi": 3,
+  "fliks": ">=7.4.0 <8.0.0",
+  "zipUrl": "https://github.com/fliks-app/plugins/releases/download/tvdb-v1.6.0/fliks.tvdb-1.6.0.fkplugin",
+  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "manifest": {
+    "id": "fliks.tvdb",
+    "version": "1.6.0",
+    "kind": "process",
+    "pluginApi": 3,
+    "fliks": ">=7.4.0 <8.0.0",
+    "scopes": [],
+    "ingestRoots": [],
+    "database": {
+      "coreRefs": []
+    },
+    "provider": {
+      "namespaces": [
+        {
+          "name": "tvdb"
+        }
+      ],
+      "kinds": {
+        "movie": {},
+        "series": {}
+      }
+    },
+    "ui": {
+      "contributions": [
+        {
+          "slot": "settings.page"
+        }
+      ],
+      "configPages": [
+        {
+          "id": "general"
+        }
+      ]
+    }
+  }
+}
