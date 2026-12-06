@@ -8,7 +8,7 @@
   "pluginApi": 3,
   "fliks": ">=7.4.0 <8.0.0",
   "zipUrl": "https://github.com/fliks-app/plugins/releases/download/tvdb-v1.6.0/fliks.tvdb-1.6.0.fkplugin",
-  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "sha256": "b84fbf97fefa536e4c2b5bd5154331de05eb3a2ff27b8ab629419e0eb89a09f7",
   "manifest": {
     "id": "fliks.tvdb",
     "version": "1.6.0",
