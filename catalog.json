@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T11:57:32.940Z",
+  "generatedAt": "2026-12-06T16:34:00.312Z",
   "plugins": [
     {
       "id": "fliks.audible",
@@ -5610,6 +5610,86 @@
               ]
             }
           }
+        },
+        {
+          "version": "3.4.2",
+          "pluginApi": 3,
+          "fliks": ">=7.5.0 <8.0.0",
+          "zipUrl": "https://github.com/fliks-app/plugins/releases/download/download-v3.4.2/fliks.download-3.4.2.fkplugin",
+          "sha256": "2720fa24e53f226ed3da7573740c80e3a5ce0b6dcbb3457a2a31e68bf3b85d87",
+          "manifest": {
+            "id": "fliks.download",
+            "version": "3.4.2",
+            "kind": "process",
+            "pluginApi": 3,
+            "fliks": ">=7.5.0 <8.0.0",
+            "scopes": [
+              "media:read",
+              "acquisition:candidates",
+              "releases:score",
+              "ingest:write",
+              "events:emit",
+              "config:rw"
+            ],
+            "ingestRoots": [
+              "/downloads"
+            ],
+            "network": {
+              "internal": true
+            },
+            "jobs": [
+              {
+                "name": "RssSync"
+              },
+              {
+                "name": "ImportCompleted"
+              },
+              {
+                "name": "CleanStalled"
+              },
+              {
+                "name": "CleanSeeded"
+              }
+            ],
+            "database": {
+              "coreRefs": [
+                "item_groups",
+                "items",
+                "media",
+                "users"
+              ]
+            },
+            "ui": {
+              "contributions": [
+                {
+                  "slot": "settings.page"
+                },
+                {
+                  "slot": "settings.page"
+                },
+                {
+                  "slot": "settings.page"
+                },
+                {
+                  "slot": "settings.page"
+                }
+              ],
+              "configPages": [
+                {
+                  "id": "general"
+                },
+                {
+                  "id": "indexers"
+                },
+                {
+                  "id": "indexer-sources"
+                },
+                {
+                  "id": "download-clients"
+                }
+              ]
+            }
+          }
         }
       ]
     },
@@ -9057,6 +9137,48 @@
           "manifest": {
             "id": "fliks.tvdb",
             "version": "1.5.0",
+            "kind": "process",
+            "pluginApi": 3,
+            "fliks": ">=7.4.0 <8.0.0",
+            "scopes": [],
+            "ingestRoots": [],
+            "database": {
+              "coreRefs": []
+            },
+            "provider": {
+              "namespaces": [
+                {
+                  "name": "tvdb"
+                }
+              ],
+              "kinds": {
+                "movie": {},
+                "series": {}
+              }
+            },
+            "ui": {
+              "contributions": [
+                {
+                  "slot": "settings.page"
+                }
+              ],
+              "configPages": [
+                {
+                  "id": "general"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "version": "1.6.0",
+          "pluginApi": 3,
+          "fliks": ">=7.4.0 <8.0.0",
+          "zipUrl": "https://github.com/fliks-app/plugins/releases/download/tvdb-v1.6.0/fliks.tvdb-1.6.0.fkplugin",
+          "sha256": "b84fbf97fefa536e4c2b5bd5154331de05eb3a2ff27b8ab629419e0eb89a09f7",
+          "manifest": {
+            "id": "fliks.tvdb",
+            "version": "1.6.0",
             "kind": "process",
             "pluginApi": 3,
             "fliks": ">=7.4.0 <8.0.0",
