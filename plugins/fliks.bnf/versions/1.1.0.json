@@ -8,7 +8,7 @@
   "pluginApi": 3,
   "fliks": ">=7.0.0 <8.0.0",
   "zipUrl": "https://github.com/fliks-app/plugins/releases/download/bnf-v1.1.0/fliks.bnf-1.1.0.fkplugin",
-  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "sha256": "9322c05453c47073d58be57b5f4a57ba45d47e64fad7037067f9457849b9963f",
   "manifest": {
     "id": "fliks.bnf",
     "version": "1.1.0",
