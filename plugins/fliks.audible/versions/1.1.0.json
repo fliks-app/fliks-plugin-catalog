@@ -8,7 +8,7 @@
   "pluginApi": 3,
   "fliks": ">=7.4.0 <8.0.0",
   "zipUrl": "https://github.com/fliks-app/plugins/releases/download/audible-v1.1.0/fliks.audible-1.1.0.fkplugin",
-  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "sha256": "012a162faea96b96a870f226c59131a3fd39e04f8ef76457d1f973a4a262ea19",
   "manifest": {
     "id": "fliks.audible",
     "version": "1.1.0",
