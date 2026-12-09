@@ -7,9 +7,9 @@
   "description": "Movie and series metadata, images, people and lists from The Movie Database.",
   "files": {
     "logo.svg": "d60f944647afd24f2c4917f767ce787afa6cc7de10ff588bc94c481de1353f9a",
-    "plugin.wasm": "37aa54305be3bb1608cbd6efe4d84e1aac364e6b28ae5f807ce120871cb89aeb"
+    "plugin.wasm": "0036f40fc9349ce157c71b1247bbff443f27c376f4694fc92547380ea4bd0266"
   },
-  "fliks": ">=7.4.0 <8.0.0",
+  "fliks": ">=7.6.0 <8.0.0",
   "i18n": {
     "de": {
       "tmdb.description": "Film- und Serien-Metadaten, Bilder, Personen und Listen von The Movie Database."
@@ -60,6 +60,7 @@
         "person",
         "credits",
         "findBy",
+        "findByKind",
         "lists",
         "images"
       ],
@@ -71,6 +72,7 @@
         "person",
         "credits",
         "findBy",
+        "findByKind",
         "lists",
         "images"
       ]
@@ -127,5 +129,5 @@
       }
     ]
   },
-  "version": "1.7.0"
+  "version": "1.8.0"
 }
