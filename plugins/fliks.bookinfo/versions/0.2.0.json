@@ -8,5 +8,42 @@
   "pluginApi": 3,
   "fliks": ">=7.4.0 <8.0.0",
   "zipUrl": "https://github.com/fliks-app/plugins/releases/download/bookinfo-v0.2.0/fliks.bookinfo-0.2.0.fkplugin",
-  "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  "sha256": "d5f0f84930c5c0318c73c766d5ebb8572488701d38f80d26b5df5f707e957f46",
+  "manifest": {
+    "id": "fliks.bookinfo",
+    "version": "0.2.0",
+    "kind": "process",
+    "pluginApi": 3,
+    "fliks": ">=7.4.0 <8.0.0",
+    "scopes": [],
+    "ingestRoots": [],
+    "database": {
+      "coreRefs": []
+    },
+    "provider": {
+      "namespaces": [
+        {
+          "name": "fliks.bookinfo:work"
+        },
+        {
+          "name": "fliks.bookinfo:series"
+        }
+      ],
+      "kinds": {
+        "book": {}
+      }
+    },
+    "ui": {
+      "contributions": [
+        {
+          "slot": "settings.page"
+        }
+      ],
+      "configPages": [
+        {
+          "id": "general"
+        }
+      ]
+    }
+  }
 }
