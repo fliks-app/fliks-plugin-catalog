@@ -8,5 +8,44 @@
   "pluginApi": 3,
   "fliks": ">=7.4.0 <8.0.0",
   "zipUrl": "https://github.com/fliks-app/plugins/releases/download/trakt-v0.2.0/fliks.trakt-0.2.0.fkplugin",
-  "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  "sha256": "bcc6dd7460d5a41aef7989798d2242427a103a4fbd8431db919a490108e8a3dc",
+  "manifest": {
+    "id": "fliks.trakt",
+    "version": "0.2.0",
+    "kind": "process",
+    "pluginApi": 3,
+    "fliks": ">=7.4.0 <8.0.0",
+    "scopes": [
+      "watched:read",
+      "watched:write",
+      "config:rw"
+    ],
+    "ingestRoots": [],
+    "jobs": [
+      {
+        "name": "Reconcile"
+      }
+    ],
+    "database": {
+      "coreRefs": []
+    },
+    "ui": {
+      "contributions": [
+        {
+          "slot": "settings.page"
+        },
+        {
+          "slot": "account.connections"
+        }
+      ],
+      "configPages": [
+        {
+          "id": "general"
+        },
+        {
+          "id": "account"
+        }
+      ]
+    }
+  }
 }
