@@ -1,0 +1,12 @@
+{
+  "id": "fliks.bookinfo",
+  "name": "BookInfo",
+  "description": "Book works and the volumes of a series from a bookinfo server.",
+  "author": "Fliks",
+  "kind": "process",
+  "version": "0.2.0",
+  "pluginApi": 3,
+  "fliks": ">=7.4.0 <8.0.0",
+  "zipUrl": "https://github.com/fliks-app/plugins/releases/download/bookinfo-v0.2.0/fliks.bookinfo-0.2.0.fkplugin",
+  "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+}

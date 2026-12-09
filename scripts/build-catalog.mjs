@@ -67,6 +67,8 @@ function main() {
   const errors = [];
   /** @type {Map<string, any[]>} */
   const byId = new Map();
+  // Held-back entries count too: a first version can declare its category before it is signed.
+  const knownIds = new Set();
 
   for (const { path, pluginDir } of listVersionFiles()) {
     const relPath = `plugins/${pluginDir}/versions/${path.split('/').pop()}`;
@@ -91,6 +93,7 @@ function main() {
       errors.push(`${relPath}: "version" (${JSON.stringify(parsed.version)}) must match the filename "${expectedFile}"`);
       continue;
     }
+    knownIds.add(parsed.id);
     if (isPlaceholderChecksum(parsed.sha256)) {
       console.log(`${relPath}: held back — awaiting its signed archive`);
       continue;
@@ -103,7 +106,7 @@ function main() {
   const pluginIds = [...byId.keys()].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
   const plugins = [];
   const categories = existsSync(CATEGORIES_FILE) ? JSON.parse(readFileSync(CATEGORIES_FILE, 'utf8')) : {};
-  errors.push(...validateCategories(categories, pluginIds));
+  errors.push(...validateCategories(categories, [...knownIds]));
 
   for (const id of pluginIds) {
     const entries = byId.get(id);

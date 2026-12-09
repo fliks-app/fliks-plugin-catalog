@@ -1,0 +1,134 @@
+{
+  "author": "Fliks",
+  "database": {
+    "coreRefs": [],
+    "schema": false
+  },
+  "description": "Book works and the volumes of a series from a bookinfo server.",
+  "files": {
+    "logo.svg": "6b9e0859c2df90027839b32829cc34490fa73f2a3f074128b5acca8e759e2e8b",
+    "plugin.wasm": "e5e9748f6fbb255fbb10970620878316fbb4653e48f29d165d46f667cb13b15b"
+  },
+  "fliks": ">=7.4.0 <8.0.0",
+  "homepage": "https://api.bookinfo.pro",
+  "i18n": {
+    "de": {
+      "bookinfo.description": "Buchwerke und die Bände einer Reihe von einem bookinfo-Server."
+    },
+    "en": {
+      "bookinfo.config.attribution": "Data from the public bookinfo server (https://api.bookinfo.pro), run by volunteers.",
+      "bookinfo.config.baseUrl": "Base URL",
+      "bookinfo.config.baseUrl_hint": "Leave empty for https://api.bookinfo.pro. A server of your own works, and must allow one request a second.",
+      "bookinfo.config.subtitle": "Book works and series volumes from a bookinfo server. No account or key needed.",
+      "bookinfo.config.title": "BookInfo"
+    },
+    "es": {
+      "bookinfo.description": "Obras de libros y los volúmenes de una serie desde un servidor bookinfo."
+    },
+    "fr": {
+      "bookinfo.config.attribution": "Données du serveur bookinfo public (https://api.bookinfo.pro), tenu par des bénévoles.",
+      "bookinfo.config.baseUrl": "URL de base",
+      "bookinfo.config.baseUrl_hint": "Laissez vide pour https://api.bookinfo.pro. Un serveur de votre réseau convient, et doit accepter une requête par seconde.",
+      "bookinfo.config.subtitle": "Œuvres et tomes de séries depuis un serveur bookinfo. Aucun compte ni clé nécessaire.",
+      "bookinfo.config.title": "BookInfo",
+      "bookinfo.description": "Œuvres littéraires et tomes d'une série depuis un serveur bookinfo."
+    },
+    "it": {
+      "bookinfo.description": "Opere librarie e volumi di una serie da un server bookinfo."
+    },
+    "pt": {
+      "bookinfo.description": "Obras de livros e os volumes de uma série a partir de um servidor bookinfo."
+    }
+  },
+  "id": "fliks.bookinfo",
+  "ingestRoots": [],
+  "kind": "process",
+  "license": "AGPL-3.0-or-later",
+  "logo": "logo.svg",
+  "memoryMb": 64,
+  "name": "BookInfo",
+  "pluginApi": 3,
+  "provider": {
+    "findBy": [
+      "isbn"
+    ],
+    "imageHosts": [
+      "m.media-amazon.com",
+      "images.gr-assets.com"
+    ],
+    "kinds": {
+      "book": [
+        "work",
+        "findBy",
+        "lists"
+      ]
+    },
+    "limits": {
+      "burst": 2,
+      "paths": [
+        {
+          "burst": 1,
+          "prefix": "/search",
+          "ratePerSec": 0.033
+        }
+      ],
+      "ratePerSec": 1
+    },
+    "namespaces": [
+      {
+        "idPattern": "^[1-9][0-9]{0,11}$",
+        "label": "BookInfo work",
+        "name": "fliks.bookinfo:work"
+      },
+      {
+        "idPattern": "^[1-9][0-9]{0,11}$",
+        "label": "BookInfo series",
+        "name": "fliks.bookinfo:series"
+      }
+    ],
+    "seriesNamespaces": [
+      "fliks.bookinfo:series"
+    ],
+    "snapshotTtlSecs": {
+      "find-by": 86400,
+      "work": 604800
+    }
+  },
+  "routes": [],
+  "runtime": "wasm",
+  "scopes": [],
+  "ui": {
+    "configPages": [
+      {
+        "fields": [
+          {
+            "hint": "bookinfo.config.baseUrl_hint",
+            "key": "baseUrl",
+            "labelKey": "bookinfo.config.baseUrl",
+            "type": "text"
+          },
+          {
+            "kind": "caption",
+            "textKey": "bookinfo.config.attribution"
+          }
+        ],
+        "id": "general",
+        "labelKey": "bookinfo.config.title",
+        "subtitleKey": "bookinfo.config.subtitle"
+      }
+    ],
+    "contributions": [
+      {
+        "action": {
+          "kind": "route",
+          "path": "/admin/settings/plugins/fliks.bookinfo/general"
+        },
+        "id": "fliks-bookinfo.settings.general",
+        "labelKey": "bookinfo.config.title",
+        "slot": "settings.page",
+        "weight": 100
+      }
+    ]
+  },
+  "version": "0.2.0"
+}
