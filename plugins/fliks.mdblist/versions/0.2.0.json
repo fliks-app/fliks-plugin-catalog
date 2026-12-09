@@ -1,0 +1,12 @@
+{
+  "id": "fliks.mdblist",
+  "name": "MDBList",
+  "description": "Mirror each user's watched movies and episodes with MDBList. Removals are not synced.",
+  "author": "Fliks",
+  "kind": "process",
+  "version": "0.2.0",
+  "pluginApi": 3,
+  "fliks": ">=7.4.0 <8.0.0",
+  "zipUrl": "https://github.com/fliks-app/plugins/releases/download/mdblist-v0.2.0/fliks.mdblist-0.2.0.fkplugin",
+  "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+}
