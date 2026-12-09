@@ -8,5 +8,44 @@
   "pluginApi": 3,
   "fliks": ">=7.4.0 <8.0.0",
   "zipUrl": "https://github.com/fliks-app/plugins/releases/download/simkl-v0.2.0/fliks.simkl-0.2.0.fkplugin",
-  "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  "sha256": "64ea73a4aa0831896b03d7beb2d2cea6343bda35be73ae68cfe223c8799551b4",
+  "manifest": {
+    "id": "fliks.simkl",
+    "version": "0.2.0",
+    "kind": "process",
+    "pluginApi": 3,
+    "fliks": ">=7.4.0 <8.0.0",
+    "scopes": [
+      "watched:read",
+      "watched:write",
+      "config:rw"
+    ],
+    "ingestRoots": [],
+    "jobs": [
+      {
+        "name": "Reconcile"
+      }
+    ],
+    "database": {
+      "coreRefs": []
+    },
+    "ui": {
+      "contributions": [
+        {
+          "slot": "settings.page"
+        },
+        {
+          "slot": "account.connections"
+        }
+      ],
+      "configPages": [
+        {
+          "id": "general"
+        },
+        {
+          "id": "account"
+        }
+      ]
+    }
+  }
 }
