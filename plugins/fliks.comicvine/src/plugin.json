@@ -7,9 +7,9 @@
   "description": "Comic volume and issue metadata from Comic Vine, for non-commercial use only. Needs your own API key.",
   "files": {
     "logo.svg": "88746fa326d959c470faa68de15050c2a428d489867cb2267c617d6f2f4c1aef",
-    "plugin.wasm": "78dc70358d47c0eff86965f51ce1ffe8c64ec402fc29d8735ab14b6f3924488c"
+    "plugin.wasm": "2ba50dc1048c68f57c8587a81c0c99c2a99ce12663db73cf71d12bcc2758ccf2"
   },
-  "fliks": ">=7.0.0 <8.0.0",
+  "fliks": ">=7.4.0 <8.0.0",
   "homepage": "https://comicvine.gamespot.com",
   "i18n": {
     "de": {
@@ -56,7 +56,8 @@
       "comic": [
         "search",
         "work",
-        "children"
+        "children",
+        "images"
       ]
     },
     "limits": {
@@ -116,5 +117,5 @@
       }
     ]
   },
-  "version": "1.0.1"
+  "version": "1.1.0"
 }

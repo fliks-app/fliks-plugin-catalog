@@ -7,7 +7,7 @@
   "description": "Book metadata from the BnF general catalogue: search and editions by ISBN or notice id.",
   "files": {
     "logo.svg": "a6661272632b18116185baa7db25927f17f7660bc0ea1737e57d9889dc92d617",
-    "plugin.wasm": "de216eecf089f86521af9081a4acce5fb72c3c98b014db161be4774942b2e621"
+    "plugin.wasm": "3002653365a5719c38b3769dd30b1caf1acd3bd72d829f6056943a1973f60e7d"
   },
   "fliks": ">=7.0.0 <8.0.0",
   "i18n": {
@@ -62,5 +62,5 @@
   "routes": [],
   "runtime": "wasm",
   "scopes": [],
-  "version": "1.0.0"
+  "version": "1.1.0"
 }

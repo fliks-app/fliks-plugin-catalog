@@ -7,9 +7,9 @@
   "description": "Audiobook metadata from the unofficial Audible catalog: search and editions by ASIN.",
   "files": {
     "logo.svg": "71b798ae1d53a6d6ba40f17562bb4dbe5dca4f748713d4d51c143cb44960a1f2",
-    "plugin.wasm": "3d9b543f3906af82b6d0a2a9d7246c9f366f2832ad3c230369f6c10617cea58f"
+    "plugin.wasm": "06b4358dd6e7e811c0e9f2a5866aabd7a92199054356192e5b6acc03d361c945"
   },
-  "fliks": ">=7.0.0 <8.0.0",
+  "fliks": ">=7.4.0 <8.0.0",
   "i18n": {
     "de": {
       "audible.description": "Hörbuch-Metadaten aus dem inoffiziellen Audible-Katalog: Suche und Ausgaben nach ASIN."
@@ -45,7 +45,8 @@
     "kinds": {
       "book": [
         "search",
-        "edition"
+        "edition",
+        "images"
       ]
     },
     "limits": {
@@ -64,5 +65,5 @@
   "routes": [],
   "runtime": "wasm",
   "scopes": [],
-  "version": "1.0.0"
+  "version": "1.1.0"
 }
