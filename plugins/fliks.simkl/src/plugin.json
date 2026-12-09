@@ -1,0 +1,167 @@
+{
+  "author": "Fliks",
+  "database": {
+    "coreRefs": [],
+    "schema": true,
+    "secrets": [
+      {
+        "column": "auth",
+        "jsonPath": "accessToken",
+        "table": "links"
+      },
+      {
+        "column": "auth",
+        "jsonPath": "refreshToken",
+        "table": "links"
+      },
+      {
+        "column": "deviceCode",
+        "table": "pending"
+      }
+    ]
+  },
+  "description": "Mirror each user's watch history with their Simkl account. Needs the admin's own Simkl API app (AUTH V2).",
+  "files": {
+    "logo.svg": "db7e05aa015e1293096bdb2a089c17095f44ff22c902e4306c8ea996fdee5948",
+    "plugin.wasm": "eff673a8d5b7606ef09197000a375748339eb3a4bb4235a98fa65f0bd1b05dd7"
+  },
+  "fliks": ">=7.4.0 <8.0.0",
+  "homepage": "https://simkl.com",
+  "i18n": {
+    "de": {
+      "simkl.description": "Gleicht den Wiedergabeverlauf jedes Nutzers mit seinem Simkl-Konto ab. Benötigt die eigene Simkl-API-App des Administrators."
+    },
+    "en": {
+      "simkl.account.description": "Syncs what you watched between Fliks and Simkl, both ways. Enter the code shown here at simkl.com/pin and allow read and write access.",
+      "simkl.account.title": "Simkl",
+      "simkl.config.attribution": "Data from Simkl (https://simkl.com). Simkl allows 10 reads and 1 write per second, and 500 requests per day for a free account (1,000 PRO, 10,000 VIP), shared with the user's other apps.",
+      "simkl.config.clientId": "Client id",
+      "simkl.config.clientId_hint": "The client id of your own Simkl API app, registered at https://simkl.com/settings/developer/ as an AUTH V2 app of type \"TV, devices & command line\" (no secret needed). Fliks ships none: without one nobody can link an account.",
+      "simkl.config.subtitle": "Watch history sync with Simkl.",
+      "simkl.config.title": "Simkl",
+      "simkl.description": "Mirror each user's watch history with their Simkl account. Needs the admin's own Simkl API app (AUTH V2).",
+      "simkl.jobs.reconcile": "Sync watch history with Simkl"
+    },
+    "es": {
+      "simkl.description": "Sincroniza el historial de reproducción de cada usuario con su cuenta de Simkl. Requiere la aplicación de API de Simkl del administrador."
+    },
+    "fr": {
+      "simkl.account.description": "Synchronise dans les deux sens ce que vous avez regardé entre Fliks et Simkl. Saisissez le code affiché ici sur simkl.com/pin et autorisez la lecture et l'écriture.",
+      "simkl.account.title": "Simkl",
+      "simkl.config.attribution": "Données de Simkl (https://simkl.com). Simkl autorise 10 lectures et 1 écriture par seconde, et 500 requêtes par jour pour un compte gratuit (1 000 PRO, 10 000 VIP), partagées avec les autres applications de l'utilisateur.",
+      "simkl.config.clientId": "Identifiant client",
+      "simkl.config.clientId_hint": "L'identifiant client de votre propre application d'API Simkl, enregistrée sur https://simkl.com/settings/developer/ comme application AUTH V2 de type \"TV, devices & command line\" (aucun secret nécessaire). Fliks n'en fournit aucun : sans lui, personne ne peut lier de compte.",
+      "simkl.config.subtitle": "Synchronisation de l'historique de visionnage avec Simkl.",
+      "simkl.config.title": "Simkl",
+      "simkl.description": "Synchronise l'historique de visionnage de chaque utilisateur avec son compte Simkl. Nécessite l'application d'API Simkl (AUTH V2) de l'administrateur.",
+      "simkl.jobs.reconcile": "Synchroniser l'historique avec Simkl"
+    },
+    "it": {
+      "simkl.description": "Sincronizza la cronologia di visione di ogni utente con il suo account Simkl. Richiede l'app API Simkl dell'amministratore."
+    },
+    "pt": {
+      "simkl.description": "Sincroniza o histórico de visualização de cada utilizador com a sua conta Simkl. Requer a aplicação de API Simkl do administrador."
+    }
+  },
+  "id": "fliks.simkl",
+  "ingestRoots": [],
+  "jobs": [
+    {
+      "cron": "*/30 * * * *",
+      "labelKey": "simkl.jobs.reconcile",
+      "name": "Reconcile",
+      "triggerable": true
+    }
+  ],
+  "kind": "process",
+  "license": "AGPL-3.0-or-later",
+  "logo": "logo.svg",
+  "memoryMb": 64,
+  "name": "Simkl",
+  "pluginApi": 3,
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/account/status",
+      "policy": "read:Media"
+    },
+    {
+      "method": "POST",
+      "path": "/account/start",
+      "policy": "read:Media"
+    },
+    {
+      "method": "POST",
+      "path": "/account/poll",
+      "policy": "read:Media"
+    },
+    {
+      "method": "POST",
+      "path": "/account/disconnect",
+      "policy": "read:Media"
+    }
+  ],
+  "runtime": "wasm",
+  "scopes": [
+    "watched:read",
+    "watched:write",
+    "config:rw"
+  ],
+  "ui": {
+    "configPages": [
+      {
+        "fields": [
+          {
+            "hint": "simkl.config.clientId_hint",
+            "key": "clientId",
+            "labelKey": "simkl.config.clientId",
+            "type": "text"
+          },
+          {
+            "kind": "caption",
+            "textKey": "simkl.config.attribution"
+          }
+        ],
+        "id": "general",
+        "labelKey": "simkl.config.title",
+        "subtitleKey": "simkl.config.subtitle"
+      },
+      {
+        "descriptionKey": "simkl.account.description",
+        "id": "account",
+        "kind": "account-link",
+        "labelKey": "simkl.account.title",
+        "mode": "device",
+        "routes": {
+          "disconnect": "/account/disconnect",
+          "poll": "/account/poll",
+          "start": "/account/start",
+          "status": "/account/status"
+        }
+      }
+    ],
+    "contributions": [
+      {
+        "action": {
+          "kind": "route",
+          "path": "/admin/settings/plugins/fliks.simkl/general"
+        },
+        "id": "fliks-simkl.settings.general",
+        "labelKey": "simkl.config.title",
+        "slot": "settings.page",
+        "weight": 100
+      },
+      {
+        "action": {
+          "kind": "route",
+          "path": "/plugins/fliks.simkl/account"
+        },
+        "id": "fliks-simkl.account.connections",
+        "labelKey": "simkl.account.title",
+        "slot": "account.connections",
+        "weight": 100
+      }
+    ]
+  },
+  "version": "0.2.0"
+}

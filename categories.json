@@ -17,7 +17,9 @@
   "fliks.notify": "notifications",
   "fliks.openlibrary": "metadata",
   "fliks.podcasts": "download",
+  "fliks.simkl": "other",
   "fliks.thexem": "metadata",
   "fliks.tmdb": "metadata",
+  "fliks.trakt": "other",
   "fliks.tvdb": "metadata"
 }
