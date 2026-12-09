@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T13:11:21.207Z",
+  "generatedAt": "2026-12-09T14:55:25.282Z",
   "plugins": [
     {
       "id": "fliks.audible",
@@ -8861,6 +8861,48 @@
               ]
             }
           }
+        },
+        {
+          "version": "1.8.0",
+          "pluginApi": 3,
+          "fliks": ">=7.6.0 <8.0.0",
+          "zipUrl": "https://github.com/fliks-app/plugins/releases/download/tmdb-v1.8.0/fliks.tmdb-1.8.0.fkplugin",
+          "sha256": "eb688c8e9031c48a42f3e16c6be9379da0e5ea6e8962504f156148adcb209ec3",
+          "manifest": {
+            "id": "fliks.tmdb",
+            "version": "1.8.0",
+            "kind": "process",
+            "pluginApi": 3,
+            "fliks": ">=7.6.0 <8.0.0",
+            "scopes": [],
+            "ingestRoots": [],
+            "database": {
+              "coreRefs": []
+            },
+            "provider": {
+              "namespaces": [
+                {
+                  "name": "tmdb"
+                }
+              ],
+              "kinds": {
+                "movie": {},
+                "series": {}
+              }
+            },
+            "ui": {
+              "contributions": [
+                {
+                  "slot": "settings.page"
+                }
+              ],
+              "configPages": [
+                {
+                  "id": "general"
+                }
+              ]
+            }
+          }
         }
       ]
     },
@@ -9346,6 +9388,48 @@
             "kind": "process",
             "pluginApi": 3,
             "fliks": ">=7.4.0 <8.0.0",
+            "scopes": [],
+            "ingestRoots": [],
+            "database": {
+              "coreRefs": []
+            },
+            "provider": {
+              "namespaces": [
+                {
+                  "name": "tvdb"
+                }
+              ],
+              "kinds": {
+                "movie": {},
+                "series": {}
+              }
+            },
+            "ui": {
+              "contributions": [
+                {
+                  "slot": "settings.page"
+                }
+              ],
+              "configPages": [
+                {
+                  "id": "general"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "version": "1.7.0",
+          "pluginApi": 3,
+          "fliks": ">=7.6.0 <8.0.0",
+          "zipUrl": "https://github.com/fliks-app/plugins/releases/download/tvdb-v1.7.0/fliks.tvdb-1.7.0.fkplugin",
+          "sha256": "219e4e0dffa6eec7a021d4e5afcf8c22d45033ddd2dea2f9edb719ce6ad6b48e",
+          "manifest": {
+            "id": "fliks.tvdb",
+            "version": "1.7.0",
+            "kind": "process",
+            "pluginApi": 3,
+            "fliks": ">=7.6.0 <8.0.0",
             "scopes": [],
             "ingestRoots": [],
             "database": {
