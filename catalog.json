@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T22:51:17.650Z",
+  "generatedAt": "2026-12-09T23:01:38.502Z",
   "plugins": [
     {
       "id": "fliks.audible",
@@ -490,6 +490,60 @@
               "kinds": {
                 "book": {}
               }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "fliks.bookinfo",
+      "name": "BookInfo",
+      "description": "Book works and the volumes of a series from a bookinfo server.",
+      "author": "Fliks",
+      "kind": "process",
+      "category": "metadata",
+      "versions": [
+        {
+          "version": "0.2.0",
+          "pluginApi": 3,
+          "fliks": ">=7.4.0 <8.0.0",
+          "zipUrl": "https://github.com/fliks-app/plugins/releases/download/bookinfo-v0.2.0/fliks.bookinfo-0.2.0.fkplugin",
+          "sha256": "d5f0f84930c5c0318c73c766d5ebb8572488701d38f80d26b5df5f707e957f46",
+          "manifest": {
+            "id": "fliks.bookinfo",
+            "version": "0.2.0",
+            "kind": "process",
+            "pluginApi": 3,
+            "fliks": ">=7.4.0 <8.0.0",
+            "scopes": [],
+            "ingestRoots": [],
+            "database": {
+              "coreRefs": []
+            },
+            "provider": {
+              "namespaces": [
+                {
+                  "name": "fliks.bookinfo:work"
+                },
+                {
+                  "name": "fliks.bookinfo:series"
+                }
+              ],
+              "kinds": {
+                "book": {}
+              }
+            },
+            "ui": {
+              "contributions": [
+                {
+                  "slot": "settings.page"
+                }
+              ],
+              "configPages": [
+                {
+                  "id": "general"
+                }
+              ]
             }
           }
         }
@@ -6859,6 +6913,55 @@
       ]
     },
     {
+      "id": "fliks.mdblist",
+      "name": "MDBList",
+      "description": "Mirror each user's watched movies and episodes with MDBList. Removals are not synced.",
+      "author": "Fliks",
+      "kind": "process",
+      "category": "other",
+      "versions": [
+        {
+          "version": "0.2.0",
+          "pluginApi": 3,
+          "fliks": ">=7.4.0 <8.0.0",
+          "zipUrl": "https://github.com/fliks-app/plugins/releases/download/mdblist-v0.2.0/fliks.mdblist-0.2.0.fkplugin",
+          "sha256": "8dde79a18f02d30a11ec8fe105ba35a002718f7ee6401603c470a0a6b84a8e7d",
+          "manifest": {
+            "id": "fliks.mdblist",
+            "version": "0.2.0",
+            "kind": "process",
+            "pluginApi": 3,
+            "fliks": ">=7.4.0 <8.0.0",
+            "scopes": [
+              "watched:read",
+              "watched:write"
+            ],
+            "ingestRoots": [],
+            "jobs": [
+              {
+                "name": "Reconcile"
+              }
+            ],
+            "database": {
+              "coreRefs": []
+            },
+            "ui": {
+              "contributions": [
+                {
+                  "slot": "account.connections"
+                }
+              ],
+              "configPages": [
+                {
+                  "id": "account"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "fliks.metron",
       "name": "Metron",
       "description": "Comic series and issue metadata from Metron (CC BY-SA 4.0). Needs your own Metron API token.",
@@ -8444,6 +8547,119 @@
       ]
     },
     {
+      "id": "fliks.podcasts",
+      "name": "Podcasts",
+      "description": "Search podcasts, follow their feeds and download episodes into the library.",
+      "author": "Fliks",
+      "kind": "process",
+      "category": "download",
+      "versions": [
+        {
+          "version": "0.2.0",
+          "pluginApi": 3,
+          "fliks": ">=7.4.0 <8.0.0",
+          "zipUrl": "https://github.com/fliks-app/plugins/releases/download/podcasts-v0.2.0/fliks.podcasts-0.2.0.fkplugin",
+          "sha256": "30356634238c763b6b816fed24a3cb46d868fb6aaa03ee6c5f799757889f7785",
+          "manifest": {
+            "id": "fliks.podcasts",
+            "version": "0.2.0",
+            "kind": "process",
+            "pluginApi": 3,
+            "fliks": ">=7.4.0 <8.0.0",
+            "scopes": [
+              "media:read",
+              "media:create",
+              "acquisition:candidates",
+              "ingest:write",
+              "events:emit"
+            ],
+            "ingestRoots": [],
+            "database": {
+              "coreRefs": []
+            },
+            "provider": {
+              "namespaces": [
+                {
+                  "name": "fliks.podcasts:feed"
+                }
+              ],
+              "kinds": {
+                "podcast": {}
+              }
+            },
+            "ui": {
+              "contributions": [
+                {
+                  "slot": "settings.page"
+                }
+              ],
+              "configPages": [
+                {
+                  "id": "settings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "fliks.simkl",
+      "name": "Simkl",
+      "description": "Mirror each user's watch history with their Simkl account. Needs the admin's own Simkl API app (AUTH V2).",
+      "author": "Fliks",
+      "kind": "process",
+      "category": "other",
+      "versions": [
+        {
+          "version": "0.2.0",
+          "pluginApi": 3,
+          "fliks": ">=7.4.0 <8.0.0",
+          "zipUrl": "https://github.com/fliks-app/plugins/releases/download/simkl-v0.2.0/fliks.simkl-0.2.0.fkplugin",
+          "sha256": "64ea73a4aa0831896b03d7beb2d2cea6343bda35be73ae68cfe223c8799551b4",
+          "manifest": {
+            "id": "fliks.simkl",
+            "version": "0.2.0",
+            "kind": "process",
+            "pluginApi": 3,
+            "fliks": ">=7.4.0 <8.0.0",
+            "scopes": [
+              "watched:read",
+              "watched:write",
+              "config:rw"
+            ],
+            "ingestRoots": [],
+            "jobs": [
+              {
+                "name": "Reconcile"
+              }
+            ],
+            "database": {
+              "coreRefs": []
+            },
+            "ui": {
+              "contributions": [
+                {
+                  "slot": "settings.page"
+                },
+                {
+                  "slot": "account.connections"
+                }
+              ],
+              "configPages": [
+                {
+                  "id": "general"
+                },
+                {
+                  "id": "account"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "fliks.thexem",
       "name": "TheXEM scene numbering",
       "description": "Maps the season and episode numbers of release names to the aired ones for series released under another numbering, from TheXEM.",
@@ -8998,6 +9214,62 @@
               "configPages": [
                 {
                   "id": "general"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "fliks.trakt",
+      "name": "Trakt",
+      "description": "Syncs each user's watch history with their Trakt account, both ways. Needs your own Trakt API app.",
+      "author": "Fliks",
+      "kind": "process",
+      "category": "other",
+      "versions": [
+        {
+          "version": "0.2.0",
+          "pluginApi": 3,
+          "fliks": ">=7.4.0 <8.0.0",
+          "zipUrl": "https://github.com/fliks-app/plugins/releases/download/trakt-v0.2.0/fliks.trakt-0.2.0.fkplugin",
+          "sha256": "bcc6dd7460d5a41aef7989798d2242427a103a4fbd8431db919a490108e8a3dc",
+          "manifest": {
+            "id": "fliks.trakt",
+            "version": "0.2.0",
+            "kind": "process",
+            "pluginApi": 3,
+            "fliks": ">=7.4.0 <8.0.0",
+            "scopes": [
+              "watched:read",
+              "watched:write",
+              "config:rw"
+            ],
+            "ingestRoots": [],
+            "jobs": [
+              {
+                "name": "Reconcile"
+              }
+            ],
+            "database": {
+              "coreRefs": []
+            },
+            "ui": {
+              "contributions": [
+                {
+                  "slot": "settings.page"
+                },
+                {
+                  "slot": "account.connections"
+                }
+              ],
+              "configPages": [
+                {
+                  "id": "general"
+                },
+                {
+                  "id": "account"
                 }
               ]
             }
