@@ -8,5 +8,37 @@
   "pluginApi": 3,
   "fliks": ">=7.4.0 <8.0.0",
   "zipUrl": "https://github.com/fliks-app/plugins/releases/download/mdblist-v0.2.0/fliks.mdblist-0.2.0.fkplugin",
-  "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  "sha256": "8dde79a18f02d30a11ec8fe105ba35a002718f7ee6401603c470a0a6b84a8e7d",
+  "manifest": {
+    "id": "fliks.mdblist",
+    "version": "0.2.0",
+    "kind": "process",
+    "pluginApi": 3,
+    "fliks": ">=7.4.0 <8.0.0",
+    "scopes": [
+      "watched:read",
+      "watched:write"
+    ],
+    "ingestRoots": [],
+    "jobs": [
+      {
+        "name": "Reconcile"
+      }
+    ],
+    "database": {
+      "coreRefs": []
+    },
+    "ui": {
+      "contributions": [
+        {
+          "slot": "account.connections"
+        }
+      ],
+      "configPages": [
+        {
+          "id": "account"
+        }
+      ]
+    }
+  }
 }
