@@ -1,0 +1,47 @@
+{
+  "id": "fliks.tmdb",
+  "name": "TMDB",
+  "description": "Movie and series metadata, images, people and lists from The Movie Database.",
+  "author": "Fliks",
+  "kind": "process",
+  "version": "1.8.0",
+  "pluginApi": 3,
+  "fliks": ">=7.6.0 <8.0.0",
+  "zipUrl": "https://github.com/fliks-app/plugins/releases/download/tmdb-v1.8.0/fliks.tmdb-1.8.0.fkplugin",
+  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "manifest": {
+    "id": "fliks.tmdb",
+    "version": "1.8.0",
+    "kind": "process",
+    "pluginApi": 3,
+    "fliks": ">=7.6.0 <8.0.0",
+    "scopes": [],
+    "ingestRoots": [],
+    "database": {
+      "coreRefs": []
+    },
+    "provider": {
+      "namespaces": [
+        {
+          "name": "tmdb"
+        }
+      ],
+      "kinds": {
+        "movie": {},
+        "series": {}
+      }
+    },
+    "ui": {
+      "contributions": [
+        {
+          "slot": "settings.page"
+        }
+      ],
+      "configPages": [
+        {
+          "id": "general"
+        }
+      ]
+    }
+  }
+}

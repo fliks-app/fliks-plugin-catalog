@@ -7,9 +7,9 @@
   "description": "Movie and series metadata, images, people and credits from TheTVDB.",
   "files": {
     "logo.svg": "4e1ebd85099e941eb71aa419a6334a1365dd4e310220b3968e0d011e95d227a8",
-    "plugin.wasm": "4dba40c40c3ca2c60858755595af378315e53fa4e8dda3be8d0d5c01a4553dee"
+    "plugin.wasm": "2012815d731f7d70c9d195bf67eb527b64ac3c60d37c7d931bb943623024494a"
   },
-  "fliks": ">=7.4.0 <8.0.0",
+  "fliks": ">=7.6.0 <8.0.0",
   "i18n": {
     "de": {
       "tvdb.description": "Film- und Serien-Metadaten, Bilder, Personen und Mitwirkende von TheTVDB."
@@ -59,6 +59,7 @@
         "person",
         "credits",
         "findBy",
+        "findByKind",
         "images"
       ],
       "series": [
@@ -69,6 +70,7 @@
         "person",
         "credits",
         "findBy",
+        "findByKind",
         "images"
       ]
     },
@@ -124,5 +126,5 @@
       }
     ]
   },
-  "version": "1.6.2"
+  "version": "1.7.0"
 }
