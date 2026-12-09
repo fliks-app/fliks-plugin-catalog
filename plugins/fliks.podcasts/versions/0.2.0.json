@@ -8,5 +8,45 @@
   "pluginApi": 3,
   "fliks": ">=7.4.0 <8.0.0",
   "zipUrl": "https://github.com/fliks-app/plugins/releases/download/podcasts-v0.2.0/fliks.podcasts-0.2.0.fkplugin",
-  "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  "sha256": "30356634238c763b6b816fed24a3cb46d868fb6aaa03ee6c5f799757889f7785",
+  "manifest": {
+    "id": "fliks.podcasts",
+    "version": "0.2.0",
+    "kind": "process",
+    "pluginApi": 3,
+    "fliks": ">=7.4.0 <8.0.0",
+    "scopes": [
+      "media:read",
+      "media:create",
+      "acquisition:candidates",
+      "ingest:write",
+      "events:emit"
+    ],
+    "ingestRoots": [],
+    "database": {
+      "coreRefs": []
+    },
+    "provider": {
+      "namespaces": [
+        {
+          "name": "fliks.podcasts:feed"
+        }
+      ],
+      "kinds": {
+        "podcast": {}
+      }
+    },
+    "ui": {
+      "contributions": [
+        {
+          "slot": "settings.page"
+        }
+      ],
+      "configPages": [
+        {
+          "id": "settings"
+        }
+      ]
+    }
+  }
 }
