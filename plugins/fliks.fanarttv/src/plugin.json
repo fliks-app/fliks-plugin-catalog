@@ -7,7 +7,7 @@
   "description": "Artist images and album covers from Fanart.tv by MusicBrainz id, movie and show artwork by TMDB and TVDB id.",
   "files": {
     "logo.svg": "4db8b44752ed30780c060568836e22e21d9dfe2eef0e8c58106afe95b1db93a6",
-    "plugin.wasm": "84436d19c77a2c588ce5035714db0bc7ba4f2f0b91dd150c9576289d13e19096"
+    "plugin.wasm": "144463a12777f9e8462c54e1b2950479c3522ac83e4da6c81bf6f53d1320dcbd"
   },
   "fliks": ">=7.4.0 <8.0.0",
   "homepage": "https://fanart.tv",
@@ -91,6 +91,7 @@
       "apiKey"
     ],
     "snapshotTtlSecs": {
+      "person": 2592000,
       "work": 2592000
     }
   },
@@ -139,5 +140,5 @@
       }
     ]
   },
-  "version": "1.1.0"
+  "version": "1.2.0"
 }

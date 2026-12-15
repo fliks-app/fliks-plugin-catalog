@@ -7,7 +7,7 @@
   "description": "Album, release and artist metadata from MusicBrainz, with cover art from the Cover Art Archive and optional ListenBrainz popularity.",
   "files": {
     "logo.svg": "9cbfc0dd7d312ae4e40bb0cc211b94e546ab3c7fb188b0299cdc59bd1e361a43",
-    "plugin.wasm": "0f7b4f37399a48aa12ffd42f9b6744deb6b24a94705e597bd6544bf85dd5dbbf"
+    "plugin.wasm": "50e2f1d3cd5a52a6515721059be86e89813cd5be4529f6f08ff13a76d1f0082e"
   },
   "fliks": ">=7.4.0 <8.0.0",
   "homepage": "https://musicbrainz.org",
@@ -62,7 +62,8 @@
     "findBy": [
       "spotify",
       "deezer",
-      "isrc"
+      "isrc",
+      "barcode"
     ],
     "imageHosts": [
       "coverartarchive.org",
@@ -98,6 +99,7 @@
       "children": 2592000,
       "credits": 86400,
       "edition": 2592000,
+      "person": 2592000,
       "work": 2592000
     }
   },
@@ -144,5 +146,5 @@
       }
     ]
   },
-  "version": "1.1.0"
+  "version": "1.3.0"
 }
