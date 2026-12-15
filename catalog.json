@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T23:01:38.502Z",
+  "generatedAt": "2026-12-15T19:35:29.619Z",
   "plugins": [
     {
       "id": "fliks.audible",
@@ -6140,6 +6140,49 @@
               ]
             }
           }
+        },
+        {
+          "version": "1.2.0",
+          "pluginApi": 3,
+          "fliks": ">=7.4.0 <8.0.0",
+          "zipUrl": "https://github.com/fliks-app/plugins/releases/download/fanarttv-v1.2.0/fliks.fanarttv-1.2.0.fkplugin",
+          "sha256": "b00b1bdfd11b434970364f6a1236de12edc4bde26334ebed07c477f476b09907",
+          "manifest": {
+            "id": "fliks.fanarttv",
+            "version": "1.2.0",
+            "kind": "process",
+            "pluginApi": 3,
+            "fliks": ">=7.4.0 <8.0.0",
+            "scopes": [],
+            "ingestRoots": [],
+            "database": {
+              "coreRefs": []
+            },
+            "provider": {
+              "namespaces": [
+                {
+                  "name": "fanarttv"
+                }
+              ],
+              "kinds": {
+                "album": {},
+                "movie": {},
+                "series": {}
+              }
+            },
+            "ui": {
+              "contributions": [
+                {
+                  "slot": "settings.page"
+                }
+              ],
+              "configPages": [
+                {
+                  "id": "general"
+                }
+              ]
+            }
+          }
         }
       ]
     },
@@ -7938,6 +7981,50 @@
           "manifest": {
             "id": "fliks.musicbrainz",
             "version": "1.1.0",
+            "kind": "process",
+            "pluginApi": 3,
+            "fliks": ">=7.4.0 <8.0.0",
+            "scopes": [],
+            "ingestRoots": [],
+            "network": {
+              "internal": true
+            },
+            "database": {
+              "coreRefs": []
+            },
+            "provider": {
+              "namespaces": [
+                {
+                  "name": "musicbrainz"
+                }
+              ],
+              "kinds": {
+                "album": {}
+              }
+            },
+            "ui": {
+              "contributions": [
+                {
+                  "slot": "settings.page"
+                }
+              ],
+              "configPages": [
+                {
+                  "id": "general"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "version": "1.3.0",
+          "pluginApi": 3,
+          "fliks": ">=7.4.0 <8.0.0",
+          "zipUrl": "https://github.com/fliks-app/plugins/releases/download/musicbrainz-v1.3.0/fliks.musicbrainz-1.3.0.fkplugin",
+          "sha256": "9b399d53578f9ee2e77d1e0aa464438c26098816fcd5e6e76e7ec3c1ae0c5b91",
+          "manifest": {
+            "id": "fliks.musicbrainz",
+            "version": "1.3.0",
             "kind": "process",
             "pluginApi": 3,
             "fliks": ">=7.4.0 <8.0.0",
