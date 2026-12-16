@@ -8,7 +8,7 @@
   "pluginApi": 3,
   "fliks": ">=7.7.0 <8.0.0",
   "zipUrl": "https://github.com/fliks-app/plugins/releases/download/musicbrainz-v2.0.0/fliks.musicbrainz-2.0.0.fkplugin",
-  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "sha256": "578554f8e5dace64d8d3e702842e3ae3b4a7b03a1ff40d706919790f26129716",
   "manifest": {
     "id": "fliks.musicbrainz",
     "version": "2.0.0",
