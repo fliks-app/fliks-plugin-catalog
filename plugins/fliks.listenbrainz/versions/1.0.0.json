@@ -8,7 +8,7 @@
   "pluginApi": 3,
   "fliks": ">=7.7.0 <8.0.0",
   "zipUrl": "https://github.com/fliks-app/plugins/releases/download/listenbrainz-v1.0.0/fliks.listenbrainz-1.0.0.fkplugin",
-  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "sha256": "51b0441ca1a5aec28c3248fef7077f8e4c626c4fbae7844d565d7aab368cb19d",
   "manifest": {
     "id": "fliks.listenbrainz",
     "version": "1.0.0",
