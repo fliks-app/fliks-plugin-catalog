@@ -1,0 +1,46 @@
+{
+  "id": "fliks.listenbrainz",
+  "name": "ListenBrainz",
+  "description": "Popular tracks, track popularity and trending music from ListenBrainz. Needs a ListenBrainz token.",
+  "author": "Fliks",
+  "kind": "process",
+  "version": "1.0.0",
+  "pluginApi": 3,
+  "fliks": ">=7.7.0 <8.0.0",
+  "zipUrl": "https://github.com/fliks-app/plugins/releases/download/listenbrainz-v1.0.0/fliks.listenbrainz-1.0.0.fkplugin",
+  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "manifest": {
+    "id": "fliks.listenbrainz",
+    "version": "1.0.0",
+    "kind": "process",
+    "pluginApi": 3,
+    "fliks": ">=7.7.0 <8.0.0",
+    "scopes": [],
+    "ingestRoots": [],
+    "database": {
+      "coreRefs": []
+    },
+    "provider": {
+      "namespaces": [
+        {
+          "name": "fliks.listenbrainz:listenbrainz"
+        }
+      ],
+      "kinds": {
+        "album": {}
+      }
+    },
+    "ui": {
+      "contributions": [
+        {
+          "slot": "settings.page"
+        }
+      ],
+      "configPages": [
+        {
+          "id": "general"
+        }
+      ]
+    }
+  }
+}

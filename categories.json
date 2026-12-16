@@ -9,6 +9,7 @@
   "fliks.googlebooks": "metadata",
   "fliks.gutenberg": "download",
   "fliks.librivox": "download",
+  "fliks.listenbrainz": "metadata",
   "fliks.lrclib": "metadata",
   "fliks.mdblist": "other",
   "fliks.metron": "metadata",
