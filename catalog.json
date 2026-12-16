@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T01:38:27.869Z",
+  "generatedAt": "2026-12-16T01:39:49.201Z",
   "plugins": [
     {
       "id": "fliks.audible",
@@ -6815,6 +6815,57 @@
                 },
                 {
                   "id": "settings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "fliks.listenbrainz",
+      "name": "ListenBrainz",
+      "description": "Popular tracks, track popularity and trending music from ListenBrainz. Needs a ListenBrainz token.",
+      "author": "Fliks",
+      "kind": "process",
+      "category": "metadata",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "pluginApi": 3,
+          "fliks": ">=7.7.0 <8.0.0",
+          "zipUrl": "https://github.com/fliks-app/plugins/releases/download/listenbrainz-v1.0.0/fliks.listenbrainz-1.0.0.fkplugin",
+          "sha256": "51b0441ca1a5aec28c3248fef7077f8e4c626c4fbae7844d565d7aab368cb19d",
+          "manifest": {
+            "id": "fliks.listenbrainz",
+            "version": "1.0.0",
+            "kind": "process",
+            "pluginApi": 3,
+            "fliks": ">=7.7.0 <8.0.0",
+            "scopes": [],
+            "ingestRoots": [],
+            "database": {
+              "coreRefs": []
+            },
+            "provider": {
+              "namespaces": [
+                {
+                  "name": "fliks.listenbrainz:listenbrainz"
+                }
+              ],
+              "kinds": {
+                "album": {}
+              }
+            },
+            "ui": {
+              "contributions": [
+                {
+                  "slot": "settings.page"
+                }
+              ],
+              "configPages": [
+                {
+                  "id": "general"
                 }
               ]
             }
