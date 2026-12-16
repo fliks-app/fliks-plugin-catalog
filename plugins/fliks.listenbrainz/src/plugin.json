@@ -1,0 +1,113 @@
+{
+  "author": "Fliks",
+  "database": {
+    "coreRefs": [],
+    "schema": false
+  },
+  "description": "Popular tracks, track popularity and trending music from ListenBrainz. Needs a ListenBrainz token.",
+  "files": {
+    "logo.svg": "9a5fd56ccae3a608ab1fe06f2a8d9b45f664407c7ee58e8bb1f97a93cc1279de",
+    "plugin.wasm": "36b98c943fe652142dfc70143addba1b5414a07b6e8acc93abc4b9fe00fa74e3"
+  },
+  "fliks": ">=7.7.0 <8.0.0",
+  "homepage": "https://listenbrainz.org",
+  "i18n": {
+    "de": {
+      "listenbrainz.description": "Beliebte Titel, Beliebtheit von Titeln und Musiktrends von ListenBrainz. Erfordert ein ListenBrainz-Token."
+    },
+    "en": {
+      "listenbrainz.config.attribution": "Data from ListenBrainz (https://listenbrainz.org), covers from the Cover Art Archive (https://coverartarchive.org).",
+      "listenbrainz.config.subtitle": "Popular tracks and trending music from ListenBrainz.",
+      "listenbrainz.config.title": "ListenBrainz",
+      "listenbrainz.config.token": "Token",
+      "listenbrainz.config.token_hint": "Needed for popular tracks. Create one at https://listenbrainz.org/settings/."
+    },
+    "es": {
+      "listenbrainz.description": "Canciones populares, popularidad de canciones y tendencias musicales de ListenBrainz. Requiere un token de ListenBrainz."
+    },
+    "fr": {
+      "listenbrainz.config.attribution": "Données de ListenBrainz (https://listenbrainz.org), pochettes du Cover Art Archive (https://coverartarchive.org).",
+      "listenbrainz.config.subtitle": "Titres populaires et tendances musicales de ListenBrainz.",
+      "listenbrainz.config.title": "ListenBrainz",
+      "listenbrainz.config.token": "Jeton",
+      "listenbrainz.config.token_hint": "Nécessaire pour les titres populaires. À créer sur https://listenbrainz.org/settings/.",
+      "listenbrainz.description": "Titres populaires, popularité des titres et tendances musicales depuis ListenBrainz. Nécessite un jeton ListenBrainz."
+    },
+    "it": {
+      "listenbrainz.description": "Brani popolari, popolarità dei brani e tendenze musicali da ListenBrainz. Richiede un token ListenBrainz."
+    },
+    "pt": {
+      "listenbrainz.description": "Faixas populares, popularidade das faixas e tendências musicais do ListenBrainz. Requer um token do ListenBrainz."
+    }
+  },
+  "id": "fliks.listenbrainz",
+  "ingestRoots": [],
+  "kind": "process",
+  "license": "AGPL-3.0-or-later",
+  "logo": "logo.svg",
+  "memoryMb": 64,
+  "name": "ListenBrainz",
+  "pluginApi": 3,
+  "provider": {
+    "imageHosts": [
+      "coverartarchive.org"
+    ],
+    "kinds": {
+      "album": [
+        "topTracks",
+        "trackPopularity",
+        "trending"
+      ]
+    },
+    "limits": {
+      "burst": 2,
+      "ratePerSec": 2
+    },
+    "namespaces": [
+      {
+        "idPattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+        "label": "ListenBrainz",
+        "name": "fliks.listenbrainz:listenbrainz"
+      }
+    ],
+    "requestTimeoutMs": 15000
+  },
+  "routes": [],
+  "runtime": "wasm",
+  "scopes": [],
+  "ui": {
+    "configPages": [
+      {
+        "fields": [
+          {
+            "hint": "listenbrainz.config.token_hint",
+            "key": "listenbrainzToken",
+            "labelKey": "listenbrainz.config.token",
+            "secret": true,
+            "type": "text"
+          },
+          {
+            "kind": "caption",
+            "textKey": "listenbrainz.config.attribution"
+          }
+        ],
+        "id": "general",
+        "labelKey": "listenbrainz.config.title",
+        "subtitleKey": "listenbrainz.config.subtitle"
+      }
+    ],
+    "contributions": [
+      {
+        "action": {
+          "kind": "route",
+          "path": "/admin/settings/plugins/fliks.listenbrainz/general"
+        },
+        "id": "fliks-listenbrainz.settings.general",
+        "labelKey": "listenbrainz.config.title",
+        "slot": "settings.page",
+        "weight": 100
+      }
+    ]
+  },
+  "version": "1.0.0"
+}
