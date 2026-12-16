@@ -4,44 +4,40 @@
     "coreRefs": [],
     "schema": false
   },
-  "description": "Album, release and artist metadata from MusicBrainz, with cover art from the Cover Art Archive and optional ListenBrainz popularity.",
+  "description": "Album, release and artist metadata from MusicBrainz, with cover art from the Cover Art Archive.",
   "files": {
     "logo.svg": "9cbfc0dd7d312ae4e40bb0cc211b94e546ab3c7fb188b0299cdc59bd1e361a43",
-    "plugin.wasm": "50e2f1d3cd5a52a6515721059be86e89813cd5be4529f6f08ff13a76d1f0082e"
+    "plugin.wasm": "a63368bbc76e022e7dbf8a069db077f9786172e7c9595d0bfa93ee8d5a92bf64"
   },
-  "fliks": ">=7.4.0 <8.0.0",
+  "fliks": ">=7.7.0 <8.0.0",
   "homepage": "https://musicbrainz.org",
   "i18n": {
     "de": {
-      "musicbrainz.description": "Album-, Veröffentlichungs- und Künstler-Metadaten von MusicBrainz, mit Covern aus dem Cover Art Archive und optional der Beliebtheit von ListenBrainz."
+      "musicbrainz.description": "Album-, Veröffentlichungs- und Künstler-Metadaten von MusicBrainz, mit Covern aus dem Cover Art Archive."
     },
     "en": {
-      "musicbrainz.config.attribution": "Data from MusicBrainz (https://musicbrainz.org), covers from the Cover Art Archive (https://coverartarchive.org), popularity from ListenBrainz (https://listenbrainz.org).",
+      "musicbrainz.config.attribution": "Data from MusicBrainz (https://musicbrainz.org), covers from the Cover Art Archive (https://coverartarchive.org).",
       "musicbrainz.config.baseUrl": "Base URL",
       "musicbrainz.config.baseUrl_hint": "Leave empty for https://musicbrainz.org. A mirror on your own network works, and must allow one request a second.",
-      "musicbrainz.config.listenbrainzToken": "ListenBrainz token",
-      "musicbrainz.config.listenbrainzToken_hint": "Optional. Create one at https://listenbrainz.org/settings/. It only raises ListenBrainz's rate limit for the popularity of albums and tracks; without it the calls are anonymous.",
       "musicbrainz.config.subtitle": "Music metadata from MusicBrainz and the Cover Art Archive.",
       "musicbrainz.config.title": "MusicBrainz"
     },
     "es": {
-      "musicbrainz.description": "Metadatos de álbumes, ediciones y artistas de MusicBrainz, con portadas del Cover Art Archive y, opcionalmente, la popularidad de ListenBrainz."
+      "musicbrainz.description": "Metadatos de álbumes, ediciones y artistas de MusicBrainz, con portadas del Cover Art Archive."
     },
     "fr": {
-      "musicbrainz.config.attribution": "Données de MusicBrainz (https://musicbrainz.org), pochettes du Cover Art Archive (https://coverartarchive.org), popularité de ListenBrainz (https://listenbrainz.org).",
+      "musicbrainz.config.attribution": "Données de MusicBrainz (https://musicbrainz.org), pochettes du Cover Art Archive (https://coverartarchive.org).",
       "musicbrainz.config.baseUrl": "URL de base",
       "musicbrainz.config.baseUrl_hint": "Laissez vide pour https://musicbrainz.org. Un miroir de votre réseau convient, et doit accepter une requête par seconde.",
-      "musicbrainz.config.listenbrainzToken": "Jeton ListenBrainz",
-      "musicbrainz.config.listenbrainzToken_hint": "Facultatif. À créer sur https://listenbrainz.org/settings/. Il relève seulement la limite de requêtes de ListenBrainz pour la popularité des albums et des titres; sans lui, les appels sont anonymes.",
       "musicbrainz.config.subtitle": "Métadonnées musicales de MusicBrainz et du Cover Art Archive.",
       "musicbrainz.config.title": "MusicBrainz",
-      "musicbrainz.description": "Métadonnées d'albums, de parutions et d'artistes depuis MusicBrainz, avec les pochettes du Cover Art Archive et, en option, la popularité ListenBrainz."
+      "musicbrainz.description": "Métadonnées d'albums, de parutions et d'artistes depuis MusicBrainz, avec les pochettes du Cover Art Archive."
     },
     "it": {
-      "musicbrainz.description": "Metadati di album, pubblicazioni e artisti da MusicBrainz, con le copertine del Cover Art Archive e, facoltativamente, la popolarità di ListenBrainz."
+      "musicbrainz.description": "Metadati di album, pubblicazioni e artisti da MusicBrainz, con le copertine del Cover Art Archive."
     },
     "pt": {
-      "musicbrainz.description": "Metadados de álbuns, lançamentos e artistas do MusicBrainz, com capas do Cover Art Archive e, opcionalmente, a popularidade do ListenBrainz."
+      "musicbrainz.description": "Metadados de álbuns, lançamentos e artistas do MusicBrainz, com capas do Cover Art Archive."
     }
   },
   "id": "fliks.musicbrainz",
@@ -81,7 +77,6 @@
         "artistSearch",
         "recordingSearch",
         "recordingReleases",
-        "lists",
         "images"
       ]
     },
@@ -117,13 +112,6 @@
             "type": "text"
           },
           {
-            "hint": "musicbrainz.config.listenbrainzToken_hint",
-            "key": "listenbrainzToken",
-            "labelKey": "musicbrainz.config.listenbrainzToken",
-            "secret": true,
-            "type": "text"
-          },
-          {
             "kind": "caption",
             "textKey": "musicbrainz.config.attribution"
           }
@@ -146,5 +134,5 @@
       }
     ]
   },
-  "version": "1.3.0"
+  "version": "2.0.0"
 }
