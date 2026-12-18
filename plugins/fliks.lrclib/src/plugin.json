@@ -7,7 +7,7 @@
   "description": "Synced and plain lyrics from LRCLIB, matched on title, artist, album and duration.",
   "files": {
     "logo.svg": "9a5fd56ccae3a608ab1fe06f2a8d9b45f664407c7ee58e8bb1f97a93cc1279de",
-    "plugin.wasm": "c08f85726d924885247aa2acb9d5a07dfffca9b242d171e2e2d0474b51b857b9"
+    "plugin.wasm": "c0872268d2bc06684ed0495110b3232e5a110314186789c5303909e7ce0ba343"
   },
   "fliks": ">=7.0.0 <8.0.0",
   "homepage": "https://lrclib.net",
@@ -93,5 +93,5 @@
       }
     ]
   },
-  "version": "1.0.0"
+  "version": "1.0.1"
 }
