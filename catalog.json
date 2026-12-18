@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T01:39:49.201Z",
+  "generatedAt": "2026-12-18T00:48:20.491Z",
   "plugins": [
     {
       "id": "fliks.audible",
@@ -6972,6 +6972,47 @@
           "manifest": {
             "id": "fliks.lrclib",
             "version": "1.0.0",
+            "kind": "process",
+            "pluginApi": 3,
+            "fliks": ">=7.0.0 <8.0.0",
+            "scopes": [],
+            "ingestRoots": [],
+            "database": {
+              "coreRefs": []
+            },
+            "provider": {
+              "namespaces": [
+                {
+                  "name": "fliks.lrclib:lrclib"
+                }
+              ],
+              "kinds": {
+                "album": {}
+              }
+            },
+            "ui": {
+              "contributions": [
+                {
+                  "slot": "settings.page"
+                }
+              ],
+              "configPages": [
+                {
+                  "id": "general"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "version": "1.0.1",
+          "pluginApi": 3,
+          "fliks": ">=7.0.0 <8.0.0",
+          "zipUrl": "https://github.com/fliks-app/plugins/releases/download/lrclib-v1.0.1/fliks.lrclib-1.0.1.fkplugin",
+          "sha256": "f3338d449b792760bcef107c7868e312d14385fa62b3e6b2bfe9a94a650f1172",
+          "manifest": {
+            "id": "fliks.lrclib",
+            "version": "1.0.1",
             "kind": "process",
             "pluginApi": 3,
             "fliks": ">=7.0.0 <8.0.0",
