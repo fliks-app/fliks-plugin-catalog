@@ -8,7 +8,7 @@
   "pluginApi": 3,
   "fliks": ">=7.4.0 <8.0.0",
   "zipUrl": "https://github.com/fliks-app/plugins/releases/download/trakt-v0.2.2/fliks.trakt-0.2.2.fkplugin",
-  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "sha256": "99f4dc07037c6659d8165413acb4d83adf39f83eb6f9cfda2cde9260af55f6dc",
   "manifest": {
     "id": "fliks.trakt",
     "version": "0.2.2",
