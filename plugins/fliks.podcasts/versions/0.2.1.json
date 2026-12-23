@@ -8,7 +8,7 @@
   "pluginApi": 3,
   "fliks": ">=7.4.0 <8.0.0",
   "zipUrl": "https://github.com/fliks-app/plugins/releases/download/podcasts-v0.2.1/fliks.podcasts-0.2.1.fkplugin",
-  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "sha256": "f3036b0220d892e65d430a5e305ff47bf1af6c518573cd5d3ec55f47adafc278",
   "manifest": {
     "id": "fliks.podcasts",
     "version": "0.2.1",
