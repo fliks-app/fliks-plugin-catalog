@@ -1,0 +1,51 @@
+{
+  "id": "fliks.trakt",
+  "name": "Trakt",
+  "description": "Syncs each user's watch history with their Trakt account, both ways. Needs your own Trakt API app.",
+  "author": "Fliks",
+  "kind": "process",
+  "version": "0.2.2",
+  "pluginApi": 3,
+  "fliks": ">=7.4.0 <8.0.0",
+  "zipUrl": "https://github.com/fliks-app/plugins/releases/download/trakt-v0.2.2/fliks.trakt-0.2.2.fkplugin",
+  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "manifest": {
+    "id": "fliks.trakt",
+    "version": "0.2.2",
+    "kind": "process",
+    "pluginApi": 3,
+    "fliks": ">=7.4.0 <8.0.0",
+    "scopes": [
+      "watched:read",
+      "watched:write",
+      "config:rw"
+    ],
+    "ingestRoots": [],
+    "jobs": [
+      {
+        "name": "Reconcile"
+      }
+    ],
+    "database": {
+      "coreRefs": []
+    },
+    "ui": {
+      "contributions": [
+        {
+          "slot": "settings.page"
+        },
+        {
+          "slot": "account.connections"
+        }
+      ],
+      "configPages": [
+        {
+          "id": "general"
+        },
+        {
+          "id": "account"
+        }
+      ]
+    }
+  }
+}

@@ -23,7 +23,7 @@
   "description": "Mirror each user's watch history with their Simkl account. Needs the admin's own Simkl API app (AUTH V2).",
   "files": {
     "logo.svg": "db7e05aa015e1293096bdb2a089c17095f44ff22c902e4306c8ea996fdee5948",
-    "plugin.wasm": "eff673a8d5b7606ef09197000a375748339eb3a4bb4235a98fa65f0bd1b05dd7"
+    "plugin.wasm": "26635efb6467b2d3156b2198f612a711d88f6193dd46ff62f1032f006bbaf8b1"
   },
   "fliks": ">=7.4.0 <8.0.0",
   "homepage": "https://simkl.com",
@@ -163,5 +163,5 @@
       }
     ]
   },
-  "version": "0.2.0"
+  "version": "0.2.1"
 }
