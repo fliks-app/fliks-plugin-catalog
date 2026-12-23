@@ -8,7 +8,7 @@
   "pluginApi": 3,
   "fliks": ">=7.4.0 <8.0.0",
   "zipUrl": "https://github.com/fliks-app/plugins/releases/download/mdblist-v0.2.1/fliks.mdblist-0.2.1.fkplugin",
-  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "sha256": "813d210c042490ec22953bca72d73e030e7eb146ddbd50e057bbb119c07ad5ce",
   "manifest": {
     "id": "fliks.mdblist",
     "version": "0.2.1",
