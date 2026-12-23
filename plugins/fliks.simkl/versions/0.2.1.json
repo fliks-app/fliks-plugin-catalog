@@ -8,7 +8,7 @@
   "pluginApi": 3,
   "fliks": ">=7.4.0 <8.0.0",
   "zipUrl": "https://github.com/fliks-app/plugins/releases/download/simkl-v0.2.1/fliks.simkl-0.2.1.fkplugin",
-  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "sha256": "db7146699c589a9db5a1a467e94b010c34a526cf20c20f22bcd7489667ad8bff",
   "manifest": {
     "id": "fliks.simkl",
     "version": "0.2.1",
