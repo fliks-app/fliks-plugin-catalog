@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T00:49:12.079Z",
+  "generatedAt": "2026-12-23T12:03:02.935Z",
   "plugins": [
     {
       "id": "fliks.audible",
@@ -5923,6 +5923,86 @@
               ]
             }
           }
+        },
+        {
+          "version": "3.5.1",
+          "pluginApi": 3,
+          "fliks": ">=7.5.0 <8.0.0",
+          "zipUrl": "https://github.com/fliks-app/plugins/releases/download/download-v3.5.1/fliks.download-3.5.1.fkplugin",
+          "sha256": "0d253f999de58dfd6654a43103ec0e4cda14c22f3d9289df497974f4f5cd4630",
+          "manifest": {
+            "id": "fliks.download",
+            "version": "3.5.1",
+            "kind": "process",
+            "pluginApi": 3,
+            "fliks": ">=7.5.0 <8.0.0",
+            "scopes": [
+              "media:read",
+              "acquisition:candidates",
+              "releases:score",
+              "ingest:write",
+              "events:emit",
+              "config:rw"
+            ],
+            "ingestRoots": [
+              "/downloads"
+            ],
+            "network": {
+              "internal": true
+            },
+            "jobs": [
+              {
+                "name": "RssSync"
+              },
+              {
+                "name": "ImportCompleted"
+              },
+              {
+                "name": "CleanStalled"
+              },
+              {
+                "name": "CleanSeeded"
+              }
+            ],
+            "database": {
+              "coreRefs": [
+                "item_groups",
+                "items",
+                "media",
+                "users"
+              ]
+            },
+            "ui": {
+              "contributions": [
+                {
+                  "slot": "settings.page"
+                },
+                {
+                  "slot": "settings.page"
+                },
+                {
+                  "slot": "settings.page"
+                },
+                {
+                  "slot": "settings.page"
+                }
+              ],
+              "configPages": [
+                {
+                  "id": "general"
+                },
+                {
+                  "id": "indexers"
+                },
+                {
+                  "id": "indexer-sources"
+                },
+                {
+                  "id": "download-clients"
+                }
+              ]
+            }
+          }
         }
       ]
     },
@@ -7064,6 +7144,45 @@
           "manifest": {
             "id": "fliks.mdblist",
             "version": "0.2.0",
+            "kind": "process",
+            "pluginApi": 3,
+            "fliks": ">=7.4.0 <8.0.0",
+            "scopes": [
+              "watched:read",
+              "watched:write"
+            ],
+            "ingestRoots": [],
+            "jobs": [
+              {
+                "name": "Reconcile"
+              }
+            ],
+            "database": {
+              "coreRefs": []
+            },
+            "ui": {
+              "contributions": [
+                {
+                  "slot": "account.connections"
+                }
+              ],
+              "configPages": [
+                {
+                  "id": "account"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "version": "0.2.1",
+          "pluginApi": 3,
+          "fliks": ">=7.4.0 <8.0.0",
+          "zipUrl": "https://github.com/fliks-app/plugins/releases/download/mdblist-v0.2.1/fliks.mdblist-0.2.1.fkplugin",
+          "sha256": "813d210c042490ec22953bca72d73e030e7eb146ddbd50e057bbb119c07ad5ce",
+          "manifest": {
+            "id": "fliks.mdblist",
+            "version": "0.2.1",
             "kind": "process",
             "pluginApi": 3,
             "fliks": ">=7.4.0 <8.0.0",
@@ -8823,6 +8942,53 @@
               ]
             }
           }
+        },
+        {
+          "version": "0.2.1",
+          "pluginApi": 3,
+          "fliks": ">=7.4.0 <8.0.0",
+          "zipUrl": "https://github.com/fliks-app/plugins/releases/download/podcasts-v0.2.1/fliks.podcasts-0.2.1.fkplugin",
+          "sha256": "f3036b0220d892e65d430a5e305ff47bf1af6c518573cd5d3ec55f47adafc278",
+          "manifest": {
+            "id": "fliks.podcasts",
+            "version": "0.2.1",
+            "kind": "process",
+            "pluginApi": 3,
+            "fliks": ">=7.4.0 <8.0.0",
+            "scopes": [
+              "media:read",
+              "media:create",
+              "acquisition:candidates",
+              "ingest:write",
+              "events:emit"
+            ],
+            "ingestRoots": [],
+            "database": {
+              "coreRefs": []
+            },
+            "provider": {
+              "namespaces": [
+                {
+                  "name": "fliks.podcasts:feed"
+                }
+              ],
+              "kinds": {
+                "podcast": {}
+              }
+            },
+            "ui": {
+              "contributions": [
+                {
+                  "slot": "settings.page"
+                }
+              ],
+              "configPages": [
+                {
+                  "id": "settings"
+                }
+              ]
+            }
+          }
         }
       ]
     },
@@ -8843,6 +9009,52 @@
           "manifest": {
             "id": "fliks.simkl",
             "version": "0.2.0",
+            "kind": "process",
+            "pluginApi": 3,
+            "fliks": ">=7.4.0 <8.0.0",
+            "scopes": [
+              "watched:read",
+              "watched:write",
+              "config:rw"
+            ],
+            "ingestRoots": [],
+            "jobs": [
+              {
+                "name": "Reconcile"
+              }
+            ],
+            "database": {
+              "coreRefs": []
+            },
+            "ui": {
+              "contributions": [
+                {
+                  "slot": "settings.page"
+                },
+                {
+                  "slot": "account.connections"
+                }
+              ],
+              "configPages": [
+                {
+                  "id": "general"
+                },
+                {
+                  "id": "account"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "version": "0.2.1",
+          "pluginApi": 3,
+          "fliks": ">=7.4.0 <8.0.0",
+          "zipUrl": "https://github.com/fliks-app/plugins/releases/download/simkl-v0.2.1/fliks.simkl-0.2.1.fkplugin",
+          "sha256": "db7146699c589a9db5a1a467e94b010c34a526cf20c20f22bcd7489667ad8bff",
+          "manifest": {
+            "id": "fliks.simkl",
+            "version": "0.2.1",
             "kind": "process",
             "pluginApi": 3,
             "fliks": ">=7.4.0 <8.0.0",
@@ -9461,6 +9673,52 @@
           "manifest": {
             "id": "fliks.trakt",
             "version": "0.2.0",
+            "kind": "process",
+            "pluginApi": 3,
+            "fliks": ">=7.4.0 <8.0.0",
+            "scopes": [
+              "watched:read",
+              "watched:write",
+              "config:rw"
+            ],
+            "ingestRoots": [],
+            "jobs": [
+              {
+                "name": "Reconcile"
+              }
+            ],
+            "database": {
+              "coreRefs": []
+            },
+            "ui": {
+              "contributions": [
+                {
+                  "slot": "settings.page"
+                },
+                {
+                  "slot": "account.connections"
+                }
+              ],
+              "configPages": [
+                {
+                  "id": "general"
+                },
+                {
+                  "id": "account"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "version": "0.2.2",
+          "pluginApi": 3,
+          "fliks": ">=7.4.0 <8.0.0",
+          "zipUrl": "https://github.com/fliks-app/plugins/releases/download/trakt-v0.2.2/fliks.trakt-0.2.2.fkplugin",
+          "sha256": "99f4dc07037c6659d8165413acb4d83adf39f83eb6f9cfda2cde9260af55f6dc",
+          "manifest": {
+            "id": "fliks.trakt",
+            "version": "0.2.2",
             "kind": "process",
             "pluginApi": 3,
             "fliks": ">=7.4.0 <8.0.0",
