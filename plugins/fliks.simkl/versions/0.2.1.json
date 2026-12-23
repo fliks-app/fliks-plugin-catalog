@@ -1,0 +1,51 @@
+{
+  "id": "fliks.simkl",
+  "name": "Simkl",
+  "description": "Mirror each user's watch history with their Simkl account. Needs the admin's own Simkl API app (AUTH V2).",
+  "author": "Fliks",
+  "kind": "process",
+  "version": "0.2.1",
+  "pluginApi": 3,
+  "fliks": ">=7.4.0 <8.0.0",
+  "zipUrl": "https://github.com/fliks-app/plugins/releases/download/simkl-v0.2.1/fliks.simkl-0.2.1.fkplugin",
+  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "manifest": {
+    "id": "fliks.simkl",
+    "version": "0.2.1",
+    "kind": "process",
+    "pluginApi": 3,
+    "fliks": ">=7.4.0 <8.0.0",
+    "scopes": [
+      "watched:read",
+      "watched:write",
+      "config:rw"
+    ],
+    "ingestRoots": [],
+    "jobs": [
+      {
+        "name": "Reconcile"
+      }
+    ],
+    "database": {
+      "coreRefs": []
+    },
+    "ui": {
+      "contributions": [
+        {
+          "slot": "settings.page"
+        },
+        {
+          "slot": "account.connections"
+        }
+      ],
+      "configPages": [
+        {
+          "id": "general"
+        },
+        {
+          "id": "account"
+        }
+      ]
+    }
+  }
+}

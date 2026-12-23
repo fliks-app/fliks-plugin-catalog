@@ -14,7 +14,7 @@
   "description": "Mirror each user's watched movies and episodes with MDBList. Removals are not synced.",
   "files": {
     "logo.svg": "c60052b545abb6e518d04bc0db84a0917f312e26ed25aa5e40b94412a2d8bd73",
-    "plugin.wasm": "5068db5c0f7929dce2f1b11f5392b00275317d8c2928d89b423bcb72a9718645"
+    "plugin.wasm": "9bf7263d201f13fc5fa39b8cbb3448bb9d90d74f257b77b3262abcca66db4417"
   },
   "fliks": ">=7.4.0 <8.0.0",
   "homepage": "https://mdblist.com",
@@ -112,5 +112,5 @@
       }
     ]
   },
-  "version": "0.2.0"
+  "version": "0.2.1"
 }
