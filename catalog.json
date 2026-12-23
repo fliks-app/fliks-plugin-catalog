@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T14:20:58.059Z",
+  "generatedAt": "2026-12-23T14:23:33.240Z",
   "plugins": [
     {
       "id": "fliks.audible",
@@ -9659,7 +9659,7 @@
     {
       "id": "fliks.trakt",
       "name": "Trakt",
-      "description": "Syncs each user's watch history with their Trakt account, both ways. Needs your own Trakt API app.",
+      "description": "Syncs each user's watch history and ratings with their Trakt account, both ways, scrobbles live and imports the watchlist. Needs your own Trakt API app.",
       "author": "Fliks",
       "kind": "process",
       "category": "other",
@@ -9725,6 +9725,56 @@
             "scopes": [
               "watched:read",
               "watched:write",
+              "config:rw"
+            ],
+            "ingestRoots": [],
+            "jobs": [
+              {
+                "name": "Reconcile"
+              }
+            ],
+            "database": {
+              "coreRefs": []
+            },
+            "ui": {
+              "contributions": [
+                {
+                  "slot": "settings.page"
+                },
+                {
+                  "slot": "account.connections"
+                }
+              ],
+              "configPages": [
+                {
+                  "id": "general"
+                },
+                {
+                  "id": "account"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "version": "0.3.0",
+          "pluginApi": 3,
+          "fliks": ">=7.8.0 <8.0.0",
+          "zipUrl": "https://github.com/fliks-app/plugins/releases/download/trakt-v0.3.0/fliks.trakt-0.3.0.fkplugin",
+          "sha256": "b67d0927f65bfe6646e23b78568e6580192048111c8945721b998ba5f2827f32",
+          "manifest": {
+            "id": "fliks.trakt",
+            "version": "0.3.0",
+            "kind": "process",
+            "pluginApi": 3,
+            "fliks": ">=7.8.0 <8.0.0",
+            "scopes": [
+              "watched:read",
+              "watched:write",
+              "ratings:read",
+              "ratings:write",
+              "watchlist:write",
+              "playback:live",
               "config:rw"
             ],
             "ingestRoots": [],
