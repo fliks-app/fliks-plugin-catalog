@@ -39,7 +39,7 @@
   "description": "Torrent search on Torznab indexers, torrent client management and the acquisition grab pipeline for Fliks.",
   "files": {
     "logo.svg": "a99e06113fe7eb26d4ad9b060015f78d61d1d51810985e089126702d67da5d7e",
-    "plugin.wasm": "9a1ef00799e51361d9ac6217c5adfee7c5e640d0cbc5d158968afa23c0c3e305"
+    "plugin.wasm": "a3680e4c449cd188d67529a1cb890e01a6ec33155440060cd32da5ac09091706"
   },
   "fliks": ">=7.5.0 <8.0.0",
   "i18n": {
@@ -172,6 +172,7 @@
       "download.indexers.test.unknown_implementation": "This indexer type is not supported",
       "download.jobs.clean_seeded": "Clean seeded downloads",
       "download.jobs.clean_stalled": "Clean stalled downloads",
+      "download.jobs.follow_transfers": "Follow downloads during an import",
       "download.jobs.import_completed": "Import completed downloads",
       "download.jobs.rss_sync": "RSS sync",
       "download.queue.errors.no_torrent": "No download client holds this release yet",
@@ -311,6 +312,7 @@
       "download.indexers.test.unknown_implementation": "Ce type d’indexeur n’est pas pris en charge",
       "download.jobs.clean_seeded": "Nettoyage des torrents seedés",
       "download.jobs.clean_stalled": "Nettoyage des torrents bloqués",
+      "download.jobs.follow_transfers": "Suivi des téléchargements pendant un import",
       "download.jobs.import_completed": "Import des téléchargements terminés",
       "download.jobs.rss_sync": "Synchronisation RSS",
       "download.queue.errors.no_torrent": "Aucun client de téléchargement ne détient encore cette release",
@@ -339,10 +341,16 @@
       "triggerable": true
     },
     {
-      "cron": "*/1 * * * *",
+      "cron": "*/10 * * * * *",
       "labelKey": "download.jobs.import_completed",
       "name": "ImportCompleted",
       "triggerable": true
+    },
+    {
+      "cron": "5-59/10 * * * * *",
+      "labelKey": "download.jobs.follow_transfers",
+      "name": "FollowTransfers",
+      "triggerable": false
     },
     {
       "cron": "0 */5 * * * *",
@@ -856,5 +864,5 @@
       }
     }
   },
-  "version": "3.5.1"
+  "version": "3.6.0"
 }
