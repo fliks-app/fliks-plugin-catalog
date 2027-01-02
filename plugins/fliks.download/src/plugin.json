@@ -39,14 +39,19 @@
   "description": "Torrent search on Torznab indexers, torrent client management and the acquisition grab pipeline for Fliks.",
   "files": {
     "logo.svg": "a99e06113fe7eb26d4ad9b060015f78d61d1d51810985e089126702d67da5d7e",
-    "plugin.wasm": "ea76bae6a2f5d55684a8960507740a6466bd8b327107c0138d92257863683eec"
+    "plugin.wasm": "986bfca4c1496ee1cb58fd02d7e5bab5599386789f53c8d10fb0658dc218f83b"
   },
-  "fliks": ">=7.5.0 <8.0.0",
+  "fliks": ">=7.10.0 <8.0.0",
   "i18n": {
     "de": {
+      "download.alerts.client_down": "Der Download-Client {{name}} ist nicht erreichbar",
+      "download.alerts.indexers_down": "Kein Indexer ist erreichbar",
+      "download.config.general.alert_when_down": "Admins warnen, wenn alle Indexer oder ein Download-Client ausfallen",
       "download.description": "Torrent-Suche auf Torznab-Indexern, Verwaltung der Torrent-Clients und die Beschaffungskette von Fliks."
     },
     "en": {
+      "download.alerts.client_down": "Download client {{name}} is unavailable",
+      "download.alerts.indexers_down": "All indexers are unavailable",
       "download.config.download_clients.fields.album_category": "Album category",
       "download.config.download_clients.fields.audiobook_category": "Audiobook category",
       "download.config.download_clients.fields.category": "Category",
@@ -70,6 +75,7 @@
       "download.config.download_clients.labels.test": "Test connection",
       "download.config.download_clients.subtitle": "Clients a grabbed release is sent to.",
       "download.config.download_clients.title": "Download clients",
+      "download.config.general.alert_when_down": "Alert admins when all indexers or a download client are down",
       "download.config.general.auto_acquisition_paused": "Pause automatic downloads",
       "download.config.general.auto_acquisition_paused_hint": "No new release is grabbed on its own. Downloads in progress finish and are imported, and you can still grab a release yourself.",
       "download.config.general.search_budget_seconds": "Seconds allowed for a release search",
@@ -184,9 +190,14 @@
       "download.search.errors.all_indexers_cooling": "Every indexer is in cooldown: try again later"
     },
     "es": {
+      "download.alerts.client_down": "El cliente de descargas {{name}} no está disponible",
+      "download.alerts.indexers_down": "Ningún indexador está disponible",
+      "download.config.general.alert_when_down": "Avisar a los administradores si fallan todos los indexadores o un cliente de descargas",
       "download.description": "Búsqueda de torrents en indexadores Torznab, gestión de clientes torrent y cadena de adquisición de Fliks."
     },
     "fr": {
+      "download.alerts.client_down": "Le client de téléchargement {{name}} est indisponible",
+      "download.alerts.indexers_down": "Tous les indexeurs sont indisponibles",
       "download.config.download_clients.fields.album_category": "Catégorie albums",
       "download.config.download_clients.fields.audiobook_category": "Catégorie livres audio",
       "download.config.download_clients.fields.category": "Catégorie",
@@ -210,6 +221,7 @@
       "download.config.download_clients.labels.test": "Tester la connexion",
       "download.config.download_clients.subtitle": "Clients auxquels une release récupérée est transmise.",
       "download.config.download_clients.title": "Clients de téléchargement",
+      "download.config.general.alert_when_down": "Prévenir les admins quand tous les indexeurs ou un client de téléchargement sont en panne",
       "download.config.general.auto_acquisition_paused": "Suspendre les téléchargements automatiques",
       "download.config.general.auto_acquisition_paused_hint": "Aucune release n’est plus récupérée d’elle-même. Les téléchargements en cours se terminent et sont importés, et vous pouvez toujours en récupérer une vous-même.",
       "download.config.general.search_budget_seconds": "Secondes accordées à une recherche de release",
@@ -325,9 +337,15 @@
       "download.search.errors.all_indexers_cooling": "Tous les indexeurs sont en pause : réessayez plus tard"
     },
     "it": {
+      "download.alerts.client_down": "Il client di download {{name}} non è disponibile",
+      "download.alerts.indexers_down": "Nessun indicizzatore è disponibile",
+      "download.config.general.alert_when_down": "Avvisa gli amministratori se tutti gli indicizzatori o un client di download non funzionano",
       "download.description": "Ricerca di torrent sugli indicizzatori Torznab, gestione dei client torrent e catena di acquisizione di Fliks."
     },
     "pt": {
+      "download.alerts.client_down": "O cliente de transferências {{name}} está indisponível",
+      "download.alerts.indexers_down": "Nenhum indexador está disponível",
+      "download.config.general.alert_when_down": "Avisar os administradores se todos os indexadores ou um cliente de transferências falharem",
       "download.description": "Pesquisa de torrents em indexadores Torznab, gestão de clientes torrent e cadeia de aquisição do Fliks."
     }
   },
@@ -594,6 +612,12 @@
             "hint": "download.config.general.auto_acquisition_paused_hint",
             "key": "auto_acquisition_paused",
             "labelKey": "download.config.general.auto_acquisition_paused",
+            "type": "toggle"
+          },
+          {
+            "default": true,
+            "key": "alert_when_down",
+            "labelKey": "download.config.general.alert_when_down",
             "type": "toggle"
           },
           {
@@ -866,5 +890,5 @@
       }
     }
   },
-  "version": "3.7.0"
+  "version": "3.8.0"
 }
