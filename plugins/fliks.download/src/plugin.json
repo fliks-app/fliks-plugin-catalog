@@ -39,7 +39,7 @@
   "description": "Torrent search on Torznab indexers, torrent client management and the acquisition grab pipeline for Fliks.",
   "files": {
     "logo.svg": "a99e06113fe7eb26d4ad9b060015f78d61d1d51810985e089126702d67da5d7e",
-    "plugin.wasm": "a3680e4c449cd188d67529a1cb890e01a6ec33155440060cd32da5ac09091706"
+    "plugin.wasm": "ea76bae6a2f5d55684a8960507740a6466bd8b327107c0138d92257863683eec"
   },
   "fliks": ">=7.5.0 <8.0.0",
   "i18n": {
@@ -167,8 +167,9 @@
       "download.indexers.test.http_error": "The indexer answered with an HTTP error",
       "download.indexers.test.network_error": "Could not reach the indexer",
       "download.indexers.test.ok": "Capabilities read, connection OK",
+      "download.indexers.test.ok_all": "This address searches every indexer at once: add them one by one instead",
       "download.indexers.test.torznab_error": "The indexer reported an error",
-      "download.indexers.test.unexpected_response": "Unexpected response — not a Torznab capabilities document",
+      "download.indexers.test.unexpected_response": "Not an indexer: copy the address of its Torznab feed",
       "download.indexers.test.unknown_implementation": "This indexer type is not supported",
       "download.jobs.clean_seeded": "Clean seeded downloads",
       "download.jobs.clean_stalled": "Clean stalled downloads",
@@ -307,8 +308,9 @@
       "download.indexers.test.http_error": "L’indexeur a répondu avec une erreur HTTP",
       "download.indexers.test.network_error": "Impossible de contacter l’indexeur",
       "download.indexers.test.ok": "Capacités lues, connexion OK",
+      "download.indexers.test.ok_all": "Cette adresse interroge tous les indexeurs à la fois : ajoutez-les plutôt un par un",
       "download.indexers.test.torznab_error": "L’indexeur a signalé une erreur",
-      "download.indexers.test.unexpected_response": "Réponse inattendue — pas un document de capacités Torznab",
+      "download.indexers.test.unexpected_response": "Ce n’est pas un indexeur : copiez l’adresse de son flux Torznab",
       "download.indexers.test.unknown_implementation": "Ce type d’indexeur n’est pas pris en charge",
       "download.jobs.clean_seeded": "Nettoyage des torrents seedés",
       "download.jobs.clean_stalled": "Nettoyage des torrents bloqués",
@@ -864,5 +866,5 @@
       }
     }
   },
-  "version": "3.6.0"
+  "version": "3.7.0"
 }
