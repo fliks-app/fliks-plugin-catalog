@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T00:22:50.003Z",
+  "generatedAt": "2027-01-02T01:24:13.029Z",
   "plugins": [
     {
       "id": "fliks.audible",
@@ -6099,6 +6099,89 @@
             "kind": "process",
             "pluginApi": 3,
             "fliks": ">=7.5.0 <8.0.0",
+            "scopes": [
+              "media:read",
+              "acquisition:candidates",
+              "releases:score",
+              "ingest:write",
+              "events:emit",
+              "config:rw"
+            ],
+            "ingestRoots": [
+              "/downloads"
+            ],
+            "network": {
+              "internal": true
+            },
+            "jobs": [
+              {
+                "name": "RssSync"
+              },
+              {
+                "name": "ImportCompleted"
+              },
+              {
+                "name": "FollowTransfers"
+              },
+              {
+                "name": "CleanStalled"
+              },
+              {
+                "name": "CleanSeeded"
+              }
+            ],
+            "database": {
+              "coreRefs": [
+                "item_groups",
+                "items",
+                "media",
+                "users"
+              ]
+            },
+            "ui": {
+              "contributions": [
+                {
+                  "slot": "settings.page"
+                },
+                {
+                  "slot": "settings.page"
+                },
+                {
+                  "slot": "settings.page"
+                },
+                {
+                  "slot": "settings.page"
+                }
+              ],
+              "configPages": [
+                {
+                  "id": "general"
+                },
+                {
+                  "id": "indexers"
+                },
+                {
+                  "id": "indexer-sources"
+                },
+                {
+                  "id": "download-clients"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "version": "3.8.0",
+          "pluginApi": 3,
+          "fliks": ">=7.10.0 <8.0.0",
+          "zipUrl": "https://github.com/fliks-app/plugins/releases/download/download-v3.8.0/fliks.download-3.8.0.fkplugin",
+          "sha256": "1d5a764c45ad70596a644cab03f3a787ef540717760b9367061f039a0c068c49",
+          "manifest": {
+            "id": "fliks.download",
+            "version": "3.8.0",
+            "kind": "process",
+            "pluginApi": 3,
+            "fliks": ">=7.10.0 <8.0.0",
             "scopes": [
               "media:read",
               "acquisition:candidates",
